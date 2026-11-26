@@ -1148,6 +1148,10 @@ namespace WeekPlannerUIExtension
 			uint taskId = task.GetID();
 			m_MaxTaskID = Math.Max(m_MaxTaskID, taskId); // needed for extension occurrences
 
+			// Exclude references
+			if (task.IsReference())
+				return false;
+
 			// Get or create a new task and update it
 			bool newTask = (m_TaskItems.ContainsKey(taskId) == false);
 

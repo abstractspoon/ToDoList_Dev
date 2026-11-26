@@ -457,6 +457,9 @@ namespace WeekPlannerUIExtension
 
 		public bool UpdateDates(DateTime from, DateTime to)
 		{
+			Debug.Assert(from != Calendar.Appointment.NullDate);
+			Debug.Assert(to != Calendar.Appointment.NullDate);
+
 			// Series should have been deleted if empty
 			Debug.Assert(BlockCount > 0);
 
@@ -479,11 +482,18 @@ namespace WeekPlannerUIExtension
 				}
 			}
 
-			// Add new blocks at the start of the block range
-			updated |= (AddBlocks(from, orgDates.Start.AddDays(-1)) > 0);
+			if (BlockCount == 0) // no overlap
+			{
+				updated |= (AddBlocks(from, to) > 0);
+			}
+			else
+			{
+				// Add new blocks at the start of the block range
+				updated |= (AddBlocks(from, orgDates.Start.AddDays(-1)) > 0);
 
-			// And at the end of the range
-			updated |= (AddBlocks(orgDates.End.AddDays(1), to) > 0);
+				// And at the end of the range
+				updated |= (AddBlocks(orgDates.End.AddDays(1), to) > 0);
+			}
 
 			return updated;
 		}
