@@ -1094,7 +1094,6 @@ namespace WeekPlannerUIExtension
 
             switch (type)
 			{
-				case UIExtension.UpdateType.Delete:
 				case UIExtension.UpdateType.All:
 				{
 					// Rebuild
@@ -1114,6 +1113,21 @@ namespace WeekPlannerUIExtension
 				case UIExtension.UpdateType.Edit:
 					// In-place update
 					break;
+
+				case UIExtension.UpdateType.Delete:
+				{
+					// Rebuild
+					m_TaskItems.Clear();
+					m_DateSortedTasks.SetNeedsRebuild();
+					m_MaxTaskID = 0;
+
+					SelectedAppointment = null;
+
+					if (!tasks.HasTask(m_SelectedTaskID))
+						m_SelectedTaskID = 0;
+				}
+				break;
+
 			}
 
 			// Update custom attribute definitions

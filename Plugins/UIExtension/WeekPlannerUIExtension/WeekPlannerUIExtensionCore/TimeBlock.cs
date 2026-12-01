@@ -457,42 +457,46 @@ namespace WeekPlannerUIExtension
 
 		public bool UpdateDates(DateTime from, DateTime to)
 		{
-			Debug.Assert(from != Calendar.Appointment.NullDate);
-			Debug.Assert(to != Calendar.Appointment.NullDate);
-
-			// Series should have been deleted if empty
-			Debug.Assert(BlockCount > 0);
-
 			bool updated = false;
-			var orgDates = Dates;
 
-			// Trim excess blocks outside of the new date range
-			if ((from.Date > orgDates.Start) || (to.Date < orgDates.End))
+			if ((from == Calendar.Appointment.NullDate) ||
+				(to == Calendar.Appointment.NullDate))
 			{
-				int block = BlockCount;
-
-				while (block-- > 0)
-				{
-					if ((m_Blocks[block].Date < from.Date) ||
-						(m_Blocks[block].Date > to.Date))
-					{
-						m_Blocks.RemoveAt(block);
-						updated = true;
-					}
-				}
-			}
-
-			if (BlockCount == 0) // no overlap
-			{
-				updated |= (AddBlocks(from, to) > 0);
+				m_Blocks.Clear();
+				updated = true;
 			}
 			else
 			{
-				// Add new blocks at the start of the block range
-				updated |= (AddBlocks(from, orgDates.Start.AddDays(-1)) > 0);
+				var orgDates = Dates;
 
-				// And at the end of the range
-				updated |= (AddBlocks(orgDates.End.AddDays(1), to) > 0);
+				// Trim excess blocks outside of the new date range
+				if ((from.Date > orgDates.Start) || (to.Date < orgDates.End))
+				{
+					int block = BlockCount;
+
+					while (block-- > 0)
+					{
+						if ((m_Blocks[block].Date < from.Date) ||
+							(m_Blocks[block].Date > to.Date))
+						{
+							m_Blocks.RemoveAt(block);
+							updated = true;
+						}
+					}
+				}
+
+				if (BlockCount == 0) // no overlap
+				{
+					updated |= (AddBlocks(from, to) > 0);
+				}
+				else
+				{
+					// Add new blocks at the start of the block range
+					updated |= (AddBlocks(from, orgDates.Start.AddDays(-1)) > 0);
+
+					// And at the end of the range
+					updated |= (AddBlocks(orgDates.End.AddDays(1), to) > 0);
+				}
 			}
 
 			return updated;
