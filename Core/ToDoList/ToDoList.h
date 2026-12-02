@@ -106,6 +106,7 @@ protected:
 	static BOOL GetDefaultIniPath(CString& sIniPath, BOOL bCheckExists);
 	static void CleanupAppFolder(LPCTSTR szPrevVer);
 	static void FixupExampleTasklistsTaskDates(LPCTSTR szPrevVer);
+	static DWORD ViewHelpPage(const CString& sHelpPage);
 
 	static BOOL SendStartupOptions(HWND hwnd, const CTDCStartupOptions& startup, TDL_COPYDATA nMsg);
 	static BOOL WaitForInstanceToClose(DWORD dwProcessID);

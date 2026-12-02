@@ -78,9 +78,8 @@ const LPCTSTR UNINSTALLREGKEY	= _T("Software\\Microsoft\\Windows\\CurrentVersion
 const LPCTSTR APPDATAINI		= _T("Abstractspoon\\ToDoList\\ToDoList.ini");
 const LPCTSTR PREFSKEY			= _T("Preferences");
 
-const LPCTSTR WIKI_URL			= _T("https://www.abstractspoon.com/wiki/doku.php?id="); 
+const LPCTSTR WIKI_URL			= _T("https://abstractspoon.github.io/ToDoList_Help/"); 
 const LPCTSTR FORUM_URL			= _T("https://www.abstractspoon.com/phpBB/"); 
-const LPCTSTR LICENSE_URL		= _T("https://www.abstractspoon.com/wiki/doku.php?id=free-open-source-software"); 
 const LPCTSTR DONATE_URL		= _T("https://www.paypal.com/donate/?hosted_button_id=Z3KT3PNZZGHX2"); 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -95,7 +94,6 @@ CToDoListApp::CToDoListApp() : CWinApp()
 	// Perhaps because we are a Win32 app, using a manifest limits our options
 	// so we set our DPI awareness programmatically
 	GraphicsMisc::SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE);
-
 }
 
 CToDoListApp::~CToDoListApp()
@@ -852,7 +850,16 @@ void CToDoListApp::DoHelp(UINT nHelpID)
 		return;
 #endif
 
-	FileMisc::Run(*m_pMainWnd, (WIKI_URL + sHelpPage), NULL, SW_SHOWNORMAL);
+	ViewHelpPage(sHelpPage);
+}
+
+DWORD CToDoListApp::ViewHelpPage(const CString& sHelpPage)
+{
+	if (sHelpPage.IsEmpty())
+		return FileMisc::Run(*AfxGetMainWnd(), WIKI_URL);
+	
+	// else
+	return FileMisc::Run(*AfxGetMainWnd(), Misc::Format(_T("%spages/%s"), WIKI_URL, sHelpPage));
 }
 
 BOOL CToDoListApp::InitPreferences(CEnCommandLineInfo& cmdInfo)
@@ -1435,7 +1442,7 @@ void CToDoListApp::OnHelpForum()
 
 void CToDoListApp::OnHelpLicense() 
 {
-	FileMisc::Run(*m_pMainWnd, LICENSE_URL);
+	ViewHelpPage(_T("free-open-source-software.html"));
 }
 
 void CToDoListApp::OnHelpCommandline() 
