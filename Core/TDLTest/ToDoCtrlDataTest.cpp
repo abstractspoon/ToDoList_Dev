@@ -533,9 +533,9 @@ void CToDoCtrlDataTest::TestAdjustNewRecurringTasksDates(TDC_REGULARITY nRegular
 	}
 
 	// A completion date is always required by GetNextTaskOccurrence
-	pTDI->dateDone = COleDateTime(40010.0);
+	pTDI->dateDone = COleDateTime(39990.0); // start in the past
 
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < 20; i++)
 	{
 		COleDateTime dtNext;
 		BOOL bDueDate = FALSE;

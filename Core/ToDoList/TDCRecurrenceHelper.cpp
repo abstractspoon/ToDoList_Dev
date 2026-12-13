@@ -122,7 +122,7 @@ BOOL CTDCRecurrenceHelper::CalcNextOccurrence(COleDateTime& dtNext, BOOL& bDue) 
 			return FALSE;
 
 		// Prevent the 'next' date falling ON or BEFORE the previous start/due date
-		if (CDateHelper::Compare(dtNext, dtStartOrDue, 0) < 0)
+		while (CDateHelper::Compare(dtNext, dtStartOrDue, 0) <= 0)
 		{
 			dtFrom = dtNext;
 			VERIFY(m_tdi.trRecurrence.CalcNextOccurence(dtFrom, dtNext));
