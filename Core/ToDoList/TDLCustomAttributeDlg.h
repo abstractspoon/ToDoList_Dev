@@ -131,7 +131,7 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 	void BuildFirstOperandCombo();
-	void BuildOperatorCombo();
+	void BuildOperatorCombo(BOOL bSecondOpChanged = FALSE);
 	void BuildSecondOperandCombo();
 	void EnableControls();
 	void UpdateResultType();

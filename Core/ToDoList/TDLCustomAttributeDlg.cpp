@@ -65,6 +65,25 @@ static CString GetDataTypeLabel(DWORD dwDataType)
 
 // -------------------------------------------------------------------------
 
+struct TDLOPERATOR
+{
+	TDCCA_CALC_OPERATOR nOp;
+	UINT nIDName;
+	LPCTSTR szFmt;
+	BOOL bDateSupported;
+};
+
+static TDLOPERATOR OPERATORS[] =
+{
+	{ TDCCAC_ADD,		IDS_CAD_CALC_ADD, 		_T("%s (+)"), TRUE },
+	{ TDCCAC_SUBTRACT,	IDS_CAD_CALC_SUBTRACT,	_T("%s (-)"), TRUE },
+	{ TDCCAC_MULTIPLY,	IDS_CAD_CALC_MULTIPLY,	_T("%s (*)"), FALSE },
+	{ TDCCAC_DIVIDE	,	IDS_CAD_CALC_DIVIDE,	_T("%s (/)"), FALSE },
+};
+const int NUM_OPS = sizeof(OPERATORS) / sizeof(TDLOPERATOR);
+
+// -------------------------------------------------------------------------
+
 static TDLCAD_TYPE LIST_TYPES[] = 
 {
 	{ IDS_CAD_NOTLIST,			TDCCA_NOTALIST },
@@ -713,23 +732,33 @@ void CCustomAttributeCalcPage::BuildFirstOperandCombo()
 		m_cbFirstOperand.SetSelectedAttribute(m_calc.opFirst.nAttributeID);
 }
 
-void CCustomAttributeCalcPage::BuildOperatorCombo()
+void CCustomAttributeCalcPage::BuildOperatorCombo(BOOL bSecondOpChanged)
 {
 	CLocalizer::EnableTranslation(m_cbOperators, FALSE);
 
 	m_cbOperators.ResetContent();
 
-	// Add/subtract supported by all
-	CDialogHelper::AddStringT(m_cbOperators, Misc::Format(_T("%s (+)"), CEnString(IDS_CAD_CALC_ADD)), TDCCAC_ADD);
-	CDialogHelper::AddStringT(m_cbOperators, Misc::Format(_T("%s (-)"), CEnString(IDS_CAD_CALC_SUBTRACT)), TDCCAC_SUBTRACT);
+	DWORD dwFirstOpDataType = GetDataType(m_calc.opFirst);
+	DWORD dwSecondOpDataType = GetDataType(m_calc.opSecond);
 
-	// Multiply/divide NOT supported by DATES
-	if (!IsDate(m_calc.opFirst.nAttributeID))
+	for (int nOp = 0; nOp < NUM_OPS; nOp++)
 	{
-		CDialogHelper::AddStringT(m_cbOperators, Misc::Format(_T("%s (*)"), CEnString(IDS_CAD_CALC_MULTIPLY)), TDCCAC_MULTIPLY);
-		CDialogHelper::AddStringT(m_cbOperators, Misc::Format(_T("%s (/)"), CEnString(IDS_CAD_CALC_DIVIDE)), TDCCAC_DIVIDE);
-	}
+		const TDLOPERATOR& op = OPERATORS[nOp];
 
+		if (bSecondOpChanged)
+		{
+			if (!TDCCUSTOMATTRIBUTECALCULATION::IsValidOperator(op.nOp, dwFirstOpDataType, dwSecondOpDataType))
+				continue;
+		}
+		else
+		{ 
+			if ((dwFirstOpDataType == TDCCA_DATE) && !op.bDateSupported)
+				continue;
+		}
+
+		CDialogHelper::AddStringT(m_cbOperators, Misc::Format(op.szFmt, CEnString(op.nIDName)), op.nOp);
+	}
+	
 	// restore selection
 	if (CDialogHelper::SelectItemByDataT(m_cbOperators, m_calc.nOperator) == CB_ERR)
 	{
@@ -850,7 +879,9 @@ void CCustomAttributeCalcPage::OnSelChangeOperator()
 void CCustomAttributeCalcPage::OnSelChangeSecondOperandAttribute()
 {
 	UpdateData();
+	BuildOperatorCombo(TRUE);
 	UpdateResultType();
+	EnableControls();
 
 	// Notify parent
 	GetParent()->SendMessage(WM_CUSTATTRIBCALCCHANGE, 0, (LPARAM)GetSafeHwnd());
