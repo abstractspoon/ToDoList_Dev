@@ -43,6 +43,7 @@ CTDLTaskTreeImportCtrl::CTDLTaskTreeImportCtrl()
 
 	CTDCToDoCtrlPreferenceHelper::PopulateStyles(prefs, m_styles);
 	m_styles[TDCS_READONLY] = TRUE;
+	m_styles[TDCS_ALLOWTREEITEMCHECKBOX] = FALSE;
 
 	SetGridlineColor(prefs.GetGridlineColor());
 	SetAlternateLineColor(prefs.GetAlternateLineColor());
