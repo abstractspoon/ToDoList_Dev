@@ -362,7 +362,9 @@ void CCustomAttributeListPage::EnableControls()
 	GetDlgItem(IDC_LISTTYPE)->EnableWindow(bEnableList);
 	GetDlgItem(IDC_DEFAULTLISTDATA)->EnableWindow(bEnableListData);
 	GetDlgItem(IDC_INSERTSYMBOL)->EnableWindow(bEnableListData);
+
 	GetDlgItem(IDC_BROWSEIMAGES)->EnableWindow(bEnableIconBtn);
+	GetDlgItem(IDC_BROWSEIMAGES)->ShowWindow(bEnableIconBtn ? SW_SHOW : SW_HIDE);
 }
 
 void CCustomAttributeListPage::OnEnable(BOOL bEnable)
