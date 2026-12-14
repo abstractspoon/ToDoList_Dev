@@ -3749,6 +3749,8 @@ BEGIN
     END
     POPUP "&Window"
     BEGIN
+        MENUITEM "&Close Tasklist",             ID_CLOSE
+        MENUITEM "Close All Other Tas&klists",  ID_CLOSEALLBUTTHIS
         MENUITEM "Clos&e All",                  ID_CLOSEALL
         MENUITEM SEPARATOR
         MENUITEM "Window 1",                    ID_WINDOW1, GRAYED
