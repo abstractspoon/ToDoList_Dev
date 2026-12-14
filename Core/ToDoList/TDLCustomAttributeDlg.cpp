@@ -644,51 +644,18 @@ void CCustomAttributeCalcPage::GetCalculation(TDCCUSTOMATTRIBUTECALCULATION& cal
 	calc = m_calc;
 }
 
-BOOL CCustomAttributeCalcPage::IsDate(TDC_ATTRIBUTE nAttribID) const
+DWORD CCustomAttributeCalcPage::GetDataType(TDC_ATTRIBUTE nAttribID) const
 {
 	if (TDCCUSTOMATTRIBUTEDEFINITION::IsCustomAttribute(nAttribID))
-	{
-		int nDef = m_aAttribDefs.Find(nAttribID);
-		ASSERT(nDef >= 0);
-
-		return m_aAttribDefs[nDef].IsDataType(TDCCA_DATE);
-	}
+		return m_aAttribDefs.GetAttributeDataType(nAttribID);
 
 	// else 
-	return (TDCCUSTOMATTRIBUTECALCULATIONOPERAND::GetDataType(nAttribID) == TDCCA_DATE);
+	return TDCCUSTOMATTRIBUTECALCULATIONOPERAND::GetDataType(nAttribID);
 }
 
-BOOL CCustomAttributeCalcPage::IsTimePeriod(TDC_ATTRIBUTE nAttribID) const
+DWORD CCustomAttributeCalcPage::GetDataType(const TDCCUSTOMATTRIBUTECALCULATIONOPERAND& op) const
 {
-	switch (nAttribID)
-	{
-	case TDCA_TIMEESTIMATE:
-	case TDCA_TIMESPENT:
-		return TRUE;
-
-	default:
-		if (TDCCUSTOMATTRIBUTEDEFINITION::IsCustomAttribute(nAttribID))
-		{
-			int nDef = m_aAttribDefs.Find(nAttribID);
-			ASSERT(nDef >= 0);
-
-			if (nDef >= 0)
-				return (m_aAttribDefs[nDef].IsDataType(TDCCA_TIMEPERIOD));
-		}
-		break;
-	}
-
-	return FALSE;
-}
-
-BOOL CCustomAttributeCalcPage::IsDate(const TDCCUSTOMATTRIBUTECALCULATIONOPERAND& op) const
-{
-	return (m_aAttribDefs.GetCalculationOperandDataType(op) == TDCCA_DATE);
-}
-
-BOOL CCustomAttributeCalcPage::IsTimePeriod(const TDCCUSTOMATTRIBUTECALCULATIONOPERAND& op) const
-{
-	return (m_aAttribDefs.GetCalculationOperandDataType(op) == TDCCA_TIMEPERIOD);
+	return m_aAttribDefs.GetCalculationOperandDataType(op);
 }
 
 int CCustomAttributeCalcPage::BuildFirstOperandFilter(CTDCAttributeMap& mapAttrib) const
@@ -794,8 +761,8 @@ void CCustomAttributeCalcPage::BuildSecondOperandCombo()
 	// Time Period    | + - | Date              | N
 	// Time Period    | + - | Time Period       | Y
 	//
-	BOOL bFirstIsDate = IsDate(m_calc.opFirst);
-	BOOL bFirstIsTime = IsTimePeriod(m_calc.opFirst);
+	BOOL bFirstIsDate = (GetDataType(m_calc.opFirst) == TDCCA_DATE);
+	BOOL bFirstIsTime = (GetDataType(m_calc.opFirst) == TDCCA_TIMEPERIOD);
 
 	POSITION pos = mapAttrib.GetStartPosition();
 
@@ -808,15 +775,17 @@ void CCustomAttributeCalcPage::BuildSecondOperandCombo()
 		{
 			if (bFirstIsTime)
 			{
-				bDelete = IsDate(nSecondAttrib);
+				bDelete = (GetDataType(nSecondAttrib) == TDCCA_DATE);
 			}
 			else if (bFirstIsDate)
 			{
-				bDelete = ((m_calc.nOperator == TDCCAC_ADD) && IsDate(nSecondAttrib));
+				bDelete = ((m_calc.nOperator == TDCCAC_ADD) && 
+							(GetDataType(nSecondAttrib) == TDCCA_DATE));
 			}
 			else // numeric
 			{
-				bDelete = IsDate(nSecondAttrib) || IsTimePeriod(nSecondAttrib);
+				bDelete = ((GetDataType(nSecondAttrib) == TDCCA_DATE) || 
+							(GetDataType(nSecondAttrib) == TDCCA_TIMEPERIOD));
 			}
 		}
 
