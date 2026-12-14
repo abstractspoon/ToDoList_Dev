@@ -453,7 +453,6 @@ protected:
 	afx_msg void OnWindow(UINT nCmdID);
 
 	// Menu command update handlers
-	afx_msg void OnUpdateActivateTaskView(CCmdUI* pCmdUI);
 	afx_msg void OnUpdateAddtimetologfile(CCmdUI* pCmdUI);
 	afx_msg void OnUpdateArchiveCompletedtasks(CCmdUI* pCmdUI);
 	afx_msg void OnUpdateArchiveSelectedCompletedTasks(CCmdUI* pCmdUI);

@@ -844,7 +844,7 @@ BEGIN_MESSAGE_MAP(CToDoListWnd, CFrameWnd)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_UNMAXTASKLISTANDCOMMENTS, OnUpdateUnmaximizeTasklistAndComments)
 	ON_UPDATE_COMMAND_UI(ID_WINDOW1, OnUpdateWindow)
 
-	ON_UPDATE_COMMAND_UI_RANGE(ID_ACTIVATEVIEW_TASKTREE, ID_ACTIVATEVIEW_UIEXTENSION16, OnUpdateActivateTaskView)
+	ON_UPDATE_COMMAND_UI_RANGE(ID_ACTIVATEVIEW_TASKTREE, ID_ACTIVATEVIEW_UIEXTENSION16, AlwaysEnabled)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_EDIT_SETPRIORITYNONE, ID_EDIT_SETPRIORITY10, OnUpdateSetPriority)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_FILE_SAVE_USERSTORAGE1, ID_FILE_SAVE_USERSTORAGE16, OnUpdateFileSaveToUserStorage)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_NEWTASK, ID_NEWSUBTASK, OnUpdateNewTask)
@@ -14214,14 +14214,6 @@ void CToDoListWnd::OnUpdateEditFindReplaceInTaskComments(CCmdUI* pCmdUI)
 void CToDoListWnd::OnViewShowRemindersWindow() 
 {
 	m_dlgReminders.ShowWindow();
-}
-
-void CToDoListWnd::OnUpdateActivateTaskView(CCmdUI* pCmdUI)
-{
-	if (m_nMaxState == TDCMS_MAXCOMMENTS)
-		pCmdUI->Enable(TRUE);
-	else
-		pCmdUI->Enable(TDC::MapActivateIDToTaskView(pCmdUI->m_nID) != GetToDoCtrl().GetActiveTaskView());
 }
 
 void CToDoListWnd::OnActivateTaskView(UINT nCmdID)
