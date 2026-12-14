@@ -49,8 +49,6 @@ static TDLCAD_TYPE DATA_TYPES[] =
 };
 const int NUM_DATATYPES = sizeof(DATA_TYPES) / sizeof(TDLCAD_TYPE);
 
-// -------------------------------------------------------------------------
-
 static CString GetDataTypeLabel(DWORD dwDataType)
 {
 	int nType = NUM_DATATYPES;
@@ -71,8 +69,8 @@ static TDLCAD_TYPE LIST_TYPES[] =
 {
 	{ IDS_CAD_NOTLIST,			TDCCA_NOTALIST },
 	{ IDS_CAD_AUTOLIST,			TDCCA_AUTOLIST },
-	{ IDS_CAD_FIXEDLIST,		TDCCA_FIXEDLIST },
 	{ IDS_CAD_AUTOMULTILIST,	TDCCA_AUTOMULTILIST },
+	{ IDS_CAD_FIXEDLIST,		TDCCA_FIXEDLIST },
 	{ IDS_CAD_FIXEDMULTILIST,	TDCCA_FIXEDMULTILIST },
 };
 
@@ -217,7 +215,7 @@ void CCustomAttributeListPage::BuildListCombo()
 
 	for (int nList = 0; nList < nNumList; nList++)
 	{
-		DWORD dwListType = LIST_TYPES[nList].dwType;
+		const TDLCAD_TYPE& list = LIST_TYPES[nList];
 
 		switch (m_dwDataType)
 		{
@@ -225,15 +223,15 @@ void CCustomAttributeListPage::BuildListCombo()
 		case TDCCA_BOOL:
 		case TDCCA_TIMEPERIOD:
 		case TDCCA_CALCULATION:
-			if (dwListType != TDCCA_NOTALIST)
+			if (list.dwType != TDCCA_NOTALIST)
 			{
 				continue;
 			}
 			break;
 
 		case TDCCA_FILELINK:
-			if ((dwListType != TDCCA_NOTALIST) &&
-				(dwListType != TDCCA_AUTOLIST))
+			if ((list.dwType != TDCCA_NOTALIST) &&
+				(list.dwType != TDCCA_AUTOLIST))
 			{
 				continue;
 			}
@@ -247,9 +245,9 @@ void CCustomAttributeListPage::BuildListCombo()
 
 		case TDCCA_ICON:
 			// fixed list type accepted only
-			if ((dwListType != TDCCA_NOTALIST) &&
-				(dwListType != TDCCA_FIXEDLIST) &&
-				(dwListType != TDCCA_FIXEDMULTILIST))
+			if ((list.dwType != TDCCA_NOTALIST) &&
+				(list.dwType != TDCCA_FIXEDLIST) &&
+				(list.dwType != TDCCA_FIXEDMULTILIST))
 			{
 				continue;
 			}
@@ -257,9 +255,9 @@ void CCustomAttributeListPage::BuildListCombo()
 
 		case TDCCA_FRACTION:
 			// single selection list type accepted only
-			if ((dwListType != TDCCA_NOTALIST) &&
-				(dwListType != TDCCA_FIXEDLIST) &&
-				(dwListType != TDCCA_AUTOLIST))
+			if ((list.dwType != TDCCA_NOTALIST) &&
+				(list.dwType != TDCCA_FIXEDLIST) &&
+				(list.dwType != TDCCA_AUTOLIST))
 			{
 				continue;
 			}
@@ -270,8 +268,7 @@ void CCustomAttributeListPage::BuildListCombo()
 			break;
 		}
 
-		int nIndex = m_cbListType.AddString(CEnString(LIST_TYPES[nList].nIDName));
-		m_cbListType.SetItemData(nIndex, LIST_TYPES[nList].dwType);
+		CDialogHelper::AddStringT(m_cbListType, list.nIDName, list.dwType);
 	}
 
 	// restore selection
