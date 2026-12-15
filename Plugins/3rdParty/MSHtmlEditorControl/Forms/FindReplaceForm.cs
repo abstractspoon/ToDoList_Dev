@@ -15,7 +15,7 @@ namespace MSDN.Html.Editor
     /// Find and Replace operations performed by the user control class
     /// Delegates need to be defined to reference the class instances
     /// </summary> 
-    internal partial class FindReplaceForm : Form
+    public partial class FindReplaceForm : Form
     {
         // constants defining the form sizes
         private const int FORM_HEIGHT_WITH_OPTION = 264;
@@ -68,6 +68,12 @@ namespace MSDN.Html.Editor
 
         } //FindReplaceForm
 
+		public void SetTabPageBackColor(Color backColor)
+		{
+			this.tabFind.BackColor = backColor;
+			this.tabReplace.BackColor = backColor;
+			this.panelInput.BackColor = backColor;
+		}
 
         /// <summary>
         /// Setup the properties based on the find or repalce functionality

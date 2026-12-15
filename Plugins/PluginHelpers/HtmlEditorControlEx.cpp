@@ -32,7 +32,8 @@ using namespace Abstractspoon::Tdl::PluginHelpers;
 
 HtmlEditorControlEx::HtmlEditorControlEx(Translator^ trans, bool fixupToolbarButtonSizes) 
 	: 
-	m_AutoFixupToolbarButtonsSize(fixupToolbarButtonSizes)
+	m_AutoFixupToolbarButtonsSize(fixupToolbarButtonSizes),
+	m_TabPageBackColor(SystemColors::Window)
 {
 	m_ToolbarRenderer = gcnew UIThemeToolbarRenderer();
 	m_ToolbarRenderer->SetUITheme(gcnew UITheme());
@@ -66,6 +67,7 @@ void HtmlEditorControlEx::SetTranslator(Translator^ trans)
 void HtmlEditorControlEx::SetUITheme(UITheme^ theme)
 {
 	m_ToolbarRenderer->SetUITheme(theme);
+	m_TabPageBackColor = (theme->IsDarkMode() ? SystemColors::ButtonFace : SystemColors::Window);
 
 	// This sets toolbar back colour too
 	BackColor = theme->GetAppDrawingColor(UITheme::AppColor::AppBackLight);
@@ -190,6 +192,13 @@ void HtmlEditorControlEx::PreShowDialog(Form^ dialog, Icon^ icon)
 
 		if ((s_SizeEditHtmlForm.Width > 0) && (s_SizeEditHtmlForm.Height > 0))
 			htmlDialog->Size = s_SizeEditHtmlForm;
+	}
+	else if (ISTYPE(dialog, FindReplaceForm))
+	{
+		auto htmlDialog = ASTYPE(dialog, FindReplaceForm);
+
+		htmlDialog->SetTabPageBackColor(m_TabPageBackColor);
+		m_Trans->Translate(dialog);
 	}
 	else // all others
 	{
