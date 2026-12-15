@@ -508,15 +508,16 @@ IL_COLUMNTYPE CTDLFindTaskExpressionListCtrl::GetCellType(int nRow, int nCol) co
 					return ILCT_POPUPMENU;
 
 				case FT_ICON:
-					if (TDCCUSTOMATTRIBUTEDEFINITION::IsCustomAttribute(nAttribID) && m_aCustAttribDefs.GetSize())
+					if (TDCCUSTOMATTRIBUTEDEFINITION::IsCustomAttribute(nAttribID) && 
+						m_aCustAttribDefs.GetSize())
 					{
 						const TDCCUSTOMATTRIBUTEDEFINITION* pDef = NULL;
-						GET_CUSTDEF_RET(m_aCustAttribDefs, nAttribID, pDef, ILCT_BROWSE);
+						GET_CUSTDEF_RET(m_aCustAttribDefs, nAttribID, pDef, ILCT_ICON);
 
 						if (pDef->IsList())
 							return ILCT_COMBO;
 					}
-					return ILCT_BROWSE;
+					return ILCT_ICON;
 
 				case FT_BOOL:
 				case FT_DEPENDENCY:
@@ -1733,3 +1734,12 @@ void CTDLFindTaskExpressionListCtrl::DrawCellText(CDC* pDC, int nRow, int nCol,
 	// all else
 	CInputListCtrl::DrawCellText(pDC, nRow, nCol, rText, sText, crText, nDrawTextFlags);
 }
+
+BOOL CTDLFindTaskExpressionListCtrl::DrawButton(CDC* pDC, int nRow, int nCol, const CString& sText, BOOL bSelected, CRect& rButton)
+{
+	if (GetCellType(nRow, nCol) == ILCT_ICON)
+		return CInputListCtrl::DrawIconButton(pDC, nRow, nCol, m_iconBrowse, IDI_ICON_SELECT, bSelected, rButton);
+
+	return CInputListCtrl::DrawButton(pDC, nRow, nCol, sText, bSelected, rButton);
+}
+

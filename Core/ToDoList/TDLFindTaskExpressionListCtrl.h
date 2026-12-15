@@ -20,6 +20,7 @@
 #include "..\shared\timeedit.h"
 #include "..\shared\datetimectrlex.h"
 #include "..\shared\checkcombobox.h"
+#include "..\Shared\Icon.h"
 
 #include <afxtempl.h>
 
@@ -79,6 +80,7 @@ protected:
 	TDCAUTOLISTDATA					m_tldListContents;
 	CTDCImageList					m_ilIcons;
 	BOOL							m_bIsoDateFormat;
+	CIcon							m_iconBrowse;
 
 	const CContentMgr&				m_mgrContent;
 
@@ -123,6 +125,7 @@ protected:
 	virtual void HideAllControls(const CWnd* pWndIgnore = NULL);
 	virtual COLORREF GetItemTextColor(int nItem, int nCol, BOOL bSelected, BOOL bDropHighlighted, BOOL bWndFocus) const;
 	virtual IL_COLUMNTYPE GetCellType(int nRow, int nCol) const;
+	virtual BOOL DrawButton(CDC* pDC, int nRow, int nCol, const CString& sText, BOOL bSelected, CRect& rButton);
 
 	void PrepareEdit(int nRow, int nCol);
 	void PrepareControl(CWnd& ctrl, int nRow, int nCol);

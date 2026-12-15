@@ -41,18 +41,13 @@ CTDLToolbarButtonListCtrl::~CTDLToolbarButtonListCtrl()
 {
 }
 
-
 BEGIN_MESSAGE_MAP(CTDLToolbarButtonListCtrl, CInputListCtrl)
-	//{{AFX_MSG_MAP(CTDLToolbarButtonListCtrl)
-		// NOTE - the ClassWizard will add and remove mapping macros here.
-	//}}AFX_MSG_MAP
 	ON_CBN_CLOSEUP(IDC_MENUID_COMBO, OnMenuItemCancel)
 	ON_CBN_SELENDCANCEL(IDC_MENUID_COMBO, OnMenuItemCancel)
 	ON_CBN_SELENDOK(IDC_MENUID_COMBO, OnMenuItemOK)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
-// CTDLToolbarButtonListCtrl message handlers
 
 BOOL CTDLToolbarButtonListCtrl::HasButtons() const
 {
@@ -98,7 +93,7 @@ void CTDLToolbarButtonListCtrl::InitState()
 	ShowGrid(TRUE, TRUE);
 
 	AddCol(_T("Menu Item"), GraphicsMisc::ScaleByDPIFactor(350), ILCT_COMBO);
-	AddCol(_T("Image"), GraphicsMisc::ScaleByDPIFactor(75), ILCT_BROWSE);
+	AddCol(_T("Image"), GraphicsMisc::ScaleByDPIFactor(75), ILCT_ICON);
 
 	SetAutoRowPrompt(CEnString(IDS_NEW_TOOLBARBUTTON));
 	AutoAdd(TRUE, FALSE);
@@ -236,6 +231,14 @@ void CTDLToolbarButtonListCtrl::DrawCellText(CDC* pDC, int nRow, int nCol,
 	{
 		CInputListCtrl::DrawCellText(pDC, nRow, nCol, rText, sText, crText, nDrawTextFlags);
 	}
+}
+
+BOOL CTDLToolbarButtonListCtrl::DrawButton(CDC* pDC, int nRow, int nCol, const CString& sText, BOOL bSelected, CRect& rButton)
+{
+	if (nCol == IMAGE_COL)
+		return CInputListCtrl::DrawIconButton(pDC, nRow, nCol, m_iconBrowse, IDI_ICON_SELECT, bSelected, rButton);
+
+	return CInputListCtrl::DrawButton(pDC, nRow, nCol, sText, bSelected, rButton);
 }
 
 BOOL CTDLToolbarButtonListCtrl::CanEditCell(int nRow, int nCol) const

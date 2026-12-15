@@ -11,6 +11,7 @@
 #include "dlgunits.h"
 #include "MessageBox.h"
 #include "DialogHelper.h"
+#include "Icon.h"
 
 #include "..\3rdParty\OSVersion.h"
 
@@ -663,6 +664,18 @@ void CInputListCtrl::DrawIconButton(CDC* pDC, const CRect& rBtn, HICON hIcon, DW
 	DrawBlankButton(pDC, rBtn, dwState);
 
 	GraphicsMisc::DrawCentred(pDC, hIcon, rBtn);
+}
+
+BOOL CInputListCtrl::DrawIconButton(CDC* pDC, int nRow, int nCol, CIcon& icon, UINT nIconID, BOOL bSelected, CRect& rButton) const
+{
+	if (!GetButtonRect(nRow, nCol, rButton))
+		return FALSE;
+
+	if (!icon.IsValid() && !icon.Load(nIconID))
+		return FALSE;
+
+	DrawIconButton(pDC, rButton, icon, GetButtonState(nRow, nCol, bSelected));
+	return TRUE;
 }
 
 void CInputListCtrl::DrawDateButton(CDC* pDC, const CRect& rBtn, DWORD dwState) const
