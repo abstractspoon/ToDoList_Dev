@@ -4,7 +4,6 @@
 #if _MSC_VER > 1000
 #pragma once
 #endif // _MSC_VER > 1000
-// BurndownWnd.h : header file
 //
 /////////////////////////////////////////////////////////////////////////////
 
@@ -27,10 +26,29 @@
 #include "..\Interfaces\IUIExtension.h"
 
 /////////////////////////////////////////////////////////////////////////////
-// CBurndownWnd dialog
 
 class CBurndownWnd : public CDialog, public IUIExtensionWindow
 {
+private:
+	struct IDLETASKS
+	{
+		IDLETASKS(CBurndownWnd& wnd);
+
+		void RebuildGraph(BOOL bSortData) { m_bRebuildGraph = TRUE; m_bSortDataOnRebuild = bSortData; }
+		BOOL Process();
+
+	protected:
+		CBurndownWnd& m_wnd;
+
+		BOOL m_bRebuildGraph;
+		BOOL m_bSortDataOnRebuild;
+
+	protected:
+		BOOL HasTasks() const;
+	};
+
+	friend struct IDLETASKS;
+
 public:
 	CBurndownWnd(CWnd* pParent = NULL);
 	virtual ~CBurndownWnd();
@@ -44,6 +62,7 @@ public:
 
 	HWND GetHwnd() const { return GetSafeHwnd(); }
 	void FilterToolTipMessage(MSG* pMsg);
+	bool DoIdleProcessing() { return (m_idleTasks.Process() != FALSE); }
 	
 	void SetUITheme(const UITHEME* pTheme);
 	void SetTaskFont(HFONT hFont);
@@ -58,7 +77,6 @@ public:
 	bool CanDoAppCommand(IUI_APPCOMMAND nCmd, const IUIAPPCOMMANDDATA* pData) const;
 
 	// Not required
-	bool DoIdleProcessing() { return false; }
 	bool ProcessMessage(MSG* /*pMsg*/) { return false; }
 	void SetReadOnly(bool /*bReadOnly*/) {}
 	bool GetLabelEditRect(LPRECT /*pEdit*/) { return false; }
@@ -90,13 +108,15 @@ protected:
 
 	BURNDOWN_GRAPH m_nActiveGraph;
 	BURNDOWN_GRAPHOPTION m_nSelOption;
-	DWORD m_dwUpdateGraphOnShow;
 	BOOL m_bUpdatingSlider;
 	BOOL m_bVisible;
 	COleDateTimeRange m_dtDataRange;
 	
 	COleDateTimeRange m_dtPrevActiveRange;
 	CString m_sPrevCustomGraph;
+
+private:
+	IDLETASKS m_idleTasks;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
@@ -111,12 +131,10 @@ protected:
 	afx_msg void OnHelp();
 	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
 	afx_msg void OnSelChangeGraph();
-	afx_msg void OnShowWindow(BOOL bShow, UINT nStatus);
 	afx_msg void OnNcDestroy();
 	afx_msg void OnSelChangeOption();
 	afx_msg void OnPreferences();
 
-	afx_msg LRESULT OnRebuildGraph(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnActiveDateRangeChange(WPARAM wp, LPARAM lp);
 	DECLARE_MESSAGE_MAP()
 
@@ -126,7 +144,7 @@ protected:
 	void BuildData(const ITASKLISTBASE* pTasks, HTASKITEM hTask, BOOL bAndSiblings, BOOL bCheckExist);
 	BOOL UpdateCustomAttributeDefinitions(const ITASKLISTBASE* pTasks);
 
-	void RebuildGraph(BOOL bSortData, BOOL bUpdateExtents, BOOL bCheckVisibility);
+	void RebuildGraph(BOOL bSortData);
 	void UpdateRangeSlider(const COleDateTimeRange& dtActiveRange);
 	void UpdateActiveRangeLabel(const COleDateTimeRange& dtActiveRange);
 	void UpdateRangeSliderStep();

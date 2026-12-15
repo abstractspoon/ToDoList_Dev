@@ -39,21 +39,40 @@ const BURNDOWN_GRAPH DEF_GRAPH = BCG_TIMESERIES_INCOMPLETETASKS;
 const int DATE_RANGE_WIDTH = GraphicsMisc::ScaleByDPIFactor(400);
 
 /////////////////////////////////////////////////////////////////////////////
+// Private class
 
-enum // m_dwUpdateGraphOnShow
+CBurndownWnd::IDLETASKS::IDLETASKS(CBurndownWnd& wnd)
+	:
+	m_wnd(wnd),
+	m_bRebuildGraph(FALSE),
+	m_bSortDataOnRebuild(FALSE)
 {
-	REBUILD_GRAPH	= 0x01,
-	RESORT_DATA		= 0x02,
-	UPDATE_EXTENTS	= 0x04
-};
+}
+
+BOOL CBurndownWnd::IDLETASKS::Process()
+{
+	if (m_bRebuildGraph)
+	{
+		m_wnd.RebuildGraph(m_bSortDataOnRebuild);
+
+		m_bRebuildGraph = m_bSortDataOnRebuild = FALSE;
+	}
+
+	return HasTasks();
+}
+
+BOOL CBurndownWnd::IDLETASKS::HasTasks() const
+{
+	return m_bRebuildGraph;
+}
 
 /////////////////////////////////////////////////////////////////////////////
-// CBurndownWnd dialog
+// CBurndownWnd
 
 CBurndownWnd::CBurndownWnd(CWnd* pParent)
 	: 
 	CDialog(IDD_STATISTICS_DLG, pParent),
-	m_dwUpdateGraphOnShow(0),
+	m_idleTasks(*this),
 	m_dtDataRange(DHD_BEGINTHISMONTH, DHD_ENDTHISMONTH),
 	m_chart(m_data),
 	m_dlgPrefs(m_mapGraphs, this),
@@ -86,7 +105,6 @@ void CBurndownWnd::DoDataExchange(CDataExchange* pDX)
 	m_cbOptions.DDX(pDX, m_nSelOption);
 }
 
-
 BEGIN_MESSAGE_MAP(CBurndownWnd, CDialog)
 	ON_WM_CTLCOLOR()
 	ON_WM_SIZE()
@@ -95,16 +113,13 @@ BEGIN_MESSAGE_MAP(CBurndownWnd, CDialog)
 	ON_WM_HELPINFO()
 	ON_CBN_SELENDOK(IDC_DISPLAY, OnSelChangeGraph)
 	ON_CBN_SELENDOK(IDC_OPTIONS, OnSelChangeOption)
-	ON_WM_SHOWWINDOW()
 	ON_WM_ERASEBKGND()
 	ON_WM_NCDESTROY()
 
-	ON_MESSAGE(WM_REBUILDGRAPH, OnRebuildGraph)
 	ON_REGISTERED_MESSAGE(RANGE_CHANGED, OnActiveDateRangeChange)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
-// CBurndownWnd message handlers
 
 void CBurndownWnd::OnNcDestroy()
 {
@@ -384,14 +399,14 @@ void CBurndownWnd::UpdateTasks(const ITaskList* pTaskList, IUI_UPDATETYPE nUpdat
 
 			UpdateCustomAttributeDefinitions(pTasks);
 			BuildData(pTasks, pTasks->GetFirstTask(), TRUE, FALSE);
-			RebuildGraph(TRUE, TRUE, TRUE);
+			m_idleTasks.RebuildGraph(TRUE);
 		}
 		break;
 		
 	case IUI_NEW:
 		{
 			BuildData(pTasks, pTasks->GetFirstTask(), TRUE, TRUE);
-			RebuildGraph(TRUE, TRUE, TRUE);
+			m_idleTasks.RebuildGraph(TRUE);
 		}
 		break;
 		
@@ -399,14 +414,14 @@ void CBurndownWnd::UpdateTasks(const ITaskList* pTaskList, IUI_UPDATETYPE nUpdat
 		{
 			UpdateCustomAttributeDefinitions(pTasks);
 			UpdateTask(pTasks, pTasks->GetFirstTask(), nUpdate, TRUE);
-			RebuildGraph(TRUE, TRUE, TRUE);
+			m_idleTasks.RebuildGraph(TRUE);
 		}
 		break;
 		
 	case IUI_DELETE:
 		if (RemoveDeletedTasks(pTasks))
 		{
-			RebuildGraph(FALSE, TRUE, TRUE);
+			m_idleTasks.RebuildGraph(FALSE);
 		}
 		break;
 		
@@ -634,22 +649,12 @@ void CBurndownWnd::ResizeSlider(int nParentWidth)
 	m_sliderDateRange.ResizeToFit(nParentWidth - 10 - rSlider.left);
 }
 
-void CBurndownWnd::RebuildGraph(BOOL bSortData, BOOL bUpdateExtents, BOOL bCheckVisibility)
+void CBurndownWnd::RebuildGraph(BOOL bSortData) // Idle task
 {
-	if (bCheckVisibility && !m_bVisible)
-	{
-		m_dwUpdateGraphOnShow = REBUILD_GRAPH;
-		m_dwUpdateGraphOnShow |= (bSortData ? RESORT_DATA : 0);
-		m_dwUpdateGraphOnShow |= (bUpdateExtents ? UPDATE_EXTENTS : 0);
-		
-		return;
-	}
-
 	if (bSortData)
 		m_data.Sort();
 	
-	if (bUpdateExtents)
-		m_data.GetDataExtents(m_dtDataRange);
+	m_data.GetDataExtents(m_dtDataRange);
 
 	// Only restore previous range if it's wholly contained within the data
 	const COleDateTimeRange dtDataRange(CDateHelper::GetStartOfMonth(m_dtDataRange.GetStart()),
@@ -716,32 +721,6 @@ void CBurndownWnd::OnSelChangeGraph()
 {
 	UpdateData();
 	SetActiveGraph(m_nActiveGraph, TRUE); // Rebuild
-}
-
-void CBurndownWnd::OnShowWindow(BOOL bShow, UINT nStatus)
-{
-	CDialog::OnShowWindow(bShow, nStatus);
-
-	m_bVisible = bShow;
-
-	if (bShow && m_dwUpdateGraphOnShow)
-	{
-		ASSERT(m_dwUpdateGraphOnShow & REBUILD_GRAPH);
-		SendMessage(WM_REBUILDGRAPH);
-	}
-}
-
-LRESULT CBurndownWnd::OnRebuildGraph(WPARAM /*wp*/, LPARAM /*lp*/)
-{
-	ASSERT(m_dwUpdateGraphOnShow & REBUILD_GRAPH);
-
-	BOOL bSortData = (m_dwUpdateGraphOnShow & RESORT_DATA);
-	BOOL bUpdateExtents = (m_dwUpdateGraphOnShow & UPDATE_EXTENTS);
-
-	m_dwUpdateGraphOnShow = 0;
-	RebuildGraph(bSortData, bUpdateExtents, FALSE);
-
-	return 0L;
 }
 
 BOOL CBurndownWnd::GetSliderDateRange(COleDateTimeRange& dtActiveRange) const
