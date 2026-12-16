@@ -63,7 +63,7 @@ namespace MSDN.Html.Editor
 			this.tabFind.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.tabFind.Location = new System.Drawing.Point(4, 22);
 			this.tabFind.Name = "tabFind";
-			this.tabFind.Size = new System.Drawing.Size(292, 139);
+			this.tabFind.Size = new System.Drawing.Size(292, 135);
 			this.tabFind.TabIndex = 0;
 			this.tabFind.Text = "Find";
 			// 
@@ -86,7 +86,7 @@ namespace MSDN.Html.Editor
 			this.bCancel.Name = "bCancel";
 			this.bCancel.Size = new System.Drawing.Size(75, 23);
 			this.bCancel.TabIndex = 5;
-			this.bCancel.Text = "Cancel";
+			this.bCancel.Text = "Close";
 			this.bCancel.UseVisualStyleBackColor = false;
 			// 
 			// bFindNext

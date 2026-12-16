@@ -101,6 +101,7 @@ BOOL FIND_STATE::Initialise(HWND hwndParent,
 	pFindReplaceDlg->CenterWindow(pParent);
 	pFindReplaceDlg->SetActiveWindow();
 	pFindReplaceDlg->ShowWindow(SW_SHOW);
+	pFindReplaceDlg->SetDlgItemText(IDCANCEL, _T("Close"));
 
 	return TRUE;
 }
