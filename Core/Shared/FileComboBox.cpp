@@ -10,9 +10,12 @@
 #include "DialogHelper.h"
 #include "webmisc.h"
 
-// CFileComboBox::CMultiFileEdit //////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////
+// CFileComboBox::CMultiFileEdit 
 
-CFileComboBox::CMultiFileEdit::CMultiFileEdit(int nEditStyle) : CFileEdit(nEditStyle)
+CFileComboBox::CMultiFileEdit::CMultiFileEdit(int nEditStyle, LPCTSTR szFilter) 
+	: 
+	CFileEdit(nEditStyle, szFilter)
 {
 
 }
@@ -48,17 +51,18 @@ void CFileComboBox::CMultiFileEdit::HandleBrowseForFile(CEnFileDialog& dlg)
 	}
 }
 
-// CFileComboBox //////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////
+// CFileComboBox
 
 const int ICON_SIZE		= GraphicsMisc::ScaleByDPIFactor(16);
 const int MAX_DROPWIDTH = GraphicsMisc::ScaleByDPIFactor(400);
 
-///////////////////////////////////////////////////////////////////////////
+// --------------------------------------------------------------
 
-CFileComboBox::CFileComboBox(int nEditStyle) 
+CFileComboBox::CFileComboBox(int nEditStyle, LPCTSTR szFilter)
 	: 
 	CAutoComboBox(&m_fileEdit, ACBS_ALLOWDELETE | ACBS_ADDTOSTART),
-	m_fileEdit(nEditStyle),
+	m_fileEdit(nEditStyle, szFilter),
 	m_fileIcons(FALSE), // small icons
 	m_bReadOnly(FALSE)
 {
@@ -81,8 +85,9 @@ BEGIN_MESSAGE_MAP(CFileComboBox, CAutoComboBox)
 	ON_WM_CTLCOLOR()
 	ON_WM_PAINT()
 	END_MESSAGE_MAP()
+
+// --------------------------------------------------------------
 	
-// CFileComboBox message handlers
 BOOL CFileComboBox::PreCreateWindow(CREATESTRUCT& cs)
 {
 	// only support combos with edit boxes
