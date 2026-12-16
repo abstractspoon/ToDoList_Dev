@@ -4,8 +4,6 @@
 #if _MSC_VER > 1000
 #pragma once
 #endif // _MSC_VER > 1000
-// RemoteFileDialog.h : header file
-//
 
 #include "fileedit.h"
 #include "runtimedlg.h"
@@ -60,10 +58,13 @@ public:
 					  LPCTSTR szFilters = NULL, 
 					  LPCTSTR szInitialFolder = NULL, 
 					  HICON hIcon = NULL);
-
 	virtual ~CRemoteFileDialog();
 
-	int DoModal(IPreferences* pPrefs, LPCTSTR szKey, DWORD dwOptions = RFD_DOWNLOAD | RFD_FILEMUSTEXIST | RFD_MULTISELECT, LPCTSTR szFilename = NULL);
+	int DoModal(IPreferences* pPrefs, 
+				LPCTSTR szKey, 
+				DWORD dwOptions = RFD_DOWNLOAD | RFD_FILEMUSTEXIST | RFD_MULTISELECT, 
+				LPCTSTR szFilename = NULL,
+				LPCTSTR szCaption = NULL);
 
 	BOOL IsRootFolder() { return m_bRoot; }
 	CString GetFolder() { return m_bRoot ? _T("") : m_sCurFolder; }
@@ -73,14 +74,11 @@ public:
 	void GetPaths(CFileResultArray& aFiles) { aFiles.Copy(m_aFiles); }
 
 protected:
-// Dialog Data
-	//{{AFX_DATA(CRemoteFileDialog)
 	CComboBox	m_cbFileTypes;
 	CListCtrl	m_lcFiles;
 	CString	m_sCurFolder;
 	CString	m_sFilenames;
 	CString	m_sServer;
-	//}}AFX_DATA
 	CString m_sFilterExt;
 	CFileEdit	m_eCurFolder;
 	CFileEdit	m_eFilename;
@@ -124,28 +122,19 @@ protected:
 	BOOL m_bRoot;
 	BOOL m_bInitReport;
 
-// Overrides
-	// ClassWizard generated virtual function overrides
-	//{{AFX_VIRTUAL(CRemoteFileDialog)
-	protected:
+protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
-	//}}AFX_VIRTUAL
 	virtual void OnOK();
 	virtual void PostCreate();
+	virtual BOOL OnInitDialog();
 
-// Implementation
 protected:
-
-	// Generated message map functions
-	//{{AFX_MSG(CRemoteFileDialog)
 	afx_msg void OnSelchangeFiletypes();
 	afx_msg void OnChangeFilename();
 	afx_msg void OnDblclkFilelist(NMHDR* pNMHDR, LRESULT* pResult);
-	virtual BOOL OnInitDialog();
 	afx_msg void OnItemchangedFilelist(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 	afx_msg void OnGetMinMaxInfo(MINMAXINFO FAR* lpMMI);
-	//}}AFX_MSG
 	afx_msg void OnToolbarDropDown(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnViewMenu();
 	afx_msg void OnUpOneLevel();
@@ -173,8 +162,5 @@ protected:
 	static CString FormatDate(double dDate);
 	static int CALLBACK SortProc(LPARAM lParam1, LPARAM lParam2, LPARAM lParamSort);
 };
-
-//{{AFX_INSERT_LOCATION}}
-// Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 
 #endif // !defined(AFX_REMOTEFILEDIALOG_H__1EB7B1E7_62C6_4402_945E_D60A50455E39__INCLUDED_)

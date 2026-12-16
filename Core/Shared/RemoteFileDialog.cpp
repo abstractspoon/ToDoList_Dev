@@ -75,7 +75,6 @@ FILERESULT::FILERESULT(LPCTSTR szFilePath, DWORD size)
 }
 
 /////////////////////////////////////////////////////////////////////////////
-// CRemoteFileDialog dialog
 
 CRemoteFileDialog::CRemoteFileDialog(CFtpConnection* pConnection, LPCTSTR szServer, LPCTSTR szFilters, LPCTSTR szInitialFolder, HICON hIcon)
 	: 
@@ -94,8 +93,6 @@ CRemoteFileDialog::CRemoteFileDialog(CFtpConnection* pConnection, LPCTSTR szServ
 {
 	ASSERT(m_pConnection);
 
-	//{{AFX_DATA_INIT(CRemoteFileDialog)
-	//}}AFX_DATA_INIT
 	AddRCControl(_T("LTEXT"), _T(""), _T("Server"), 0, 0, 7, 8, 57, 8, IDC_SERVERLABEL);
 	AddRCControl(_T("EDITTEXT"), _T(""), szServer, ES_AUTOHSCROLL | ES_READONLY, 0, 65, 7, 152, 13, IDC_SERVER);
 	AddRCControl(_T("PUSHBUTTON"), _T(""), _T("Modify..."), WS_TABSTOP, 0, 221, 3, 50, 14, IDCHANGESERVER);
@@ -124,14 +121,13 @@ CRemoteFileDialog::~CRemoteFileDialog()
 void CRemoteFileDialog::DoDataExchange(CDataExchange* pDX)
 {
 	CRuntimeDlg::DoDataExchange(pDX);
-	//{{AFX_DATA_MAP(CRemoteFileDialog)
+
 	DDX_Control(pDX, IDC_CURRENTFOLDER, m_eCurFolder);
 	DDX_Control(pDX, IDC_FILETYPES, m_cbFileTypes);
 	DDX_Control(pDX, IDC_FILELIST, m_lcFiles);
 	DDX_Text(pDX, IDC_CURRENTFOLDER, m_sCurFolder);
 	DDX_Text(pDX, IDC_FILENAME, m_sFilenames);
 	DDX_Control(pDX, IDC_FILENAME, m_eFilename);
-	//}}AFX_DATA_MAP
 
 	if (pDX->m_bSaveAndValidate)
 	{
@@ -146,14 +142,12 @@ void CRemoteFileDialog::DoDataExchange(CDataExchange* pDX)
 
 
 BEGIN_MESSAGE_MAP(CRemoteFileDialog, CRuntimeDlg)
-	//{{AFX_MSG_MAP(CRemoteFileDialog)
 	ON_CBN_SELCHANGE(IDC_FILETYPES, OnSelchangeFiletypes)
 	ON_EN_CHANGE(IDC_FILENAME, OnChangeFilename)
 	ON_NOTIFY(NM_DBLCLK, IDC_FILELIST, OnDblclkFilelist)
 	ON_NOTIFY(LVN_ITEMCHANGED, IDC_FILELIST, OnItemchangedFilelist)
 	ON_WM_SIZE()
 	ON_WM_GETMINMAXINFO()
-	//}}AFX_MSG_MAP
 	ON_NOTIFY(TBN_DROPDOWN, AFX_IDW_TOOLBAR, OnToolbarDropDown)
 	ON_NOTIFY_EX(TTN_NEEDTEXT, 0, OnToolbarNeedText)
 	ON_COMMAND(IDCHANGESERVER, OnChangeServer)
@@ -163,7 +157,6 @@ BEGIN_MESSAGE_MAP(CRemoteFileDialog, CRuntimeDlg)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
-// CRemoteFileDialog message handlers
 
 BOOL CRemoteFileDialog::OnInitDialog() 
 {
@@ -230,8 +223,7 @@ BOOL CRemoteFileDialog::OnInitDialog()
 	m_eFilename.SetFocus();
 	m_sbGrip.Initialize(this);
 
-	return FALSE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return FALSE;
 }
 
 void CRemoteFileDialog::PostCreate()
@@ -288,12 +280,12 @@ void CRemoteFileDialog::PostCreate()
 	SetCurrentFolder(m_sCurFolder);
 }
 
-int CRemoteFileDialog::DoModal(IPreferences* pPrefs, LPCTSTR szKey, DWORD dwOptions, LPCTSTR szFilename) 
+int CRemoteFileDialog::DoModal(IPreferences* pPrefs, LPCTSTR szKey, DWORD dwOptions, LPCTSTR szFilename, LPCTSTR szCaption)
 { 
 	m_pPrefs = pPrefs;
 	m_sPrefKey = szKey;
 
-	CString sCaption;
+	CString sCaption(szCaption);
 
 	if (dwOptions & RFD_UPLOAD)
 	{
@@ -304,21 +296,26 @@ int CRemoteFileDialog::DoModal(IPreferences* pPrefs, LPCTSTR szKey, DWORD dwOpti
 
 			m_eFilename.EnableStyle(FES_FOLDERS);
 
-			sCaption = CEnString(_T("Save To Folder"));
+			if (sCaption.IsEmpty())
+				sCaption = CEnString(_T("Save To Folder"));
 		}
 		else
 		{
-			sCaption = CEnString(_T("Save As"));
+			if (sCaption.IsEmpty())
+				sCaption = CEnString(_T("Save As"));
 		}
 	}
 	else // download
 	{
 		dwOptions |= RFD_FILEMUSTEXIST;
 
-		if (dwOptions & RFD_MULTISELECT)
-			sCaption = CEnString(_T("Select Files to Download"));
-		else
-			sCaption = CEnString(_T("Select File to Download"));
+		if (sCaption.IsEmpty())
+		{
+			if (dwOptions & RFD_MULTISELECT)
+				sCaption = CEnString(_T("Select Files to Download"));
+			else
+				sCaption = CEnString(_T("Select File to Download"));
+		}
 	}
 
 	m_sFilenames = szFilename;
