@@ -50,7 +50,7 @@
 			this.m_FromDateCtrl.Location = new System.Drawing.Point(102, 53);
 			this.m_FromDateCtrl.Margin = new System.Windows.Forms.Padding(2);
 			this.m_FromDateCtrl.Name = "m_FromDateCtrl";
-			this.m_FromDateCtrl.Size = new System.Drawing.Size(110, 21);
+			this.m_FromDateCtrl.Size = new System.Drawing.Size(110, 20);
 			this.m_FromDateCtrl.TabIndex = 30;
 			// 
 			// m_ToTimeCombo
@@ -75,9 +75,9 @@
 			this.label2.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.label2.Location = new System.Drawing.Point(0, 3);
 			this.label2.Name = "label2";
-			this.label2.Size = new System.Drawing.Size(60, 13);
+			this.label2.Size = new System.Drawing.Size(67, 13);
 			this.label2.TabIndex = 38;
-			this.label2.Text = "Time Spent";
+			this.label2.Text = "Elapsed time";
 			// 
 			// label3
 			// 
@@ -85,7 +85,7 @@
 			this.label3.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.label3.Location = new System.Drawing.Point(0, 57);
 			this.label3.Name = "label3";
-			this.label3.Size = new System.Drawing.Size(31, 13);
+			this.label3.Size = new System.Drawing.Size(29, 13);
 			this.label3.TabIndex = 38;
 			this.label3.Text = "Start";
 			// 
@@ -95,7 +95,7 @@
 			this.label4.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.label4.Location = new System.Drawing.Point(0, 87);
 			this.label4.Name = "label4";
-			this.label4.Size = new System.Drawing.Size(25, 13);
+			this.label4.Size = new System.Drawing.Size(26, 13);
 			this.label4.TabIndex = 38;
 			this.label4.Text = "End";
 			// 
@@ -105,7 +105,7 @@
 			this.label5.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.label5.Location = new System.Drawing.Point(0, 113);
 			this.label5.Name = "label5";
-			this.label5.Size = new System.Drawing.Size(52, 13);
+			this.label5.Size = new System.Drawing.Size(51, 13);
 			this.label5.TabIndex = 38;
 			this.label5.Text = "Comment";
 			// 
@@ -122,7 +122,7 @@
 			this.m_TimeSpentEdit.DecimalMode = false;
 			this.m_TimeSpentEdit.Location = new System.Drawing.Point(102, 0);
 			this.m_TimeSpentEdit.Name = "m_TimeSpentEdit";
-			this.m_TimeSpentEdit.Size = new System.Drawing.Size(110, 21);
+			this.m_TimeSpentEdit.Size = new System.Drawing.Size(110, 20);
 			this.m_TimeSpentEdit.TabIndex = 40;
 			// 
 			// label6
@@ -131,7 +131,7 @@
 			this.label6.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.label6.Location = new System.Drawing.Point(215, 3);
 			this.label6.Name = "label6";
-			this.label6.Size = new System.Drawing.Size(34, 13);
+			this.label6.Size = new System.Drawing.Size(33, 13);
 			this.label6.TabIndex = 38;
 			this.label6.Text = "hours";
 			// 
@@ -141,7 +141,7 @@
 			this.m_AddToTimeSpentCheckBox.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.m_AddToTimeSpentCheckBox.Location = new System.Drawing.Point(102, 28);
 			this.m_AddToTimeSpentCheckBox.Name = "m_AddToTimeSpentCheckBox";
-			this.m_AddToTimeSpentCheckBox.Size = new System.Drawing.Size(186, 17);
+			this.m_AddToTimeSpentCheckBox.Size = new System.Drawing.Size(185, 17);
 			this.m_AddToTimeSpentCheckBox.TabIndex = 41;
 			this.m_AddToTimeSpentCheckBox.Text = "Also add time to task \'Time Spent\'";
 			this.m_AddToTimeSpentCheckBox.UseVisualStyleBackColor = true;

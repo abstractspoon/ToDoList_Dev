@@ -1441,7 +1441,7 @@ STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Add Time to Task Log File"
 FONT 8, "Tahoma"
 BEGIN
-    LTEXT           "&Time Spent",IDC_STATIC,7,10,63,8
+    LTEXT           "Elapsed &time",IDC_STATIC,7,10,63,8
     EDITTEXT        IDC_LOGGEDTIME,73,7,74,13,ES_AUTOHSCROLL
     CONTROL         "Also add time to task 'Time Spent'",
                     IDC_ADDTIMETOTIMESPENT,"Button",BS_AUTOCHECKBOX | 
