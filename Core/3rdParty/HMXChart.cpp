@@ -24,6 +24,7 @@ static char THIS_FILE[] = __FILE__;
 #define HMX_AREA_MINAXIS	50		// pixels
 #define HMX_XSCALE_OFFSET   14		// pixels
 #define HMX_GRAPH_MARGINS	15		// pixels
+#define HMX_AXES_TEXTMARGIN	4		// pixels
 
 /////////////////////////////////////////////////////////////////////////////
 
@@ -751,10 +752,10 @@ BOOL CHMXChart::DrawYScale(CDC & dc)
 					int nBot = m_rectYAxis.bottom + nFontSize / 2 - (int)((dY*(f)) * m_rectData.Height() / (m_dYMax - m_dYMin));
 					ASSERT(nBot > nTop);
 
-					CRect rTick(m_rectYAxis.left, nTop, m_rectYAxis.right - 4, nBot);
+					CRect rTick(m_rectYAxis.left, nTop, (m_rectYAxis.right - HMX_AXES_TEXTMARGIN), nBot);
 					dc.DrawText(sTick, &rTick, nFlags);
 
-					int nLabelLeft = (m_rectYAxis.right - 4 - dc.GetTextExtent(sTick).cx);
+					int nLabelLeft = (m_rectYAxis.right - HMX_AXES_TEXTMARGIN - dc.GetTextExtent(sTick).cx);
 					rTitle.right = min(rTitle.right, nLabelLeft);
 				}
 			}
@@ -1787,7 +1788,7 @@ int CHMXChart::CalcAxisSize(const CRect& rAvail, CDC& dc) const
 			dc.SelectObject(pFontOld);
 		}
 
-		nAxisSize = max(HMX_AREA_MINAXIS, max(nXAxisHeight, nYAxisWidth));
+		nAxisSize = max(HMX_AREA_MINAXIS, (max(nXAxisHeight, nYAxisWidth) + HMX_AXES_TEXTMARGIN));
 	}
 	
 	return nAxisSize;
