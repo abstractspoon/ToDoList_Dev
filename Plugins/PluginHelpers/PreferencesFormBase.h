@@ -3,6 +3,7 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
 #include "FormsUtil.h"
+#include "HelpButton.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -19,7 +20,8 @@ namespace Abstractspoon
 			public ref class PreferencesFormBase : Windows::Forms::Form
 			{
 			public:
-				PreferencesFormBase();
+				PreferencesFormBase(); // For Designer
+				PreferencesFormBase(IntPtr hwndNotify, String^ helpId);
 
 			protected:
 				System::Windows::Forms::Button^ m_Cancel;
@@ -27,13 +29,16 @@ namespace Abstractspoon
 				System::Windows::Forms::Label^  m_Error;
 
 				PanelEx^  m_Panel;
+				Abstractspoon::Tdl::PluginHelpers::HelpButton^ m_Help;
 
 			protected:
 				virtual void OnPaint(Windows::Forms::PaintEventArgs^ e) override;
 				virtual void OnSizeChanged(EventArgs^ e) override;
 
+			private:
+				void InitializeComponent(IntPtr hwndNotify, String^ helpId);
+
 			protected:
-				void InitializeComponent();
 				void EnableOK(bool enable);
 
 			};

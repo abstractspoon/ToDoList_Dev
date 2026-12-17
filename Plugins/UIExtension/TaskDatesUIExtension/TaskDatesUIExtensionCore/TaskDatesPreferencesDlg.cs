@@ -20,7 +20,9 @@ namespace TaskDatesUIExtension
 
 		// ---------------------------------------------
 
-		public TaskDatesPreferencesDlg(Translator trans)
+		public TaskDatesPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
+			:
+			base(hwndHelpNotify, helpId)
 		{
 			m_Trans = trans;
 

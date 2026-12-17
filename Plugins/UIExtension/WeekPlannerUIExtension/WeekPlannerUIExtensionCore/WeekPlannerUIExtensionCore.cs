@@ -412,7 +412,7 @@ namespace WeekPlannerUIExtension
 
 		private void InitializeComponent()
 		{
-			m_PrefsDlg = new WeekPlannerPreferencesDlg(this, m_Trans);
+			m_PrefsDlg = new WeekPlannerPreferencesDlg(m_HwndParent, (m_TypeId + "_PREFS"), m_Trans);
 			m_WorkWeek = new WorkingWeek();
 
 			CreateMonthYearCombos();

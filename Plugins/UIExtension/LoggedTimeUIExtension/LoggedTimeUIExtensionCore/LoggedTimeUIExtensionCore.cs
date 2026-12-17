@@ -276,7 +276,7 @@ namespace LoggedTimeUIExtension
 
 		private void InitializeComponent()
 		{
-			m_PrefsDlg = new LoggedTimePreferencesDlg(this, m_Trans);
+			m_PrefsDlg = new LoggedTimePreferencesDlg(m_HwndParent, (m_TypeId + "_PREFS"), m_Trans);
 			m_WorkWeek = new WorkingWeek();
 
 			CreateMonthYearCombos();

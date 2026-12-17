@@ -14,7 +14,6 @@ namespace EvidenceBoardUIExtension
     partial class EvidenceBoardPreferencesDlg : PreferencesFormBase
     {
 		private Translator m_Trans;
-		private IWin32Window m_Owner;
 
 		// ------------------------------------------------------------------------
 
@@ -25,10 +24,11 @@ namespace EvidenceBoardUIExtension
 
 		// ------------------------------------------------------------------------
 
-		public EvidenceBoardPreferencesDlg(IWin32Window owner, Translator trans)
+		public EvidenceBoardPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
+			:
+			base(hwndHelpNotify, helpId)
         {
 			m_Trans = trans;
-			m_Owner = owner;
 			
             InitializeComponent();
 
@@ -73,17 +73,12 @@ namespace EvidenceBoardUIExtension
 
 		public new DialogResult ShowDialog()
 		{
-			return ShowDialog(m_Owner);
-		}
-
-		public new DialogResult ShowDialog(IWin32Window owner)
-		{
 			// Snapshot current state
 			var orgAttrib = m_DefaultAttribs.Attributes;
 			var orgDependColor = DependencyColor;
 			var orgParentColor = ParentConnectionColor;
 
-			var ret = base.ShowDialog(owner);
+			var ret = base.ShowDialog();
 			
 			if (ret != DialogResult.OK)
 			{

@@ -14,9 +14,8 @@ namespace LoggedTimeUIExtension
     partial class LoggedTimePreferencesDlg : PreferencesFormBase
     {
 		private Translator m_Trans;
-		private IWin32Window m_Owner;
 
-		// ------------------------------------------------------------------------
+		/////////////////////////////////////////////////////////////
 
 		protected class SlotMinutesItem
 		{
@@ -40,12 +39,13 @@ namespace LoggedTimeUIExtension
 			protected Translator trans;
 		}
 
-		// ------------------------------------------------------------------------
+		/////////////////////////////////////////////////////////////
 
-        public LoggedTimePreferencesDlg(IWin32Window owner, Translator trans)
+        public LoggedTimePreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans) 
+			: 
+			base(hwndHelpNotify, helpId)
         {
 			m_Trans = trans;
-			m_Owner = owner;
 			
             InitializeComponent();
 
@@ -84,11 +84,6 @@ namespace LoggedTimeUIExtension
 
 			m_ShowWorkingHoursOnly.Checked = prefs.GetProfileBool(prefsKey, "ShowWorkingHoursOnly", true);
 			m_LegacyScrollbars.Checked = prefs.GetProfileBool(prefsKey, "LegacyScrollbars", false);
-		}
-
-		public new DialogResult ShowDialog()
-		{
-			return ShowDialog(m_Owner);
 		}
 
 		public new DialogResult ShowDialog(IWin32Window owner)
