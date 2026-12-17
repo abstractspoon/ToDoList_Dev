@@ -39,19 +39,6 @@
 			this.groupBox1.SuspendLayout();
 			this.SuspendLayout();
 			// 
-			// m_Cancel
-			// 
-			this.m_Cancel.Location = new System.Drawing.Point(273, 265);
-			// 
-			// m_OK
-			// 
-			this.m_OK.Location = new System.Drawing.Point(192, 265);
-			// 
-			// m_Error
-			// 
-			this.m_Error.Location = new System.Drawing.Point(9, 255);
-			this.m_Error.Size = new System.Drawing.Size(177, 38);
-			// 
 			// m_Panel
 			// 
 			this.m_Panel.Controls.Add(this.groupBox1);

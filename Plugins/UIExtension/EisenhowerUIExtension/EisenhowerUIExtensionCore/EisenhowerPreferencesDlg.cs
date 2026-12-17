@@ -33,6 +33,7 @@ namespace EisenhowerUIExtension
 			Matrices = matrices;
 
 			InitializeComponent();
+			SetErrorText("One or more rows is incomplete");
 
 			m_SetupListCtrl.ChangeEvent += (s, e) => OnMatrixSetupChange(e);
 
@@ -67,11 +68,7 @@ namespace EisenhowerUIExtension
 
 		protected void OnMatrixSetupChange(EventArgs e)
 		{
-			// Only allow closing if all matrices are valid
-			bool valid = (m_SetupListCtrl.Matrices.Find(m => m.HasNullVar) == null);
-
-			m_OK.Enabled = valid;
-			m_Error.Visible = !valid;
+			EnableOK(m_SetupListCtrl.Matrices.Find(m => m.HasNullVar) == null);
 		}
 
 		protected override void OnHandleCreated(EventArgs e)

@@ -120,6 +120,8 @@ void PreferencesFormBase::InitializeComponent(IntPtr hwndNotify, String^ helpId)
 	StartPosition = FormStartPosition::CenterParent;
 	Text = "PreferencesFormBase";
 
+	m_PrevClient = ClientSize;
+
 	ResumeLayout(false);
 }
 
@@ -142,6 +144,23 @@ void PreferencesFormBase::OnSizeChanged(EventArgs^ e)
 {
 	Form::OnSizeChanged(e);
 
+	// Reposition controls
+	if (m_PrevClient != Drawing::Size::Empty)
+	{
+		auto offset = (ClientSize - m_PrevClient);
+
+		m_Panel->Size += offset;
+
+		m_OK->Location += offset;
+		m_Cancel->Location += offset;
+
+		m_Error->Width += offset.Width;
+		m_Error->Location += Drawing::Size(0, offset.Height);
+
+		m_Help->Location += Drawing::Size(0, offset.Height);
+	}
+
+	m_PrevClient = ClientSize;
 	Invalidate(false);
 }
 

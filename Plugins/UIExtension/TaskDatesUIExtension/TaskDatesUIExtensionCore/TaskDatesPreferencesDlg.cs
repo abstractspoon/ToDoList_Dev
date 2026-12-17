@@ -28,6 +28,8 @@ namespace TaskDatesUIExtension
 
 			InitializeComponent();
 
+			SetErrorText("No attributes are selected");
+
 			FormsUtil.SetFont(this, UIExtension.ControlFont());
 			m_Trans.Translate(this);
 		}

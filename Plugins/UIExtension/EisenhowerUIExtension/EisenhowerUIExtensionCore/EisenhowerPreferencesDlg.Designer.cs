@@ -33,20 +33,6 @@
 			this.m_Panel.SuspendLayout();
 			this.SuspendLayout();
 			// 
-			// m_Cancel
-			// 
-			this.m_Cancel.Location = new System.Drawing.Point(418, 257);
-			// 
-			// m_OK
-			// 
-			this.m_OK.Location = new System.Drawing.Point(337, 257);
-			// 
-			// m_Error
-			// 
-			this.m_Error.Location = new System.Drawing.Point(9, 247);
-			this.m_Error.Size = new System.Drawing.Size(322, 38);
-			this.m_Error.Text = "One or more rows is incomplete";
-			// 
 			// m_Panel
 			// 
 			this.m_Panel.Controls.Add(this.label1);

@@ -38,18 +38,6 @@
 			this.m_Panel.SuspendLayout();
 			this.SuspendLayout();
 			// 
-			// m_Cancel
-			// 
-			this.m_Cancel.Location = new System.Drawing.Point(322, 231);
-			// 
-			// m_OK
-			// 
-			this.m_OK.Location = new System.Drawing.Point(241, 231);
-			// 
-			// m_Error
-			// 
-			this.m_Error.Size = new System.Drawing.Size(226, 38);
-			// 
 			// m_Panel
 			// 
 			this.m_Panel.Controls.Add(this.label3);
