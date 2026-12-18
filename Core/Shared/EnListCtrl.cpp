@@ -1452,7 +1452,7 @@ LRESULT CEnListCtrl::OnForceResize(WPARAM /*wp*/, LPARAM /*lp*/)
 
 BOOL CEnListCtrl::SetMinItemHeight(int nHeight)
 {
-	if (nHeight < 10 || nHeight > 40) // arbitrary limits
+	if ((nHeight < 10) || (nHeight > GraphicsMisc::ScaleByDPIFactor(40))) // arbitrary limits
 	{
 		ASSERT(0);
 		return FALSE;

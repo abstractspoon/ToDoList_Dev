@@ -71,7 +71,7 @@
 			this.Controls.Add(this.Cancel);
 			this.Controls.Add(this.OK);
 			this.Controls.Add(this.IgnoredWords);
-			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			this.Icon = global::WordCloudUIExtension.Properties.Resources.WordCloud;
 			this.Name = "EditIgnoreListDlg";
 			this.ShowInTaskbar = false;
