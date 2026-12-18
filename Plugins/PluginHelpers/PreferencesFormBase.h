@@ -20,7 +20,7 @@ namespace Abstractspoon
 			public ref class PreferencesFormBase : Windows::Forms::Form
 			{
 			public:
-				PreferencesFormBase(); // For Designer
+				PreferencesFormBase(); // for designer
 				PreferencesFormBase(IntPtr hwndNotify, String^ helpId);
 
 			protected:
@@ -31,15 +31,14 @@ namespace Abstractspoon
 				Windows::Forms::Button^ m_OK;
 				Windows::Forms::Label^  m_Error;
 
-				Drawing::Size m_PrevClient;
 				Abstractspoon::Tdl::PluginHelpers::HelpButton^ m_Help;
 
 			protected:
 				virtual void OnPaint(Windows::Forms::PaintEventArgs^ e) override;
 				virtual void OnSizeChanged(EventArgs^ e) override;
 
-			private:
-				void InitializeComponent(IntPtr hwndNotify, String^ helpId);
+			protected:
+				void InitializeComponent();
 
 			protected:
 				void EnableOK(bool enable);

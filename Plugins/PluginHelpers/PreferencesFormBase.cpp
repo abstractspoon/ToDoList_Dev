@@ -17,7 +17,7 @@ using namespace Abstractspoon::Tdl::PluginHelpers::ColorUtil;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-PreferencesFormBase::PreferencesFormBase()
+PreferencesFormBase::PreferencesFormBase(IntPtr hwndNotify, String^ helpId)
 	: 
 	m_OK(nullptr), 
 	m_Cancel(nullptr), 
@@ -25,42 +25,40 @@ PreferencesFormBase::PreferencesFormBase()
 	m_Error(nullptr),
 	m_Help(nullptr)
 {
-	InitializeComponent(IntPtr::Zero, String::Empty);
+	InitializeComponent();
 
-	m_Error->ForeColor = DrawingColor::GetErrorLabelTextColor(BackColor);
+	m_Help->NotifyWnd = hwndNotify;
+	m_Help->HelpId = helpId;
 }
 
-PreferencesFormBase::PreferencesFormBase(IntPtr hwndNotify, String^ helpId)
+PreferencesFormBase::PreferencesFormBase() // for designer
 	:
 	m_OK(nullptr),
 	m_Cancel(nullptr),
 	m_Panel(nullptr),
 	m_Error(nullptr),
-	m_Help(nullptr),
-	m_PrevClient(Drawing::Size::Empty)
+	m_Help(nullptr)
 {
-	InitializeComponent(hwndNotify, helpId);
-
-	m_Error->ForeColor = DrawingColor::GetErrorLabelTextColor(BackColor);
+	InitializeComponent();
 }
 
-void PreferencesFormBase::InitializeComponent(IntPtr hwndNotify, String^ helpId)
+void PreferencesFormBase::InitializeComponent()
 {
 	SuspendLayout();
 
 	// m_Panel
 	m_Panel = gcnew PanelEx();
-	m_Panel->Anchor = (AnchorStyles::Top | AnchorStyles::Left);
+	m_Panel->Anchor = (AnchorStyles::Top | AnchorStyles::Left | AnchorStyles::Bottom | AnchorStyles::Right);
 	m_Panel->AutoScroll = true;
 	m_Panel->BackColor = System::Drawing::SystemColors::Window;
-	m_Panel->Location = System::Drawing::Point(12, 13);
+	m_Panel->Location = System::Drawing::Point(11, 13);
 	m_Panel->Name = "m_Panel";
 	m_Panel->Size = System::Drawing::Size(337, 207);
 	m_Panel->TabIndex = 0;
 
 	// m_Help
-	m_Help = gcnew Abstractspoon::Tdl::PluginHelpers::HelpButton(hwndNotify, helpId);
-	m_Help->Anchor = (AnchorStyles::Top | AnchorStyles::Left);
+	m_Help = gcnew Abstractspoon::Tdl::PluginHelpers::HelpButton();
+	m_Help->Anchor = (AnchorStyles::Bottom | AnchorStyles::Left);
 	m_Help->Location = System::Drawing::Point(10, 231);
 	m_Help->Name = "m_Help";
 	m_Help->Size = System::Drawing::Size(23, 23);
@@ -70,7 +68,7 @@ void PreferencesFormBase::InitializeComponent(IntPtr hwndNotify, String^ helpId)
 
 	// m_OK
 	m_OK = gcnew Button();
-	m_OK->Anchor = (AnchorStyles::Top | AnchorStyles::Left);
+	m_OK->Anchor = (AnchorStyles::Bottom | AnchorStyles::Right);
 	m_OK->DialogResult = Windows::Forms::DialogResult::OK;
 	m_OK->Location = System::Drawing::Point(195, 231);
 	m_OK->Name = "m_OK";
@@ -81,7 +79,7 @@ void PreferencesFormBase::InitializeComponent(IntPtr hwndNotify, String^ helpId)
 
 	// m_Cancel
 	m_Cancel = gcnew Button();
-	m_Cancel->Anchor = (AnchorStyles::Top | AnchorStyles::Left);
+	m_Cancel->Anchor = (AnchorStyles::Bottom | AnchorStyles::Right);
 	m_Cancel->DialogResult = Windows::Forms::DialogResult::Cancel;
 	m_Cancel->Location = System::Drawing::Point(276, 231);
 	m_Cancel->Name = "m_Cancel";
@@ -92,11 +90,11 @@ void PreferencesFormBase::InitializeComponent(IntPtr hwndNotify, String^ helpId)
 
 	// m_Error
 	m_Error = gcnew Label();
-	m_Error->Anchor = (AnchorStyles::Top | AnchorStyles::Left);
-	m_Error->ForeColor = System::Drawing::Color::Red;
-	m_Error->Location = System::Drawing::Point(36, 221);
+	m_Error->Anchor = (AnchorStyles::Bottom | AnchorStyles::Left | AnchorStyles::Right);
+	m_Error->ForeColor = DrawingColor::GetErrorLabelTextColor(BackColor);
+ 	m_Error->Location = System::Drawing::Point(36, 221);
 	m_Error->Name = "m_Error";
-	m_Error->Size = System::Drawing::Size(153, 38);
+ 	m_Error->Size = System::Drawing::Size(153, 38);
 	m_Error->TabIndex = 52;
 	m_Error->Text = "";
 	m_Error->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
@@ -121,8 +119,6 @@ void PreferencesFormBase::InitializeComponent(IntPtr hwndNotify, String^ helpId)
 	StartPosition = FormStartPosition::CenterParent;
 	Text = "PreferencesFormBase";
 
-	m_PrevClient = ClientSize;
-
 	ResumeLayout(false);
 }
 
@@ -146,40 +142,17 @@ void PreferencesFormBase::OnSizeChanged(EventArgs^ e)
 {
 	Form::OnSizeChanged(e);
 
-	const int margin = DPIScaling::Scale(10);
-	const int borders = 2;
-
-	// Reposition controls
-//	if (m_PrevClient != Drawing::Size::Empty)
-	if (Controls->Count > 0)
 	{
-		// Offset private controls first
-// 		auto offset = (ClientSize - m_PrevClient);
-		auto client = ClientRectangle;
+		// Position buttons relative to base of panel
+		// since this is controlled by the derived class
+		// and most likely to be correct
+		int margin = (m_Panel->Left - 1);
 
-		if (DPIScaling::WantScaling())
-			client.Height -= DPIScaling::Scale(16);
-
-		m_Help->Location = Drawing::Point((client.Left + margin), (client.Bottom - margin - m_Help->Height));
-
-		m_Cancel->Location = Drawing::Point((client.Right - margin - m_Cancel->Width), (client.Bottom - margin - m_Cancel->Height));
-		m_OK->Location = Drawing::Point((m_Cancel->Location.X - margin - m_OK->Width), (client.Bottom - margin - m_OK->Height));
-
-		m_Error->Location = Drawing::Point((m_Help->Right + margin), (m_Help->Top - (margin / 2)));
-		m_Error->Size = Drawing::Size((m_OK->Left - m_Help->Right - (2 * margin)), (client.Bottom - m_Error->Top - (margin / 2)));
-
-		// Because m_Panel is not private, the Winforms designer will 
-		// assign a size to it whenever the derived class is modified.
-		// Since this will mess up our positioning here, we explicitly 
-		// calculate its size and position instead.
-		const int borders = 2;
-
-		m_Panel->Location = Drawing::Point(margin + borders, margin + borders);
-		m_Panel->Size = Drawing::Size((client.Width - (margin * 2) - (borders * 2)),
-									  (client.Height - m_Help->Height - (margin * 3) - (borders * 2)));
+		m_Help->Location = Drawing::Point(margin, m_Panel->Bottom + margin);
+		m_Cancel->Location = Drawing::Point(ClientRectangle.Right - margin - m_Cancel->Width, m_Panel->Bottom + margin);
+		m_OK->Location = Drawing::Point(m_Cancel->Left - margin - m_OK->Width, m_Panel->Bottom + margin);
 	}
 
-	m_PrevClient = ClientSize;
 	Invalidate(false);
 }
 

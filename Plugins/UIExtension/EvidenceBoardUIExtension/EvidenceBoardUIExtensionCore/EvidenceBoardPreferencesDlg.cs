@@ -24,13 +24,20 @@ namespace EvidenceBoardUIExtension
 
 		// ------------------------------------------------------------------------
 
+		public EvidenceBoardPreferencesDlg() // for designer
+			:
+			base(IntPtr.Zero, string.Empty)
+        {
+			InitializeComponent();
+		}
+
 		public EvidenceBoardPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
 			:
 			base(hwndHelpNotify, helpId)
         {
 			m_Trans = trans;
-			
-            InitializeComponent();
+
+			InitializeComponent();
 
 			FormsUtil.SetFont(this, UIExtension.ControlFont());
 			m_Trans.Translate(this);

@@ -23,13 +23,33 @@ const int IconSize = 16;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-HelpButton::HelpButton(IntPtr hwndNotify, String^ helpId)
+HelpButton::HelpButton()
 	:
-	m_HwndNotify(hwndNotify),
-	m_HelpId(helpId),
+	m_HwndNotify(IntPtr::Zero),
+	m_HelpId(String::Empty),
 	m_hIcon(Win32::LoadHIcon(L"PluginHelpers.dll", IDI_HELP, IconSize, true))
 {
 	Size = Drawing::Size(ButtonSize, ButtonSize);
+}
+
+IntPtr HelpButton::NotifyWnd::get()
+{
+	return m_HwndNotify;
+}
+
+void HelpButton::NotifyWnd::set(IntPtr hwnd)
+{
+	m_HwndNotify = hwnd;
+}
+
+String^ HelpButton::HelpId::get()
+{
+	return m_HelpId;
+}
+
+void HelpButton::HelpId::set(String^ helpId)
+{
+	m_HelpId = helpId;
 }
 
 void HelpButton::OnPaint(System::Windows::Forms::PaintEventArgs^ e)

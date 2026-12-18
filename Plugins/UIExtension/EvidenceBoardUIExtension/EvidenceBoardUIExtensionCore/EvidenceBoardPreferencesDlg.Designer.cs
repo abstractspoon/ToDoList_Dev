@@ -26,7 +26,7 @@
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent()
+        private new void InitializeComponent()
         {
 			EvidenceBoardUIExtension.UserLinkAttributes userLinkAttributes1 = new EvidenceBoardUIExtension.UserLinkAttributes();
 			this.label2 = new System.Windows.Forms.Label();
@@ -46,7 +46,7 @@
 			this.m_Panel.Controls.Add(this.m_DependsLinkColor);
 			this.m_Panel.Controls.Add(this.label2);
 			this.m_Panel.Controls.Add(this.m_ParentLinkColor);
-			this.m_Panel.Size = new System.Drawing.Size(334, 241);
+			this.m_Panel.Size = new System.Drawing.Size(333, 242);
 			// 
 			// label2
 			// 
@@ -112,15 +112,14 @@
 			this.m_DefaultAttribs.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.m_DefaultAttribs.MultipleLinkEditing = false;
 			this.m_DefaultAttribs.Name = "m_DefaultAttribs";
-			this.m_DefaultAttribs.Size = new System.Drawing.Size(305, 131);
+			this.m_DefaultAttribs.Size = new System.Drawing.Size(295, 131);
 			this.m_DefaultAttribs.TabIndex = 0;
 			// 
 			// EvidenceBoardPreferencesDlg
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(358, 298);
-			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+			this.ClientSize = new System.Drawing.Size(355, 299);
 			this.Icon = global::EvidenceBoardUIExtension.Properties.Resources.EvidenceBoard;
 			this.Name = "EvidenceBoardPreferencesDlg";
 			this.Padding = new System.Windows.Forms.Padding(10);
