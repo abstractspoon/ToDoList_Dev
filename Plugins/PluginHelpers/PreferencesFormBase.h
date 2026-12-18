@@ -20,8 +20,7 @@ namespace Abstractspoon
 			public ref class PreferencesFormBase : Windows::Forms::Form
 			{
 			public:
-				PreferencesFormBase(); // For Designer
-				PreferencesFormBase(IntPtr hwndNotify, String^ helpId);
+				PreferencesFormBase();
 
 			protected:
 				PanelEx^ m_Panel;
@@ -38,8 +37,8 @@ namespace Abstractspoon
 				virtual void OnPaint(Windows::Forms::PaintEventArgs^ e) override;
 				virtual void OnSizeChanged(EventArgs^ e) override;
 
-			private:
-				void InitializeComponent(IntPtr hwndNotify, String^ helpId);
+			protected:
+				void InitializeComponent(Drawing::Size clientSize, IntPtr hwndNotify, String^ helpId);
 
 			protected:
 				void EnableOK(bool enable);
