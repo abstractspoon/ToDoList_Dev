@@ -125,7 +125,7 @@
 			this.m_DefaultAttribs.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.m_DefaultAttribs.MultipleLinkEditing = false;
 			this.m_DefaultAttribs.Name = "m_DefaultAttribs";
-			this.m_DefaultAttribs.Size = new System.Drawing.Size(287, 131);
+			this.m_DefaultAttribs.Size = new System.Drawing.Size(305, 131);
 			this.m_DefaultAttribs.TabIndex = 0;
 			// 
 			// EvidenceBoardPreferencesDlg
@@ -133,6 +133,7 @@
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(358, 298);
+			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			this.Icon = global::EvidenceBoardUIExtension.Properties.Resources.EvidenceBoard;
 			this.Name = "EvidenceBoardPreferencesDlg";
 			this.Padding = new System.Windows.Forms.Padding(10);
