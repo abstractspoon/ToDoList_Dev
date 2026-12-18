@@ -13,7 +13,7 @@ using Abstractspoon.Tdl.PluginHelpers;
 
 namespace TodoTxtImpExp
 {
-	public partial class TodoTxtImporterOptionsForm : PreferencesFormBase
+	public partial class TodoTxtImporterOptionsForm : Form
 	{
 		const Task.Attribute DefaultProjectsAttribId = Task.Attribute.Tags;
 		const Task.Attribute DefaultContextsAttribId = Task.Attribute.Category;
