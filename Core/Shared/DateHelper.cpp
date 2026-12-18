@@ -41,7 +41,9 @@ CNullOleDateTime::CNullOleDateTime() : COleDateTime()
 
 COleDateTime& CNullOleDateTime::operator=(const COleDateTime& other) 
 { 
-	return COleDateTime::operator=(other); 
+	COleDateTime::operator=(other); 
+
+	return *this;
 }
 
 //////////////////////////////////////////////////////////////////////
