@@ -3,6 +3,7 @@
 #include "PreferencesFormBase.h"
 #include "ColorUtil.h"
 #include "HelpButton.h"
+#include "DPIScaling.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -145,29 +146,36 @@ void PreferencesFormBase::OnSizeChanged(EventArgs^ e)
 {
 	Form::OnSizeChanged(e);
 
+	const int margin = DPIScaling::Scale(10);
+
 	// Reposition controls
-	if (m_PrevClient != Drawing::Size::Empty)
+//	if (m_PrevClient != Drawing::Size::Empty)
+	if (Controls->Count > 0)
 	{
 		// Offset private controls first
-		auto offset = (ClientSize - m_PrevClient);
+// 		auto offset = (ClientSize - m_PrevClient);
+		auto client = ClientRectangle;
 
-		m_OK->Location += offset;
-		m_Cancel->Location += offset;
+		if (DPIScaling::WantScaling())
+			client.Height -= DPIScaling::Scale(16);
 
-		m_Error->Width += offset.Width;
-		m_Error->Location += Drawing::Size(0, offset.Height);
+		m_Help->Location = Drawing::Point((client.Left + margin), (client.Bottom - margin - m_Help->Height));
 
-		m_Help->Location += Drawing::Size(0, offset.Height);
+		m_Cancel->Location = Drawing::Point((client.Right - margin - m_Cancel->Width), (client.Bottom - margin - m_Cancel->Height));
+		m_OK->Location = Drawing::Point((m_Cancel->Location.X - margin - m_OK->Width), (client.Bottom - margin - m_OK->Height));
+
+		m_Error->Location = Drawing::Point((m_Help->Right + margin), (m_Help->Top - (margin / 2)));
+		m_Error->Size = Drawing::Size((m_OK->Left - m_Help->Right - (2 * margin)), (client.Bottom - m_Error->Top - (margin / 2)));
 
 		// Because m_Panel is not private, the Winforms designer will 
 		// assign a size to it whenever the derived class is modified.
 		// Since this will mess up our positioning here, we explicitly 
 		// calculate its size and position instead.
-		const int border = (ClientRectangle.Bottom - m_Help->Bottom);
+		const int borders = 2;
 
-		m_Panel->Location = Drawing::Point(border, border);
-		m_Panel->Size = Drawing::Size((ClientSize.Width - (border * 2)), 
-									  (ClientSize.Height - m_Help->Height - (border * 3)));
+		m_Panel->Location = Drawing::Point(margin + borders, margin + borders);
+		m_Panel->Size = Drawing::Size((client.Width - (margin * 2) - (borders * 2)),
+									  (client.Height - m_Help->Height - (margin * 3) - (borders * 2)));
 	}
 
 	m_PrevClient = ClientSize;
