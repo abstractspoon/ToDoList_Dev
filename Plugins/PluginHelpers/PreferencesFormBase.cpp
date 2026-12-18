@@ -147,6 +147,7 @@ void PreferencesFormBase::OnSizeChanged(EventArgs^ e)
 	Form::OnSizeChanged(e);
 
 	const int margin = DPIScaling::Scale(10);
+	const int borders = 2;
 
 	// Reposition controls
 //	if (m_PrevClient != Drawing::Size::Empty)
