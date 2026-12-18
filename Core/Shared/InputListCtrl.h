@@ -33,6 +33,8 @@ enum IL_COLUMNTYPE
 /////////////////////////////////////////////////////////////////////////////
 // CInputListCtrl window
 
+class CIcon;
+
 class CInputListCtrl : public CEnListCtrl
 {
 	DECLARE_DYNAMIC(CInputListCtrl)
@@ -140,7 +142,6 @@ protected:
 	virtual void GetCellEditRect(int nRow, int nCol, CRect& rCell) const;
 	virtual void PrepareControl(CWnd& /*ctrl*/, int /*nRow*/, int /*nCol*/) {}
 	virtual BOOL GetButtonRect(int nRow, int nCol, CRect& rButton) const;
-	virtual BOOL DrawButton(CDC* pDC, int nRow, int nCol, const CString& sText, BOOL bSelected, CRect& rButton);
 	virtual IL_COLUMNTYPE GetCellType(int nRow, int nCol) const;
 	virtual void InitState();
 	virtual void HideAllControls(const CWnd* pWndIgnore = NULL);
@@ -149,6 +150,7 @@ protected:
 	virtual void OnCancelEdit();
 
 	virtual void DrawItemBackground(CDC* pDC, int nItem, const CRect& rItem, COLORREF crBack, BOOL bSelected, BOOL bDropHighlighted, BOOL bFocused);
+	virtual BOOL DrawButton(CDC* pDC, int nRow, int nCol, const CString& sText, BOOL bSelected, CRect& rButton);
 	virtual void DrawCell(CDC* pDC, int nItem, int nCol, const CRect& rCell, const CString& sText, BOOL bSelected, BOOL bDropHighlighted, BOOL bFocused);
 	virtual void DrawCellBackground(CDC* pDC, int nItem, int nCol, const CRect& rCell, BOOL bSelected, BOOL bDropHighlighted, BOOL bFocused);
 	virtual void DrawCellText(CDC* pDC, int nItem, int nCol, const CRect& rText, const CString& sText, COLORREF crText, UINT nDrawTextFlags);
@@ -188,6 +190,9 @@ protected:
 	void DrawComboButton(CDC* pDC, const CRect& rBtn, DWORD dwState) const;
 	void DrawCheckBoxButton(CDC* pDC, const CRect& rBtn, DWORD dwState) const;
 	BOOL DrawButton(CDC* pDC, const CRect& rBtn, IL_COLUMNTYPE nType, DWORD dwState) const;
+
+	// For cells containing only a single button
+	BOOL DrawIconButton(CDC* pDC, int nRow, int nCol, CIcon& icon, UINT nIconID, BOOL bSelected, CRect& rButton) const;
 
 	static COLORREF GetPromptColor() { return GetSysColor(COLOR_3DDKSHADOW); }
 

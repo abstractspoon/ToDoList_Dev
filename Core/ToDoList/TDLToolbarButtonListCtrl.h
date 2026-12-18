@@ -4,20 +4,19 @@
 #if _MSC_VER > 1000
 #pragma once
 #endif // _MSC_VER > 1000
-// TDLToolbarButtonListCtrl.h : header file
-//
+
+/////////////////////////////////////////////////////////////////////////////
 
 #include "TDLCustomToolbar.h" // for CToolbarButtonArray
 
 #include "..\Shared\MenuComboBox.h"
 #include "..\Shared\InputListCtrl.h"
+#include "..\Shared\Icon.h"
 
 /////////////////////////////////////////////////////////////////////////////
-// CTDLToolbarButtonListCtrl window
 
 class CTDLToolbarButtonListCtrl : public CInputListCtrl
 {
-// Construction
 public:
 	CTDLToolbarButtonListCtrl(const CTDCImageList& ilIcons);
 	virtual ~CTDLToolbarButtonListCtrl();
@@ -37,23 +36,14 @@ public:
 	BOOL DeleteSelectedButton();
 	BOOL DuplicateSelectedButton();
 
-// Attributes
 protected:
 	CMenuComboBox m_cbMenuItems;
 	CTDCToolbarButtonArray m_aButtons;
+	CIcon m_iconBrowse;
 
 	const CTDCImageList& m_ilImages;
 
-// Overrides
-	// ClassWizard generated virtual function overrides
-	//{{AFX_VIRTUAL(CTDLToolbarButtonListCtrl)
-	//}}AFX_VIRTUAL
-
-	// Generated message map functions
 protected:
-	//{{AFX_MSG(CTDLToolbarButtonListCtrl)
-		// NOTE - the ClassWizard will add and remove member functions here.
-	//}}AFX_MSG
 	afx_msg void OnMenuItemCancel();
 	afx_msg void OnMenuItemOK();
 
@@ -64,6 +54,7 @@ protected:
 	virtual void EditCell(int nItem, int nCol, BOOL bBtnClick);
 	virtual void PrepareControl(CWnd& ctrl, int nRow, int nCol);
 	virtual void DrawCellText(CDC* pDC, int nRow, int nCol, const CRect& rText, const CString& sText, COLORREF crText, UINT nDrawTextFlags);
+	virtual BOOL DrawButton(CDC* pDC, int nRow, int nCol, const CString& sText, BOOL bSelected, CRect& rButton);
 	virtual BOOL CanEditCell(int nRow, int nCol) const;
 	virtual BOOL DeleteSelectedCell() { return DeleteSelectedButton(); }
 
@@ -74,8 +65,5 @@ protected:
 };
 
 /////////////////////////////////////////////////////////////////////////////
-
-//{{AFX_INSERT_LOCATION}}
-// Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 
 #endif // !defined(AFX_TDLTOOLBARBUTTONLISTCTRL_H__EC516D86_028E_4C45_B46C_CCEA9E27AA76__INCLUDED_)

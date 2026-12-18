@@ -160,7 +160,7 @@ void CEditAllocationsListCtrl::OnDestroy()
 	m_wi.mapAllocatedDays.RemoveAll();
 	m_wi.aAllocTo.RemoveAll();
 
-	int nNumRows = (GetItemCount() - 1);
+	int nNumRows = (GetItemCount() - 1); // exclude prompt
 
 	for (int nRow = 0; nRow < nNumRows; nRow++)
 	{

@@ -85,7 +85,7 @@ bool CFtpTasklistStorageApp::RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskLis
 	if (bPrompt)
 		dwOptions |= RMO_PROMPTFORFILE;
 
-	switch (rf.GetFile(sRemotePath, sLocalPath, pPrefs, szKey, dwOptions, CEnString(IDS_TDLFILEFILTER)))
+	switch (rf.GetFile(sRemotePath, sLocalPath, pPrefs, szKey, dwOptions, CEnString(IDS_TDLFILEFILTER), CEnString(IDS_DOWNLOADDIALOG_TITLE)))
 	{
 	case RMERR_SUCCESS:
 		{
@@ -151,7 +151,7 @@ bool CFtpTasklistStorageApp::StoreTasklist(ITS_TASKLISTINFO* pFInfo, const ITask
 		sRemotePath = FileMisc::GetFileNameFromPath(pFInfo->szLocalFileName);
 	}
 
-	switch (rf.SetFile(sLocalPath, sRemotePath, pPrefs, szKey, dwOptions, CEnString(IDS_TDLFILEFILTER)))
+	switch (rf.SetFile(sLocalPath, sRemotePath, pPrefs, szKey, dwOptions, CEnString(IDS_TDLFILEFILTER), CEnString(IDS_UPLOADDIALOG_TITLE)))
 	{
 	case RMERR_SUCCESS:
 		{

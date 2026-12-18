@@ -5009,9 +5009,9 @@ BOOL CTDLTaskCtrlBase::ModsCauseTaskTextColorChange(const CTDCAttributeMap& mapA
 	return FALSE;
 }
 
-BOOL CTDLTaskCtrlBase::ModCausesTaskTextColorChange(TDC_ATTRIBUTE nModType) const
+BOOL CTDLTaskCtrlBase::ModCausesTaskTextColorChange(TDC_ATTRIBUTE nAttribID) const
 {
-	switch (nModType)
+	switch (nAttribID)
 	{
 	case TDCA_COLOR:
 		return !HasStyle(TDCS_COLORTEXTBYPRIORITY) &&
@@ -5025,7 +5025,7 @@ BOOL CTDLTaskCtrlBase::ModCausesTaskTextColorChange(TDC_ATTRIBUTE nModType) cons
 	case TDCA_VERSION:
 	case TDCA_EXTERNALID:
 	case TDCA_TAGS:
-		return (HasStyle(TDCS_COLORTEXTBYATTRIBUTE) && (GetColorByAttribute() == nModType));
+		return (HasStyle(TDCS_COLORTEXTBYATTRIBUTE) && (GetColorByAttribute() == nAttribID));
 
 	case TDCA_DONEDATE:
 		return HasColor(m_crDone);
@@ -5136,6 +5136,9 @@ void CTDLTaskCtrlBase::GetAttributesAffectedByMod(TDC_ATTRIBUTE nAttribID, CTDCA
 			{
 				mapAttribIDs.Add(TDCA_DUEDATE);
 				mapAttribIDs.Add(TDCA_STARTDATE);
+
+				// Time spent is zeroed
+				GetAttributesAffectedByMod(TDCA_TIMESPENT, mapAttribIDs); // RECURSIVE CALL
 			}
 
 			if (HasStyle(TDCS_DONEHAVELOWESTRISK) ||
@@ -5181,6 +5184,13 @@ void CTDLTaskCtrlBase::GetAttributesAffectedByMod(TDC_ATTRIBUTE nAttribID, CTDCA
 		}
 		break;
 
+	case TDCA_TIMESPENT: // ----------------------------------------------------
+		if (HasStyle(TDCS_AUTOCALCPERCENTDONE))
+		{
+			mapAttribIDs.Add(TDCA_PERCENT);
+		}
+		break;
+
 	case TDCA_STATUS: // ---------------------------------------------------------
 		if (HasStyle(TDCS_SETCOMPLETIONSTATUS) && HasStyle(TDCS_SYNCCOMPLETIONTOSTATUS))
 		{
@@ -5191,7 +5201,6 @@ void CTDLTaskCtrlBase::GetAttributesAffectedByMod(TDC_ATTRIBUTE nAttribID, CTDCA
 	} // -------------------------------------------------------------------------
 
 	// Add 'last modified' if the attributes contain a task attribute
-	// but it's not a 'new task edit'
 	if (!mapAttribIDs.IsEmpty() && TDC::IsTaskAttribute(mapAttribIDs.GetFirst()))
 	{
 		mapAttribIDs.Add(TDCA_LASTMODBY);

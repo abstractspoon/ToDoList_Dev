@@ -6,14 +6,14 @@
 #include "fileedit.h"
 #include "iconcache.h"
 
-// CFileComboBox /////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////
 
 class CFileComboBox : public CAutoComboBox
 {
 	DECLARE_DYNAMIC(CFileComboBox)
 		
 public:
-	CFileComboBox(int nEditStyle = 0);
+	CFileComboBox(int nEditStyle = 0, LPCTSTR szFilter = FILTER_ALLFILES);
 	virtual ~CFileComboBox();
 
 	void EnableEditStyle(int nStyle, BOOL bEnable = TRUE);
@@ -38,7 +38,7 @@ protected:
 	class CMultiFileEdit : public CFileEdit
 	{
 	public:
-		CMultiFileEdit(int nEditStyle);
+		CMultiFileEdit(int nEditStyle, LPCTSTR szFilter);
 
 	protected:
 		void HandleBrowseForFile(CEnFileDialog& dlg);
@@ -63,7 +63,7 @@ protected:
 	afx_msg void OnPaint();
 	DECLARE_MESSAGE_MAP()
 
-	// pseudo message handler
+	// pseudo message handlers
 	LRESULT OnEditboxMessage(UINT msg, WPARAM wp, LPARAM lp);
 	LRESULT OnListboxMessage(UINT msg, WPARAM wp, LPARAM lp);
 

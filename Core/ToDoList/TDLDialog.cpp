@@ -165,8 +165,11 @@ void CTDLDialog::OnSize(UINT nType, int cx, int cy)
 
 void CTDLDialog::OnRepositionControls(int dx, int dy)
 {
-	OffsetCtrl(this, IDOK, dx, dy);
-	OffsetCtrl(this, IDCANCEL, dx, dy);
+	if (GetDlgItem(IDOK))
+		OffsetCtrl(this, IDOK, dx, dy);
+
+	if (GetDlgItem(IDCANCEL))
+		OffsetCtrl(this, IDCANCEL, dx, dy);
 }
 
 void CTDLDialog::OnGetMinMaxInfo(MINMAXINFO* lpMMI)

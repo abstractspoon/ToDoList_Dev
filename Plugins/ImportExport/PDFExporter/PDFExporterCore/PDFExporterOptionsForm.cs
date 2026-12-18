@@ -15,7 +15,7 @@ using Abstractspoon.Tdl.PluginHelpers;
 
 namespace PDFExporter
 {
-	public partial class PDFExporterOptionsForm : PreferencesFormBase
+	public partial class PDFExporterOptionsForm : Form
 	{
 		private Translator m_Trans;
 
@@ -170,9 +170,9 @@ namespace PDFExporter
 		private void UpdateOKButton()
 		{
 			if (UseOtherFont)
-				m_OK.Enabled = File.Exists(OtherFontFile);
+				btnOK.Enabled = File.Exists(OtherFontFile);
 			else
-				m_OK.Enabled = !string.IsNullOrWhiteSpace(InstalledFont);
+				btnOK.Enabled = !string.IsNullOrWhiteSpace(InstalledFont);
 		}
 
 		private void OnBrowseWatermarkImage(object sender, EventArgs e)

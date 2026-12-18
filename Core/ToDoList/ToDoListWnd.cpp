@@ -844,7 +844,7 @@ BEGIN_MESSAGE_MAP(CToDoListWnd, CFrameWnd)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_UNMAXTASKLISTANDCOMMENTS, OnUpdateUnmaximizeTasklistAndComments)
 	ON_UPDATE_COMMAND_UI(ID_WINDOW1, OnUpdateWindow)
 
-	ON_UPDATE_COMMAND_UI_RANGE(ID_ACTIVATEVIEW_TASKTREE, ID_ACTIVATEVIEW_UIEXTENSION16, OnUpdateActivateTaskView)
+	ON_UPDATE_COMMAND_UI_RANGE(ID_ACTIVATEVIEW_TASKTREE, ID_ACTIVATEVIEW_UIEXTENSION16, AlwaysEnabled)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_EDIT_SETPRIORITYNONE, ID_EDIT_SETPRIORITY10, OnUpdateSetPriority)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_FILE_SAVE_USERSTORAGE1, ID_FILE_SAVE_USERSTORAGE16, OnUpdateFileSaveToUserStorage)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_NEWTASK, ID_NEWSUBTASK, OnUpdateNewTask)
@@ -936,6 +936,7 @@ void CToDoListWnd::SetupUIStrings()
 	CSpellCheckDlg::SetItemText(SCD_TITLE, IDS_TDC_SPELLCHECK_TITLE);
 	CSpellCheckDlg::SetItemText(DLG_SCD_BROWSETITLE, IDS_SCD_BROWSETITLE);
 	CSpellCheckDlg::SetItemText(DLG_SCD_SETUPMSG, IDS_SCD_SETUPMSG);
+	CSpellCheckDlg::SetItemText(DLG_SCD_DICTFILTER, IDS_SCD_DICTFILTER);
 }
 
 BOOL CToDoListWnd::OnHelpInfo(HELPINFO* /*pHelpInfo*/)
@@ -1170,10 +1171,10 @@ BOOL CToDoListWnd::InitTabCtrl()
 {
 	UINT nFlags = (WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | 
 				   TCS_HOTTRACK | TCS_TABS | TCS_SINGLELINE | 
-				   TCS_RIGHTJUSTIFY | TCS_TOOLTIPS | TCS_SCROLLOPPOSITE);
+				   TCS_RIGHTJUSTIFY | TCS_TOOLTIPS);
 
 	if (Prefs().GetStackTabbarItems())
-		nFlags |= TCS_MULTILINE;
+		nFlags |= (TCS_MULTILINE | TCS_SCROLLOPPOSITE);
 
 	if (!m_tabCtrl.Create(nFlags, CRect(0, 0, 10, 10), this, IDC_TABCONTROL))
 		return FALSE;
@@ -3773,8 +3774,6 @@ LRESULT CToDoListWnd::OnToDoCtrlNotifyMod(WPARAM wp, LPARAM lp)
 {
 	ASSERT(wp && lp);
 
-	const TDCNOTIFYMOD* pMod = (TDCNOTIFYMOD*)lp;
-
 	int nTDC = m_mgrToDoCtrls.FindToDoCtrl((HWND)wp);
 
 	if (nTDC == -1)
@@ -3783,22 +3782,24 @@ LRESULT CToDoListWnd::OnToDoCtrlNotifyMod(WPARAM wp, LPARAM lp)
 		return 0L;
 	}
 
+	const TDCNOTIFYMOD* pMod = (TDCNOTIFYMOD*)lp;
+
 	CFilteredToDoCtrl& tdc = GetToDoCtrl(nTDC);
 	int nSelCount = tdc.GetSelectedTaskCount();
 
-	if (pMod->mapAttrib.Has(TDCA_PROJECTNAME))
+	if (pMod->mapAttribIDs.Has(TDCA_PROJECTNAME))
 	{
 		if (Prefs().GetKeepTabsOrdered())
 			m_idleTasks.RefreshTabOrder();
 	}
 
-	if (pMod->mapAttrib.Has(TDCA_DUEDATE) || 
-		pMod->mapAttrib.Has(TDCA_DONEDATE))
+	if (pMod->mapAttribIDs.Has(TDCA_DUEDATE) ||
+		pMod->mapAttribIDs.Has(TDCA_DONEDATE))
 	{
 		RefreshTasklistDueItemStatus(nTDC);
 	}
 
-	if (pMod->mapAttrib.Has(TDCA_CUSTOMATTRIB_DEFS))
+	if (pMod->mapAttribIDs.Has(TDCA_CUSTOMATTRIB_DEFS))
 	{
 		// Ignore modification callback if it came from us
 		if (m_bSettingAttribDefs)
@@ -3808,25 +3809,25 @@ LRESULT CToDoListWnd::OnToDoCtrlNotifyMod(WPARAM wp, LPARAM lp)
 			UpdateFindDialogCustomAttributes(&tdc);
 	}
 
-	if (pMod->mapAttrib.Has(TDCA_ICON))
+	if (pMod->mapAttribIDs.Has(TDCA_ICON))
 	{
 		InvalidateChild(&m_dlgReminders, FALSE);
 		InvalidateChild(&m_dlgFindTasks, FALSE);
 	}
 
-	if (pMod->mapAttrib.Has(TDCA_PASTE))
+	if (pMod->mapAttribIDs.Has(TDCA_PASTE))
 		m_idleTasks.UpdateAutoListData();
 
 	// If this is a 'new task' notification pass it on to the time-tracker 
 	// immediately because its correct working depends on always being up to date
-	if (pMod->mapAttrib.Has(TDCA_NEWTASK))
-		UpdateTimeTrackerTasks(FALSE, pMod->mapAttrib);
+	if (pMod->mapAttribIDs.Has(TDCA_NEWTASK))
+		UpdateTimeTrackerTasks(FALSE, pMod->mapAttribIDs);
 	else
-		m_idleTasks.UpdateTimeTrackerTasks(FALSE, pMod->mapAttrib);
+		m_idleTasks.UpdateTimeTrackerTasks(FALSE, pMod->mapAttribIDs);
 
-	m_idleTasks.UpdateStatusBar(pMod->mapAttrib);
+	m_idleTasks.UpdateStatusBar(pMod->mapAttribIDs);
 
-	if (m_dlgReminders.UpdateModifiedTasks(&tdc, pMod->aTaskIDs, pMod->mapAttrib))
+	if (m_dlgReminders.UpdateModifiedTasks(&tdc, pMod->aTaskIDs, pMod->mapAttribIDs))
 		tdc.RefreshReminders();
 
 	if (nTDC == GetSelToDoCtrl())
@@ -4497,7 +4498,7 @@ TDC_FILE CToDoListWnd::DelayOpenTaskList(LPCTSTR szFilePath)
 		// and the user wants notification
 		int nNotifyDueBy = Prefs().GetNotifyDueByOnLoad();
 
-		if ((nNotifyDueBy != PFP_DONTNOTIFY) && CDateHelper::IsDateSet(dtEarliest.m_dt))
+		if ((nNotifyDueBy != PFP_DONTNOTIFY) && CDateHelper::IsDateSet(dtEarliest))
 		{
 			// check the date against when the user wants notifying
 			DH_DATE nDate = DHD_TODAY;
@@ -4857,10 +4858,13 @@ void CToDoListWnd::UpdateFindDialogCustomAttributes(const CFilteredToDoCtrl* pTD
 	CTDCCustomAttribDefinitionArray aAllAttribDefs;
 	m_mgrToDoCtrls.GetAllCustomAttributeDefinitions(aAllAttribDefs);
 	
+	CTDCCustomAttribDefinitionArray aLoadedAttribDefs;
+	m_mgrToDoCtrls.GetLoadedCustomAttributeDefinitions(aAllAttribDefs);
+
 	CTDCCustomAttribDefinitionArray aTDCAttribDefs;
 	pTDC->GetCustomAttributeDefs(aTDCAttribDefs);
 
-	m_dlgFindTasks.SetCustomAttributes(aTDCAttribDefs, aAllAttribDefs);
+	m_dlgFindTasks.SetCustomAttributes(aTDCAttribDefs, aAllAttribDefs, aLoadedAttribDefs);
 }
 
 void CToDoListWnd::UpdateFindDialogActiveTasklist(const CFilteredToDoCtrl* pTDC)
@@ -5287,13 +5291,12 @@ BOOL CToDoListWnd::DoPreferences(int nInitPage, UINT nInitCtrlID)
 			m_tabCtrl.ModifyFlags(TCE_CLOSEBUTTON, 0);
 
 		BOOL bResizeDlg = (oldPrefs.GetAutoHideTabbar() != newPrefs.GetAutoHideTabbar());
+		BOOL bStackTabbar = newPrefs.GetStackTabbarItems();
 		
-		if (oldPrefs.GetStackTabbarItems() != newPrefs.GetStackTabbarItems())
+		if (oldPrefs.GetStackTabbarItems() != bStackTabbar)
 		{
-			BOOL bStackTabbar = newPrefs.GetStackTabbarItems();
-			
+			CDialogHelper::SetStyle(&m_tabCtrl, (TCS_MULTILINE | TCS_SCROLLOPPOSITE), bStackTabbar);
 			bResizeDlg = TRUE;
-			m_tabCtrl.ModifyStyle(bStackTabbar ? 0 : TCS_MULTILINE, bStackTabbar ? TCS_MULTILINE : 0);
 		}
 		else
 		{
@@ -8550,10 +8553,16 @@ void CToDoListWnd::UpdateFindTasksListData(TDC_ATTRIBUTE nAttribID)
 
 	if (bRefreshAll || !bCustAttrib)
 	{
-		TDCAUTOLISTDATA tldActive, tldAll;
+		TDCAUTOLISTDATA tldActive;
+		m_mgrToDoCtrls.GetActiveAutoListData(nAttribID, tldActive);
 
-		m_mgrToDoCtrls.GetAutoListData(tldActive, tldAll, nAttribID);
-		m_dlgFindTasks.SetAttributeListData(tldActive, tldAll, nAttribID);
+		TDCAUTOLISTDATA tldAll;
+		m_mgrToDoCtrls.GetAllAutoListData(nAttribID, tldActive);
+
+		TDCAUTOLISTDATA tldLoaded;
+		m_mgrToDoCtrls.GetLoadedAutoListData(nAttribID, tldActive);
+
+		m_dlgFindTasks.SetAttributeListData(nAttribID, tldActive, tldAll, tldLoaded);
 	}
 }
 
@@ -10894,11 +10903,11 @@ LRESULT CToDoListWnd::OnFindDlgClose(WPARAM /*wp*/, LPARAM /*lp*/)
 LRESULT CToDoListWnd::OnFindDlgFind(WPARAM /*wp*/, LPARAM /*lp*/)
 {
 	// set up the search
-	BOOL bSearchAll = m_dlgFindTasks.GetSearchAllTasklists();
-	int nSelTaskList = GetSelToDoCtrl();
-	
-	int nFrom = bSearchAll ? 0 : nSelTaskList;
-	int nTo = bSearchAll ? GetTDCCount() - 1 : nSelTaskList;
+	TDC_FINDTASKSOURCE nSrcTasklists = m_dlgFindTasks.GetSourceTasklists();
+// 	int nSelTaskList = GetSelToDoCtrl();
+// 	
+// 	int nFrom = bSearchAll ? 0 : nSelTaskList;
+// 	int nTo = bSearchAll ? GetTDCCount() - 1 : nSelTaskList;
 	
 	// search params
 	SEARCHPARAMS params;
@@ -10906,26 +10915,49 @@ LRESULT CToDoListWnd::OnFindDlgFind(WPARAM /*wp*/, LPARAM /*lp*/)
 	if (m_dlgFindTasks.GetSearchParams(params))
 	{
 		CWaitCursor cursor;
-
-		int nSel = GetSelToDoCtrl();
 		BOOL bMultiAttribFind = params.HasMultipleAttributes();
+
+		int nSelTDC = GetSelToDoCtrl(), nTDCCount = GetTDCCount();
 		
-		for (int nCtrl = nFrom; nCtrl <= nTo; nCtrl++)
+		for (int nTDC = 0; nTDC < nTDCCount; nTDC++)
 		{
-			// load or verify password unless tasklist is already active
-			if (nCtrl != nSel)
+			// Load or verify password as required unless tasklist is already active
+			switch (nSrcTasklists)
 			{
-				// load if necessary (in which case the password will have been checked)
-				if (!m_mgrToDoCtrls.IsLoaded(nCtrl))
+			case FTS_ACTIVETASKLIST:
+				if (nTDC != nSelTDC)
+					continue;
+				break;
+
+			case FTS_LOADEDTASKLISTS:
+				if (nTDC != nSelTDC)
 				{
-					if (!VerifyTaskListOpen(nCtrl, FALSE))
+					if (!m_mgrToDoCtrls.IsLoaded(nTDC))
+						continue;
+					
+					if (!VerifyToDoCtrlPassword(nTDC))
 						continue;
 				}
-				else if (!VerifyToDoCtrlPassword(nCtrl))
-					continue;
+				break;
+
+			case FTS_ALLTASKLISTS:
+				if (nTDC != nSelTDC)
+				{
+					if (m_mgrToDoCtrls.IsLoaded(nTDC))
+					{
+						if (!VerifyToDoCtrlPassword(nTDC))
+							continue;
+					}
+					else
+					{
+						if (!VerifyTaskListOpen(nTDC, FALSE))
+							continue;
+					}
+				}
+				break;
 			}
-			
-			const CFilteredToDoCtrl& tdc = GetToDoCtrl(nCtrl);
+						
+			const CFilteredToDoCtrl& tdc = GetToDoCtrl(nTDC);
 			CResultArray aResults;
 			
 			if (tdc.FindTasks(params, aResults))
@@ -10938,7 +10970,7 @@ LRESULT CToDoListWnd::OnFindDlgFind(WPARAM /*wp*/, LPARAM /*lp*/)
 
 				CHoldRedraw hr(hwndHold);
 
-				m_dlgFindTasks.AddResults(&tdc, aResults, !bMultiAttribFind, m_mgrToDoCtrls.GetTabItemText(nCtrl));
+				m_dlgFindTasks.AddResults(&tdc, aResults, !bMultiAttribFind, m_mgrToDoCtrls.GetTabItemText(nTDC));
 			}
 		}
 	}	
@@ -14183,14 +14215,6 @@ void CToDoListWnd::OnUpdateEditFindReplaceInTaskComments(CCmdUI* pCmdUI)
 void CToDoListWnd::OnViewShowRemindersWindow() 
 {
 	m_dlgReminders.ShowWindow();
-}
-
-void CToDoListWnd::OnUpdateActivateTaskView(CCmdUI* pCmdUI)
-{
-	if (m_nMaxState == TDCMS_MAXCOMMENTS)
-		pCmdUI->Enable(TRUE);
-	else
-		pCmdUI->Enable(TDC::MapActivateIDToTaskView(pCmdUI->m_nID) != GetToDoCtrl().GetActiveTaskView());
 }
 
 void CToDoListWnd::OnActivateTaskView(UINT nCmdID)

@@ -11,7 +11,7 @@ using Abstractspoon.Tdl.PluginHelpers;
 
 namespace TodoTxtImpExp
 {
-	public partial class TodoTxtExporterOptionsForm : PreferencesFormBase
+	public partial class TodoTxtExporterOptionsForm : Form
 	{
 		const Task.Attribute DefaultProjectsAttribId = Task.Attribute.Tags;
 		const Task.Attribute DefaultContextsAttribId = Task.Attribute.Category;

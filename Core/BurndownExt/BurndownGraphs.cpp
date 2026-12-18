@@ -1604,8 +1604,11 @@ void CEstimatedSpentDaysMinMaxGraph::BuildGraph(const CStatsItemCalculator& calc
 
 			if (calculator.GetItemDaysEstimatedSpent(nItem, dDaysEst, dDaysSpent))
 			{
-				datasets[ESTIMATED_DAYS].SetData(nItem - nFrom, dDaysEst);
-				datasets[SPENT_DAYS].SetData(nItem - nFrom, dDaysSpent);
+				// Ensure zero values are not actually zero else they won't get drawn
+				const double ZERO_VALUE = 0.00001;
+
+				datasets[ESTIMATED_DAYS].SetData(nItem - nFrom, max(dDaysEst, ZERO_VALUE));
+				datasets[SPENT_DAYS].SetData(nItem - nFrom, max(dDaysSpent, ZERO_VALUE));
 			}
 		}
 	}
@@ -1681,8 +1684,13 @@ void CDueDoneDatesMinMaxGraph::BuildGraph(const CStatsItemCalculator& calculator
 
 BOOL CDueDoneDatesMinMaxGraph::GetDataMinMax(double& dMin, double& dMax) const
 {
-	// Bypass CMinMaxGraph
-	return CGraphBase::GetDataMinMax(dMin, dMax);
+	// Bypass CMinMaxGraph to avoid setting min to zero
+	if (!CGraphBase::GetDataMinMax(dMin, dMax))
+		return FALSE;
+
+	// Drop min by one day else dates falling on that value won't get drawn
+	dMin--;
+	return TRUE;
 }
 
 CString CDueDoneDatesMinMaxGraph::GetTooltip(const CStatsItemCalculator& calculator, const CHMXDataset /*datasets*/[HMX_MAX_DATASET], int nHit) const

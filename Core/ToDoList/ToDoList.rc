@@ -28,7 +28,7 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_AUS
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 9,2,997,6
+ FILEVERSION 9,2,997,7
  PRODUCTVERSION 1,0,0,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
@@ -47,7 +47,7 @@ BEGIN
             VALUE "Comments", "\0"
             VALUE "CompanyName", "AbstractSpoon Software\0"
             VALUE "FileDescription", "ToDoList\0"
-            VALUE "FileVersion", "9, 2, 997, 6\0"
+            VALUE "FileVersion", "9, 2, 997, 7\0"
             VALUE "InternalName", "ToDoList\0"
             VALUE "LegalCopyright", "Copyright (c) AbstractSpoon 2003-26\0"
             VALUE "LegalTrademarks", "\0"
@@ -1441,7 +1441,7 @@ STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Add Time to Task Log File"
 FONT 8, "Tahoma"
 BEGIN
-    LTEXT           "&Time Spent",IDC_STATIC,7,10,63,8
+    LTEXT           "Elapsed &time",IDC_STATIC,7,10,63,8
     EDITTEXT        IDC_LOGGEDTIME,73,7,74,13,ES_AUTOHSCROLL
     CONTROL         "Also add time to task 'Time Spent'",
                     IDC_ADDTIMETOTIMESPENT,"Button",BS_AUTOCHECKBOX | 
@@ -1498,24 +1498,24 @@ BEGIN
     PUSHBUTTON      "Cancel",IDCANCEL,131,41,50,14
 END
 
-IDD_TDLIMPORTEXPORT_DIALOG DIALOGEX 0, 0, 400, 289
+IDD_TDLIMPORTEXPORT_DIALOG DIALOGEX 0, 0, 401, 270
 STYLE WS_MAXIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
 CAPTION "Import Tasks from Tasklist"
-FONT 8, "Tahoma", 0, 0, 0x1
+FONT 8, "Tahoma"
 BEGIN
     CONTROL         "",IDC_TODOCTRL,"Static",SS_BLACKFRAME | NOT WS_VISIBLE | 
-                    WS_DISABLED,7,40,387,163,WS_EX_TRANSPARENT
-    PUSHBUTTON      "Select All",IDC_SELECTALL,7,211,50,14
-    PUSHBUTTON      "Select &None",IDC_SELECTNONE,65,211,50,14
+                    WS_DISABLED,7,40,388,163,WS_EX_TRANSPARENT
+    PUSHBUTTON      "Select All",IDC_SELECTALL,289,211,50,14
+    PUSHBUTTON      "Select &None",IDC_SELECTNONE,345,211,50,14
     CONTROL         "I&mport subtasks of selected tasks",IDC_IMPORTSUBTASKS,
-                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,230,387,10
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,210,273,10
     CONTROL         "R&eset creation date to today",IDC_RESETCREATIONDATE,
-                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,244,387,10
-    CONTROL         "",IDC_STATIC,"Static",SS_ETCHEDHORZ,7,260,387,1
-    DEFPUSHBUTTON   "OK",IDOK,289,268,50,14
-    PUSHBUTTON      "Cancel",IDCANCEL,344,268,50,14
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,224,277,10
+    CONTROL         "",IDC_STATIC,"Static",SS_ETCHEDHORZ,7,240,388,1
+    DEFPUSHBUTTON   "OK",IDOK,289,248,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,345,248,50,14
     LTEXT           "&Tasklist",IDC_STATIC,7,7,285,10
-    EDITTEXT        IDC_TDLFILEPATH,7,19,387,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_TDLFILEPATH,7,19,388,14,ES_AUTOHSCROLL | ES_READONLY
 END
 
 IDD_CMDLINEOPTIONS_DIALOG DIALOG DISCARDABLE  0, 0, 401, 177
@@ -2075,7 +2075,7 @@ END
 IDD_CUSTOMATTRIBLIST_PAGE DIALOGEX 0, 0, 197, 83
 STYLE WS_CHILD
 EXSTYLE WS_EX_CONTROLPARENT
-FONT 8, "Tahoma", 0, 0, 0x1
+FONT 8, "Tahoma"
 BEGIN
     LTEXT           "&List type",IDC_STATIC,0,2,45,8
     COMBOBOX        IDC_LISTTYPE,54,0,118,30,CBS_DROPDOWNLIST | WS_VSCROLL | 
@@ -2083,8 +2083,8 @@ BEGIN
     LTEXT           "&Default data",IDC_DEFLISTDATA_LABEL,0,19,49,18
     EDITTEXT        IDC_DEFAULTLISTDATA,54,18,118,64,ES_MULTILINE | 
                     ES_AUTOHSCROLL | ES_WANTRETURN | WS_VSCROLL
-    PUSHBUTTON      " ?",IDC_INSERTSYMBOL,178,54,19,13,BS_LEFT
-    PUSHBUTTON      "",IDC_BROWSEIMAGES,178,70,19,13,BS_CENTER
+    PUSHBUTTON      "",IDC_INSERTSYMBOL,178,69,19,13,BS_LEFT
+    PUSHBUTTON      "",IDC_BROWSEIMAGES,178,54,19,13,BS_CENTER
 END
 
 IDD_CUSTOMATTRIBCALC_PAGE DIALOGEX 0, 0, 197, 83
@@ -3749,6 +3749,8 @@ BEGIN
     END
     POPUP "&Window"
     BEGIN
+        MENUITEM "&Close Tasklist",             ID_CLOSE
+        MENUITEM "Close All Other Tas&klists",  ID_CLOSEALLBUTTHIS
         MENUITEM "Clos&e All",                  ID_CLOSEALL
         MENUITEM SEPARATOR
         MENUITEM "Window 1",                    ID_WINDOW1, GRAYED
@@ -4522,9 +4524,9 @@ BEGIN
     IDD_TDLIMPORTEXPORT_DIALOG, DIALOG
     BEGIN
         LEFTMARGIN, 7
-        RIGHTMARGIN, 394
+        RIGHTMARGIN, 395
         TOPMARGIN, 7
-        BOTTOMMARGIN, 282
+        BOTTOMMARGIN, 263
     END
 
     IDD_CMDLINEOPTIONS_DIALOG, DIALOG
@@ -5200,7 +5202,6 @@ BEGIN
     IDS_OK                  "OK"
     IDS_CANCEL              "Cancel"
     IDS_ENABLEENCRYPTION    "Enter the password for encrypting this tasklist and then confirm it."
-    IDS_SELECTENCRYPTED     "The tasklist '%s' is password protected.\n\nPlease enter the required password below."
     IDS_TDC_COLUMN_POS      "Pos."
     IDS_TDLBC_TITLE         "Title"
     IDS_ED_CONFIRMEXPORTPATHMULTI 
@@ -6066,6 +6067,7 @@ END
 
 STRINGTABLE DISCARDABLE 
 BEGIN
+    IDS_FIND_LOADEDTASKLISTS "All loaded tasklists"
     IDS_EDIT_VALUEVARIES    "<value varies>"
     IDS_ATTRIBTIP_TIMEOFDAY "Time of day"
     IDS_ATTRIBTIP_DEFCOLOR  "Default colour"

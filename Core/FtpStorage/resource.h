@@ -7,6 +7,8 @@
 #define IDS_SD_TITLE                    57345
 #define IDS_DOWNLOADERROR_TITLE         57346
 #define IDS_UPLOADERROR_TITLE           57347
+#define IDS_UPLOADDIALOG_TITLE          57348
+#define IDS_DOWNLOADDIALOG_TITLE        57349
 
 // Next default values for new objects
 // 

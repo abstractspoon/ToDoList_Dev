@@ -14,6 +14,8 @@
 
 #include <afxinet.h>
 
+//////////////////////////////////////////////////////////////////////
+
 enum RMERR
 {
 	RMERR_CHANGESERVER = -1,
@@ -35,6 +37,8 @@ enum RMERR
 	RMERR_WRITINGLOCALFILE,
 //	RMERR_,
 };
+
+//////////////////////////////////////////////////////////////////////
 
 enum // options
 {
@@ -65,8 +69,12 @@ enum // options
 
 // note: file filter takes standard form: eg. "Zip Files (*.zip)|*.zip||"
 
+//////////////////////////////////////////////////////////////////////
+
 class CProgressDlg;
 struct FILERESULT;
+
+//////////////////////////////////////////////////////////////////////
 
 class CRemoteFile
 {
@@ -83,8 +91,21 @@ public:
 	// if sLocalPath is a folder that exists then it need not have a trailing backslash '\'
 	// however if it might not exist and you want it created then append a trailing backslash
 
-	RMERR GetFile(CString& sRemotePath, CString& sLocalPath, IPreferences* pPrefs, LPCTSTR szKey, DWORD dwOptions = RMO_DEFGETFILE, LPCTSTR szFilter = NULL);
-	RMERR SetFile(CString& sLocalPath, CString& sRemotePath, IPreferences* pPrefs, LPCTSTR szKey, DWORD dwOptions = RMO_DEFSETFILE, LPCTSTR szFilter = NULL);
+	RMERR GetFile(CString& sRemotePath, 
+				  CString& sLocalPath, 
+				  IPreferences* pPrefs, 
+				  LPCTSTR szKey, 
+				  DWORD dwOptions = RMO_DEFGETFILE, 
+				  LPCTSTR szFilter = NULL,
+				  LPCTSTR szDlgCaption = NULL);
+
+	RMERR SetFile(CString& sLocalPath, 
+				  CString& sRemotePath, 
+				  IPreferences* pPrefs, 
+				  LPCTSTR szKey, 
+				  DWORD dwOptions = RMO_DEFSETFILE, 
+				  LPCTSTR szFilter = NULL,
+				  LPCTSTR szDlgCaption = NULL);
 
 	CString GetServer() const { return m_sServer; }
 	CString GetUsername() const { return m_sUsername; }
@@ -128,12 +149,13 @@ protected:
 	RMERR SaveErrorMsg(RMERR nErr, LPCTSTR szRemotePath = NULL, LPCTSTR szLocalPath = NULL); // returns nErr to allow chaining
 	DWORD GetRemoteFileSize(LPCTSTR szRemotePath);
 
-	RMERR GetRemoteDownloadPaths(CFileResultArray& aRemoteFiles, DWORD dwOptions, LPCTSTR szFilter, LPCTSTR szRemotePath = NULL);
+	RMERR GetRemoteDownloadPaths(CFileResultArray& aRemoteFiles, DWORD dwOptions, 
+								 LPCTSTR szFilter, LPCTSTR szRemotePath = NULL, LPCTSTR szDlgCaption = NULL);
 	RMERR GetLocalDownloadPaths(CStringArray& aLocalFiles, BOOL& bTemp, const CFileResultArray& aRemoteFiles, 
 						DWORD dwOptions, LPCTSTR szLocalPath = NULL);
 
-	RMERR GetRemoteUploadPaths(CFileResultArray& aRemoteFiles, const CStringArray& aLocalFiles, 
-						DWORD dwOptions, LPCTSTR szFilter, LPCTSTR szRemotePath = NULL, LPCTSTR szLocalRoot = NULL);
+	RMERR GetRemoteUploadPaths(CFileResultArray& aRemoteFiles, const CStringArray& aLocalFiles, DWORD dwOptions, 
+							   LPCTSTR szFilter, LPCTSTR szRemotePath = NULL, LPCTSTR szLocalRoot = NULL, LPCTSTR szDlgCaption = NULL);
 	RMERR GetLocalUploadPaths(CStringArray& aLocalFiles, DWORD dwOptions, LPCTSTR szLocalPath = NULL);
 
 	void InitialiseRemoteDirAndFileName(LPCTSTR szRemotePath, LPCTSTR szLastFolderKey, CString& sDir, CString& sFilename) const;

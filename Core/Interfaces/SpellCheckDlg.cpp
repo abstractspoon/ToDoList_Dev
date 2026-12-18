@@ -39,7 +39,7 @@ CSpellCheckDlg::CSpellCheckDlg(CWnd* /*pParent*/)
 	m_stURL(_T("http://wiki.services.openoffice.org/wiki/Dictionaries")),
 	m_bMadeChanges(FALSE),
 	m_ptTopLeft(-1, -1),
-	m_cbDictionaries(FES_RELATIVEPATHS)
+	m_cbDictionaries(FES_RELATIVEPATHS, GetItemText(DLG_SCD_DICTFILTER, _T("Dictionaries (*.dic)|*.dic||")))
 {
 	AfxEnableControlContainer();
 	CRichEditHelper::InitRichEdit();

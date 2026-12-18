@@ -516,6 +516,9 @@ void CToDoCtrlDataTest::TestAdjustNewRecurringTasksDates(TDC_REGULARITY nRegular
 
 	pTDI->trRecurrence.nRecalcFrom = nRecalcFrom;
 
+	// A completion date is always required by GetNextTaskOccurrence
+	pTDI->dateDone = COleDateTime(39990.0); // start in the past
+
 	switch (nRecalcFrom)
 	{
 	case TDIRO_STARTDATE:
@@ -532,10 +535,7 @@ void CToDoCtrlDataTest::TestAdjustNewRecurringTasksDates(TDC_REGULARITY nRegular
 		break;
 	}
 
-	// A completion date is always required by GetNextTaskOccurrence
-	pTDI->dateDone = COleDateTime(40010.0);
-
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < 20; i++)
 	{
 		COleDateTime dtNext;
 		BOOL bDueDate = FALSE;
@@ -545,12 +545,6 @@ void CToDoCtrlDataTest::TestAdjustNewRecurringTasksDates(TDC_REGULARITY nRegular
 
 		ExpectEQ(SET_CHANGE, data.AdjustNewRecurringTasksDates(dwTaskID, dwTaskID, dtNext, bDueDate));
 		ExpectEQ(data.GetTaskDate(dwTaskID, (bDueDate ? TDCD_DUE : TDCD_START)), dtNext);
-
-		// Keep bumping the completion date else AdjustNewRecurringTasksDates
-		// will assert because it keeps producing the same outcome and so the 
-		// offset will be zero
-		if (nRecalcFrom == TDIRO_DONEDATE)
-			data.SetTaskDate(dwTaskID, TDCD_DONE, dtNext);
 	}
 }
 

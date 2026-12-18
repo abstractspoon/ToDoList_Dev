@@ -17,22 +17,6 @@ static CString MISC_ELLIPSIS(_T("..."));
 
 static CString FILTER_ALLFILES(_T("All Files (*.*)|*.*||"));
 
-static CString SPELLCHECK_ACTIVEDICT(_T("Ac&tive Dictionary:"));
-static CString SPELLCHECK_BROWSE(_T("Bro&wse"));
-static CString SPELLCHECK_BROWSE_TITLE(_T("Select Dictionary"));
-static CString SPELLCHECK_DOWNLOADMORE(_T("Download More Dictionaries"));
-static CString SPELLCHECK_CHECKING(_T("C&hecking Text:"));
-static CString SPELLCHECK_RESTART(_T("R&estart"));
-static CString SPELLCHECK_BTN_REPLACE(_T("&Replace"));
-static CString SPELLCHECK_WITH(_T("&With:"));
-static CString SPELLCHECK_REPLACE(_T("Replace:"));
-static CString SPELLCHECK_NEXTWORD(_T("&Next Word"));
-static CString SPELLCHECK_SETUP_MSG(_T("Before you can spell check for the first time you need \nto specify the location of the Spell Checker."));
-static CString SPELLCHECK_TITLE(_T("Spell Checker"));
-static CString SPELLCHECK_DICT_FILTER(_T("Dictionaries (*.dic)|*.dic||"));
-static CString SPELLCHECK_ENGINE_FILTER(_T("SpellChecker Engines|*.dll||"));
-static CString SPELLCHECK_ENGINE_TITLE(_T("Locate Spell Check Engine"));
-
 static CString TIME_YEARS(_T("Y (years)"));
 static CString TIME_MONTHS(_T("M (months)"));
 static CString TIME_WEEKS(_T("W (weeks)"));

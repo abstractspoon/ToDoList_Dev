@@ -67,7 +67,12 @@ BOOL CTDCRecurrenceHelper::CalcNextOccurrence(COleDateTime& dtNext, BOOL& bDue) 
 			bDue = FALSE;
 			return m_tdi.trRecurrence.CalcNextOccurence(m_tdi.dateStart, dtNext);
 		}
-		// fall thru
+		else if (bHasDue)
+		{
+			bDue = TRUE;
+			return m_tdi.trRecurrence.CalcNextOccurence(m_tdi.dateDue, dtNext);
+		}
+		break;
 
 	case TDIRO_DUEDATE:
 		if (bHasDue)
@@ -75,54 +80,64 @@ BOOL CTDCRecurrenceHelper::CalcNextOccurrence(COleDateTime& dtNext, BOOL& bDue) 
 			bDue = TRUE;
 			return m_tdi.trRecurrence.CalcNextOccurence(m_tdi.dateDue, dtNext);
 		}
-		// fall thru
-
-	case TDIRO_DONEDATE:
-	default:
-		bDue = (bHasDue || !bHasStart);
+		else if (bHasStart)
+		{
+			bDue = FALSE;
+			return m_tdi.trRecurrence.CalcNextOccurence(m_tdi.dateStart, dtNext);
+		}
 		break;
 	}
 
-	COleDateTime dtStartDue = (bDue ? m_tdi.dateDue : m_tdi.dateStart);
+	// Calculate next occurrence from Completion date
+	bDue = (bHasDue || !bHasStart);
 	COleDateTime dtFrom = m_tdi.dateDone;
 
-	if (CDateHelper::IsSameDay(m_tdi.dateDone, dtStartDue) || (m_tdi.dateDone < dtStartDue))
+	if (bHasStart || bHasDue) 
 	{
-		// Nothing to do
-	}
-	else 
-	{
-		// completed date comes after start/due date
-		ASSERT(m_tdi.dateDone > dtStartDue);
+		ASSERT((bDue && bHasDue) || (!bDue && bHasStart));
 
-		// Special case:
-		//
-		// 1. Weekly occurrence
-		// 2. > 1 week interval
-		// 3. Completion date not in the same week as due date
-		DWORD dwNumWeeks, dwNotUsed;
-		TDC_REGULARITY nReg = m_tdi.trRecurrence.GetRegularity(dwNumWeeks, dwNotUsed);
+		COleDateTime dtStartOrDue = (bDue ? m_tdi.dateDue : m_tdi.dateStart);
 
-		if ((nReg == TDIR_WEEK_SPECIFIC_DOWS_NWEEKS) && 
-			(dwNumWeeks > 1) &&
-			!CDateHelper::IsSameWeek(dtStartDue, m_tdi.dateDone))
+		// Special case when  Completed date comes after start/due date
+		if (CDateHelper::Compare(dtFrom, dtStartOrDue, 0) > 0)
 		{
-			// Move the date to the end of the week to prevent 
-			// the base class implementation from selecting the
-			// next available day in the current week
-			dtFrom = CDateHelper::GetEndOfWeek(m_tdi.dateDone);
+			// 1. Weekly occurrence
+			// 2. > 1 week interval
+			// 3. Completion date not in the same week as due date
+			DWORD dwNumWeeks, dwNotUsed;
+			TDC_REGULARITY nReg = m_tdi.trRecurrence.GetRegularity(dwNumWeeks, dwNotUsed);
+
+			if ((nReg == TDIR_WEEK_SPECIFIC_DOWS_NWEEKS) && 
+				(dwNumWeeks > 1) &&
+				!CDateHelper::IsSameWeek(dtStartOrDue, dtFrom))
+			{
+				// Move the date to the end of the week to prevent 
+				// the base class implementation from selecting the
+				// next available day in the current week
+				dtFrom = CDateHelper::GetEndOfWeek(dtFrom);
+			}
 		}
+
+		if (!m_tdi.trRecurrence.CalcNextOccurence(dtFrom, dtNext))
+			return FALSE;
+
+		// Prevent the 'next' date falling ON or BEFORE the previous start/due date
+		while (CDateHelper::Compare(dtNext, dtStartOrDue, 0) <= 0)
+		{
+			dtFrom = dtNext;
+			VERIFY(m_tdi.trRecurrence.CalcNextOccurence(dtFrom, dtNext));
+		}
+
+		// Restore the previous due/start time
+		dtNext = CDateHelper::MakeDate(dtNext, dtStartOrDue);
 	}
-	NULLDATE_CHECKRET(dtFrom, FALSE);
+	else // has only dtFrom (m_tdi.dateDone)
+	{
+		if (!m_tdi.trRecurrence.CalcNextOccurence(dtFrom, dtNext))
+			return FALSE;
 
-	if (!m_tdi.trRecurrence.CalcNextOccurence(dtFrom, dtNext))
-		return FALSE;
-
-	// Restore the previous due/start time
-	if (bHasDue || bHasStart)
-		dtNext = CDateHelper::MakeDate(dtNext, dtStartDue);
-	else
-		dtNext = CDateHelper::GetDateOnly(dtNext); // End of day
+		dtNext = CDateHelper::GetDateOnly(dtNext); // Start date -> beginning of day, Due date -> end of day
+	}
 
 	return TRUE;
 }

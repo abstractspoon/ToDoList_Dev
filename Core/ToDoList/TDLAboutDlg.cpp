@@ -74,6 +74,8 @@ _T("Ryan Sterzer\tLinux support\n")
 _T("Sina Iravanian\tHtml syntax highlighting\n")
 _T("Valik\tPlain Text importer\n");
 
+const LPCTSTR LICENSE_URL = _T("\"https://abstractspoon.github.io/ToDoList_Help/pages/free-open-source-software.html\"");
+
 /////////////////////////////////////////////////////////////////////////////
 // CTDLAboutDlg dialog
 
@@ -84,9 +86,7 @@ CTDLAboutDlg::CTDLAboutDlg(const CString& sAppTitle, CWnd* pParent /*=NULL*/)
 	m_eAppFile(FES_NOBROWSE | FES_GOBUTTON),
 	m_ePrefsFile(FES_NOBROWSE | (CPreferences::UsesIni() ? FES_GOBUTTON : 0))
 {
-	//{{AFX_DATA_INIT(CTDLAboutDlg)
-	//}}AFX_DATA_INIT
-	m_sLicense.Format(CEnString(IDS_LICENSE), _T("\"http://www.abstractspoon.com/wiki/doku.php?id=free-open-source-software\""));
+	m_sLicense.Format(CEnString(IDS_LICENSE), LICENSE_URL);
 	m_sAppFilePath = FileMisc::GetAppFilePath();
 	m_sPrefsFilePath = CPreferences::GetPath(TRUE);
 	
@@ -98,7 +98,7 @@ CTDLAboutDlg::CTDLAboutDlg(const CString& sAppTitle, CWnd* pParent /*=NULL*/)
 void CTDLAboutDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
-	//{{AFX_DATA_MAP(CTDLAboutDlg)
+
 	DDX_Control(pDX, IDC_TITLE, m_eAppTitle);
 	DDX_Control(pDX, IDC_LICENSE, m_stLicense);
 	DDX_Control(pDX, IDC_CONTRIBUTORS, m_lcContributors);
@@ -108,20 +108,16 @@ void CTDLAboutDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Text(pDX, IDC_LICENSE, m_sLicense);
 	DDX_Text(pDX, IDC_APPPATH, m_sAppFilePath);
 	DDX_Text(pDX, IDC_PREFSPATH, m_sPrefsFilePath);
-	//}}AFX_DATA_MAP
 }
 
 
 BEGIN_MESSAGE_MAP(CTDLAboutDlg, CDialog)
-	//{{AFX_MSG_MAP(CTDLAboutDlg)
-	//}}AFX_MSG_MAP
 	ON_WM_HELPINFO()
 	ON_REGISTERED_MESSAGE(WM_FE_DISPLAYFILE, OnFileEditDisplayFile)
 	ON_REGISTERED_MESSAGE(WM_FE_GETFILEICON, OnFileEditGetFileIcon)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
-// CTDLAboutDlg message handlers
 
 BOOL CTDLAboutDlg::OnInitDialog() 
 {
@@ -183,8 +179,7 @@ BOOL CTDLAboutDlg::OnInitDialog()
 	
 	GetDlgItem(IDOK)->SetFocus();
 	
-	return FALSE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return FALSE;
 }
 
 

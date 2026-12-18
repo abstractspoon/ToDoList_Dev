@@ -45,6 +45,7 @@ namespace Abstractspoon
 				UIThemeToolbarRenderer^ m_ToolbarRenderer;
 				Translator^ m_Trans;
 				bool m_AutoFixupToolbarButtonsSize;
+				Drawing::Color m_TabPageBackColor;
 
 				static Drawing::Size s_SizeEditHtmlForm = Drawing::Size(-1, -1);
 				static BOOL s_ClipboardEnabled = -1;

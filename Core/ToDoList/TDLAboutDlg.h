@@ -6,6 +6,7 @@
 #endif // _MSC_VER > 1000
 // TDLAboutDlg.h : header file
 //
+/////////////////////////////////////////////////////////////////////////////
 
 #include "..\Shared\entoolbar.h"
 #include "..\Shared\toolbarhelper.h"
@@ -19,14 +20,10 @@
 
 class CTDLAboutDlg : public CDialog
 {
-// Construction
 public:
-	CTDLAboutDlg(const CString& sAppTitle, CWnd* pParent = NULL);   // standard constructor
+	CTDLAboutDlg(const CString& sAppTitle, CWnd* pParent = NULL);
 
 protected:
-// Dialog Data
-	//{{AFX_DATA(CTDLAboutDlg)
-	//}}AFX_DATA
 	CEdit			m_eAppTitle;
 	CXHTMLStatic	m_stLicense;
 	CListCtrl		m_lcContributors;
@@ -41,20 +38,12 @@ protected:
 	CFileEdit		m_eAppFile, m_ePrefsFile;
 	CIcon			m_iconReg;
 
-// Overrides
-	// ClassWizard generated virtual function overrides
-	//{{AFX_VIRTUAL(CTDLAboutDlg)
-	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
-	//}}AFX_VIRTUAL
 	virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
 
-// Implementation
 protected:
-	// Generated message map functions
-	//{{AFX_MSG(CTDLAboutDlg)
-	//}}AFX_MSG
 	afx_msg BOOL OnHelpInfo(HELPINFO* pHelpInfo);
 	afx_msg LRESULT OnFileEditDisplayFile(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnFileEditGetFileIcon(WPARAM wp, LPARAM lp);
@@ -64,8 +53,5 @@ protected:
 protected:
 	static CString GetRegEditPath();
 };
-
-//{{AFX_INSERT_LOCATION}}
-// Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 
 #endif // !defined(AFX_TDLABOUTDLG_H__01356A22_314F_49D5_B39F_A087106574AE__INCLUDED_)

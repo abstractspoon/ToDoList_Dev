@@ -15,11 +15,11 @@ namespace MSDN.Html.Editor
     public delegate void HtmlNavigationEventHandler(object sender, HtmlNavigationEventArgs e);
 
     // delegate declarations required for the find and replace dialog
-    internal delegate void FindReplaceResetDelegate();
-    internal delegate bool FindFirstDelegate(string findText, bool matchWhole, bool matchCase);
-    internal delegate bool FindNextDelegate(string findText, bool matchWhole, bool matchCase);
-    internal delegate bool FindReplaceOneDelegate(string findText, string replaceText, bool matchWhole, bool matchCase);
-    internal delegate int  FindReplaceAllDelegate(string findText, string replaceText, bool matchWhole, bool matchCase);
+    public delegate void FindReplaceResetDelegate();
+    public delegate bool FindFirstDelegate(string findText, bool matchWhole, bool matchCase);
+    public delegate bool FindNextDelegate(string findText, bool matchWhole, bool matchCase);
+    public delegate bool FindReplaceOneDelegate(string findText, string replaceText, bool matchWhole, bool matchCase);
+    public delegate int  FindReplaceAllDelegate(string findText, string replaceText, bool matchWhole, bool matchCase);
 
     #endregion
 

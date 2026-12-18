@@ -49,8 +49,6 @@ static TDLCAD_TYPE DATA_TYPES[] =
 };
 const int NUM_DATATYPES = sizeof(DATA_TYPES) / sizeof(TDLCAD_TYPE);
 
-// -------------------------------------------------------------------------
-
 static CString GetDataTypeLabel(DWORD dwDataType)
 {
 	int nType = NUM_DATATYPES;
@@ -67,12 +65,31 @@ static CString GetDataTypeLabel(DWORD dwDataType)
 
 // -------------------------------------------------------------------------
 
+struct TDLOPERATOR
+{
+	TDCCA_CALC_OPERATOR nOp;
+	UINT nIDName;
+	LPCTSTR szFmt;
+	BOOL bDateSupported;
+};
+
+static TDLOPERATOR OPERATORS[] =
+{
+	{ TDCCAC_ADD,		IDS_CAD_CALC_ADD, 		_T("%s (+)"), TRUE },
+	{ TDCCAC_SUBTRACT,	IDS_CAD_CALC_SUBTRACT,	_T("%s (-)"), TRUE },
+	{ TDCCAC_MULTIPLY,	IDS_CAD_CALC_MULTIPLY,	_T("%s (*)"), FALSE },
+	{ TDCCAC_DIVIDE	,	IDS_CAD_CALC_DIVIDE,	_T("%s (/)"), FALSE },
+};
+const int NUM_OPS = sizeof(OPERATORS) / sizeof(TDLOPERATOR);
+
+// -------------------------------------------------------------------------
+
 static TDLCAD_TYPE LIST_TYPES[] = 
 {
 	{ IDS_CAD_NOTLIST,			TDCCA_NOTALIST },
 	{ IDS_CAD_AUTOLIST,			TDCCA_AUTOLIST },
-	{ IDS_CAD_FIXEDLIST,		TDCCA_FIXEDLIST },
 	{ IDS_CAD_AUTOMULTILIST,	TDCCA_AUTOMULTILIST },
+	{ IDS_CAD_FIXEDLIST,		TDCCA_FIXEDLIST },
 	{ IDS_CAD_FIXEDMULTILIST,	TDCCA_FIXEDMULTILIST },
 };
 
@@ -217,7 +234,7 @@ void CCustomAttributeListPage::BuildListCombo()
 
 	for (int nList = 0; nList < nNumList; nList++)
 	{
-		DWORD dwListType = LIST_TYPES[nList].dwType;
+		const TDLCAD_TYPE& list = LIST_TYPES[nList];
 
 		switch (m_dwDataType)
 		{
@@ -225,15 +242,15 @@ void CCustomAttributeListPage::BuildListCombo()
 		case TDCCA_BOOL:
 		case TDCCA_TIMEPERIOD:
 		case TDCCA_CALCULATION:
-			if (dwListType != TDCCA_NOTALIST)
+			if (list.dwType != TDCCA_NOTALIST)
 			{
 				continue;
 			}
 			break;
 
 		case TDCCA_FILELINK:
-			if ((dwListType != TDCCA_NOTALIST) &&
-				(dwListType != TDCCA_AUTOLIST))
+			if ((list.dwType != TDCCA_NOTALIST) &&
+				(list.dwType != TDCCA_AUTOLIST))
 			{
 				continue;
 			}
@@ -247,9 +264,9 @@ void CCustomAttributeListPage::BuildListCombo()
 
 		case TDCCA_ICON:
 			// fixed list type accepted only
-			if ((dwListType != TDCCA_NOTALIST) &&
-				(dwListType != TDCCA_FIXEDLIST) &&
-				(dwListType != TDCCA_FIXEDMULTILIST))
+			if ((list.dwType != TDCCA_NOTALIST) &&
+				(list.dwType != TDCCA_FIXEDLIST) &&
+				(list.dwType != TDCCA_FIXEDMULTILIST))
 			{
 				continue;
 			}
@@ -257,9 +274,9 @@ void CCustomAttributeListPage::BuildListCombo()
 
 		case TDCCA_FRACTION:
 			// single selection list type accepted only
-			if ((dwListType != TDCCA_NOTALIST) &&
-				(dwListType != TDCCA_FIXEDLIST) &&
-				(dwListType != TDCCA_AUTOLIST))
+			if ((list.dwType != TDCCA_NOTALIST) &&
+				(list.dwType != TDCCA_FIXEDLIST) &&
+				(list.dwType != TDCCA_AUTOLIST))
 			{
 				continue;
 			}
@@ -270,8 +287,7 @@ void CCustomAttributeListPage::BuildListCombo()
 			break;
 		}
 
-		int nIndex = m_cbListType.AddString(CEnString(LIST_TYPES[nList].nIDName));
-		m_cbListType.SetItemData(nIndex, LIST_TYPES[nList].dwType);
+		CDialogHelper::AddStringT(m_cbListType, list.nIDName, list.dwType);
 	}
 
 	// restore selection
@@ -362,7 +378,9 @@ void CCustomAttributeListPage::EnableControls()
 	GetDlgItem(IDC_LISTTYPE)->EnableWindow(bEnableList);
 	GetDlgItem(IDC_DEFAULTLISTDATA)->EnableWindow(bEnableListData);
 	GetDlgItem(IDC_INSERTSYMBOL)->EnableWindow(bEnableListData);
+
 	GetDlgItem(IDC_BROWSEIMAGES)->EnableWindow(bEnableIconBtn);
+	GetDlgItem(IDC_BROWSEIMAGES)->ShowWindow(bEnableIconBtn ? SW_SHOW : SW_HIDE);
 }
 
 void CCustomAttributeListPage::OnEnable(BOOL bEnable)
@@ -645,51 +663,18 @@ void CCustomAttributeCalcPage::GetCalculation(TDCCUSTOMATTRIBUTECALCULATION& cal
 	calc = m_calc;
 }
 
-BOOL CCustomAttributeCalcPage::IsDate(TDC_ATTRIBUTE nAttribID) const
+DWORD CCustomAttributeCalcPage::GetDataType(TDC_ATTRIBUTE nAttribID) const
 {
 	if (TDCCUSTOMATTRIBUTEDEFINITION::IsCustomAttribute(nAttribID))
-	{
-		int nDef = m_aAttribDefs.Find(nAttribID);
-		ASSERT(nDef >= 0);
-
-		return m_aAttribDefs[nDef].IsDataType(TDCCA_DATE);
-	}
+		return m_aAttribDefs.GetAttributeDataType(nAttribID);
 
 	// else 
-	return (TDCCUSTOMATTRIBUTECALCULATIONOPERAND::GetDataType(nAttribID) == TDCCA_DATE);
+	return TDCCUSTOMATTRIBUTECALCULATIONOPERAND::GetDataType(nAttribID);
 }
 
-BOOL CCustomAttributeCalcPage::IsTimePeriod(TDC_ATTRIBUTE nAttribID) const
+DWORD CCustomAttributeCalcPage::GetDataType(const TDCCUSTOMATTRIBUTECALCULATIONOPERAND& op) const
 {
-	switch (nAttribID)
-	{
-	case TDCA_TIMEESTIMATE:
-	case TDCA_TIMESPENT:
-		return TRUE;
-
-	default:
-		if (TDCCUSTOMATTRIBUTEDEFINITION::IsCustomAttribute(nAttribID))
-		{
-			int nDef = m_aAttribDefs.Find(nAttribID);
-			ASSERT(nDef >= 0);
-
-			if (nDef >= 0)
-				return (m_aAttribDefs[nDef].IsDataType(TDCCA_TIMEPERIOD));
-		}
-		break;
-	}
-
-	return FALSE;
-}
-
-BOOL CCustomAttributeCalcPage::IsDate(const TDCCUSTOMATTRIBUTECALCULATIONOPERAND& op) const
-{
-	return (m_aAttribDefs.GetCalculationOperandDataType(op) == TDCCA_DATE);
-}
-
-BOOL CCustomAttributeCalcPage::IsTimePeriod(const TDCCUSTOMATTRIBUTECALCULATIONOPERAND& op) const
-{
-	return (m_aAttribDefs.GetCalculationOperandDataType(op) == TDCCA_TIMEPERIOD);
+	return m_aAttribDefs.GetCalculationOperandDataType(op);
 }
 
 int CCustomAttributeCalcPage::BuildFirstOperandFilter(CTDCAttributeMap& mapAttrib) const
@@ -747,23 +732,33 @@ void CCustomAttributeCalcPage::BuildFirstOperandCombo()
 		m_cbFirstOperand.SetSelectedAttribute(m_calc.opFirst.nAttributeID);
 }
 
-void CCustomAttributeCalcPage::BuildOperatorCombo()
+void CCustomAttributeCalcPage::BuildOperatorCombo(BOOL bSecondOpChanged)
 {
 	CLocalizer::EnableTranslation(m_cbOperators, FALSE);
 
 	m_cbOperators.ResetContent();
 
-	// Add/subtract supported by all
-	CDialogHelper::AddStringT(m_cbOperators, Misc::Format(_T("%s (+)"), CEnString(IDS_CAD_CALC_ADD)), TDCCAC_ADD);
-	CDialogHelper::AddStringT(m_cbOperators, Misc::Format(_T("%s (-)"), CEnString(IDS_CAD_CALC_SUBTRACT)), TDCCAC_SUBTRACT);
+	DWORD dwFirstOpDataType = GetDataType(m_calc.opFirst);
+	DWORD dwSecondOpDataType = GetDataType(m_calc.opSecond);
 
-	// Multiply/divide NOT supported by DATES
-	if (!IsDate(m_calc.opFirst.nAttributeID))
+	for (int nOp = 0; nOp < NUM_OPS; nOp++)
 	{
-		CDialogHelper::AddStringT(m_cbOperators, Misc::Format(_T("%s (*)"), CEnString(IDS_CAD_CALC_MULTIPLY)), TDCCAC_MULTIPLY);
-		CDialogHelper::AddStringT(m_cbOperators, Misc::Format(_T("%s (/)"), CEnString(IDS_CAD_CALC_DIVIDE)), TDCCAC_DIVIDE);
-	}
+		const TDLOPERATOR& op = OPERATORS[nOp];
 
+		if (bSecondOpChanged)
+		{
+			if (!TDCCUSTOMATTRIBUTECALCULATION::IsValidOperator(op.nOp, dwFirstOpDataType, dwSecondOpDataType))
+				continue;
+		}
+		else
+		{ 
+			if ((dwFirstOpDataType == TDCCA_DATE) && !op.bDateSupported)
+				continue;
+		}
+
+		CDialogHelper::AddStringT(m_cbOperators, Misc::Format(op.szFmt, CEnString(op.nIDName)), op.nOp);
+	}
+	
 	// restore selection
 	if (CDialogHelper::SelectItemByDataT(m_cbOperators, m_calc.nOperator) == CB_ERR)
 	{
@@ -795,8 +790,8 @@ void CCustomAttributeCalcPage::BuildSecondOperandCombo()
 	// Time Period    | + - | Date              | N
 	// Time Period    | + - | Time Period       | Y
 	//
-	BOOL bFirstIsDate = IsDate(m_calc.opFirst);
-	BOOL bFirstIsTime = IsTimePeriod(m_calc.opFirst);
+	BOOL bFirstIsDate = (GetDataType(m_calc.opFirst) == TDCCA_DATE);
+	BOOL bFirstIsTime = (GetDataType(m_calc.opFirst) == TDCCA_TIMEPERIOD);
 
 	POSITION pos = mapAttrib.GetStartPosition();
 
@@ -809,15 +804,17 @@ void CCustomAttributeCalcPage::BuildSecondOperandCombo()
 		{
 			if (bFirstIsTime)
 			{
-				bDelete = IsDate(nSecondAttrib);
+				bDelete = (GetDataType(nSecondAttrib) == TDCCA_DATE);
 			}
 			else if (bFirstIsDate)
 			{
-				bDelete = ((m_calc.nOperator == TDCCAC_ADD) && IsDate(nSecondAttrib));
+				bDelete = ((m_calc.nOperator == TDCCAC_ADD) && 
+							(GetDataType(nSecondAttrib) == TDCCA_DATE));
 			}
 			else // numeric
 			{
-				bDelete = IsDate(nSecondAttrib) || IsTimePeriod(nSecondAttrib);
+				bDelete = ((GetDataType(nSecondAttrib) == TDCCA_DATE) || 
+							(GetDataType(nSecondAttrib) == TDCCA_TIMEPERIOD));
 			}
 		}
 
@@ -882,7 +879,9 @@ void CCustomAttributeCalcPage::OnSelChangeOperator()
 void CCustomAttributeCalcPage::OnSelChangeSecondOperandAttribute()
 {
 	UpdateData();
+	BuildOperatorCombo(TRUE);
 	UpdateResultType();
+	EnableControls();
 
 	// Notify parent
 	GetParent()->SendMessage(WM_CUSTATTRIBCALCCHANGE, 0, (LPARAM)GetSafeHwnd());

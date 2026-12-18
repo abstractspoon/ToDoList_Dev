@@ -34,6 +34,7 @@
 			this.m_MinSlotHeightCombo = new System.Windows.Forms.ComboBox();
 			this.m_ShowWorkingHoursOnly = new System.Windows.Forms.CheckBox();
 			this.m_LegacyScrollbars = new System.Windows.Forms.CheckBox();
+			this.label3 = new System.Windows.Forms.Label();
 			this.m_Panel.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -51,6 +52,7 @@
 			// 
 			// m_Panel
 			// 
+			this.m_Panel.Controls.Add(this.label3);
 			this.m_Panel.Controls.Add(this.label1);
 			this.m_Panel.Controls.Add(this.m_SlotMinuteCombo);
 			this.m_Panel.Controls.Add(this.label2);
@@ -96,7 +98,7 @@
 			this.m_MinSlotHeightCombo.FormattingEnabled = true;
 			this.m_MinSlotHeightCombo.Location = new System.Drawing.Point(229, 36);
 			this.m_MinSlotHeightCombo.Name = "m_MinSlotHeightCombo";
-			this.m_MinSlotHeightCombo.Size = new System.Drawing.Size(142, 21);
+			this.m_MinSlotHeightCombo.Size = new System.Drawing.Size(75, 21);
 			this.m_MinSlotHeightCombo.TabIndex = 3;
 			// 
 			// m_ShowWorkingHoursOnly
@@ -121,6 +123,17 @@
 			this.m_LegacyScrollbars.Text = "Use legacy scrollbar positioning";
 			this.m_LegacyScrollbars.UseVisualStyleBackColor = true;
 			// 
+			// label3
+			// 
+			this.label3.AutoSize = true;
+			this.label3.ForeColor = System.Drawing.SystemColors.WindowText;
+			this.label3.Location = new System.Drawing.Point(310, 40);
+			this.label3.Name = "label3";
+			this.label3.Size = new System.Drawing.Size(33, 13);
+			this.label3.TabIndex = 0;
+			this.label3.Text = "pixels";
+			this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
 			// LoggedTimePreferencesDlg
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -144,5 +157,6 @@
 		private System.Windows.Forms.Label label1;
 		private System.Windows.Forms.CheckBox m_ShowWorkingHoursOnly;
 		private System.Windows.Forms.CheckBox m_LegacyScrollbars;
+		private System.Windows.Forms.Label label3;
 	}
 }

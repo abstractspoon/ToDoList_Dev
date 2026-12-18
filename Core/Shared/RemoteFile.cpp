@@ -132,7 +132,8 @@ RMERR CRemoteFile::SaveErrorMsg(RMERR nErr, LPCTSTR szLocalPath, LPCTSTR szRemot
 }
 
 // External interface for downloading
-RMERR CRemoteFile::GetFile(CString& sRemotePath, CString& sLocalPath, IPreferences* pPrefs, LPCTSTR szKey, DWORD dwOptions, LPCTSTR szFilter)
+RMERR CRemoteFile::GetFile(CString& sRemotePath, CString& sLocalPath, IPreferences* pPrefs, 
+						   LPCTSTR szKey, DWORD dwOptions, LPCTSTR szFilter, LPCTSTR szDlgCaption)
 {
 	m_pPrefs = pPrefs;
 	m_sPrefKey = szKey;
@@ -155,7 +156,7 @@ RMERR CRemoteFile::GetFile(CString& sRemotePath, CString& sLocalPath, IPreferenc
 		}
 
 		Misc::Trim(sRemotePath);
-		nRes = GetRemoteDownloadPaths(aRemoteFiles, dwOptions, szFilter, sRemotePath);
+		nRes = GetRemoteDownloadPaths(aRemoteFiles, dwOptions, szFilter, sRemotePath, szDlgCaption);
 
 		if (nRes == RMERR_SUCCESS)
 			break;
@@ -276,7 +277,8 @@ RMERR CRemoteFile::GetFile(CString& sRemotePath, CString& sLocalPath, IPreferenc
 }
 
 // External interface for uploading
-RMERR CRemoteFile::SetFile(CString& sLocalPath, CString& sRemotePath, IPreferences* pPrefs, LPCTSTR szKey, DWORD dwOptions, LPCTSTR szFilter)
+RMERR CRemoteFile::SetFile(CString& sLocalPath, CString& sRemotePath, IPreferences* pPrefs, 
+						   LPCTSTR szKey, DWORD dwOptions, LPCTSTR szFilter, LPCTSTR szDlgCaption)
 {
 	m_pPrefs = pPrefs;
 	m_sPrefKey = szKey;
@@ -320,7 +322,7 @@ RMERR CRemoteFile::SetFile(CString& sLocalPath, CString& sRemotePath, IPreferenc
 		}
 
 		Misc::Trim(sRemotePath);
-		nRes = GetRemoteUploadPaths(aRemoteFiles, aLocalFiles, dwOptions, szFilter, sRemotePath, sLocalRoot);
+		nRes = GetRemoteUploadPaths(aRemoteFiles, aLocalFiles, dwOptions, szFilter, sRemotePath, sLocalRoot, szDlgCaption);
 
 		if (nRes == RMERR_SUCCESS)
 			break;
@@ -381,7 +383,8 @@ RMERR CRemoteFile::GetRemoteUploadPaths(CFileResultArray& aRemoteFiles,
 										DWORD dwOptions, 
 										LPCTSTR szFilter, 
 										LPCTSTR szRemotePath, 
-										LPCTSTR szLocalRoot)
+										LPCTSTR szLocalRoot, 
+										LPCTSTR szDlgCaption)
 {
 	aRemoteFiles.RemoveAll();
 
@@ -411,7 +414,7 @@ RMERR CRemoteFile::GetRemoteUploadPaths(CFileResultArray& aRemoteFiles,
 		{
 			CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, NULL, m_hIcon);
 
-			switch (dialog.DoModal(m_pPrefs, m_sPrefKey, RFD_UPLOAD | RFD_FOLDERSELECT, sRemoteDir))
+			switch (dialog.DoModal(m_pPrefs, m_sPrefKey, RFD_UPLOAD | RFD_FOLDERSELECT, sRemoteDir, szDlgCaption))
 			{
 			case IDOK:
 				{
@@ -453,7 +456,7 @@ RMERR CRemoteFile::GetRemoteUploadPaths(CFileResultArray& aRemoteFiles,
 
 			sFilename += sExt;
 
-			switch (dialog.DoModal(m_pPrefs, m_sPrefKey, RFD_UPLOAD, sRemoteFilename))
+			switch (dialog.DoModal(m_pPrefs, m_sPrefKey, RFD_UPLOAD, sRemoteFilename, szDlgCaption))
 			{
 			case IDOK:
 				dialog.GetPaths(aRemoteFiles);
@@ -626,7 +629,11 @@ RMERR CRemoteFile::GetLocalUploadPaths(CStringArray& aLocalFiles, DWORD dwOption
 	return RMERR_SUCCESS;
 }
 
-RMERR CRemoteFile::GetRemoteDownloadPaths(CFileResultArray& aRemoteFiles, DWORD dwOptions, LPCTSTR szFilter, LPCTSTR szRemotePath)
+RMERR CRemoteFile::GetRemoteDownloadPaths(CFileResultArray& aRemoteFiles, 
+										  DWORD dwOptions, 
+										  LPCTSTR szFilter, 
+										  LPCTSTR szRemotePath, 
+										  LPCTSTR szDlgCaption)
 {
 	// if the remote path is empty or a folder then we must display a dialog
 	// to get the actual file of interest
@@ -654,7 +661,7 @@ RMERR CRemoteFile::GetRemoteDownloadPaths(CFileResultArray& aRemoteFiles, DWORD 
 		if (dwOptions & RMO_NONAVIGATE)
 			dwRFDOptions &= RFD_NONAVIGATE;
 
-		switch (dialog.DoModal(m_pPrefs, m_sPrefKey, dwRFDOptions, sRemoteFilename))
+		switch (dialog.DoModal(m_pPrefs, m_sPrefKey, dwRFDOptions, sRemoteFilename, szDlgCaption))
 		{
 		case IDOK:
 			if (!dialog.GetPathCount())

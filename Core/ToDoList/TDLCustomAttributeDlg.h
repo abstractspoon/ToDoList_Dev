@@ -131,16 +131,14 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 	void BuildFirstOperandCombo();
-	void BuildOperatorCombo();
+	void BuildOperatorCombo(BOOL bSecondOpChanged = FALSE);
 	void BuildSecondOperandCombo();
 	void EnableControls();
 	void UpdateResultType();
 
 	int BuildFirstOperandFilter(CTDCAttributeMap& mapAttrib) const;
-	BOOL IsDate(TDC_ATTRIBUTE nAttribID) const;
-	BOOL IsTimePeriod(TDC_ATTRIBUTE nAttribID) const;
-	BOOL IsDate(const TDCCUSTOMATTRIBUTECALCULATIONOPERAND& op) const;
-	BOOL IsTimePeriod(const TDCCUSTOMATTRIBUTECALCULATIONOPERAND& op) const;
+	DWORD GetDataType(TDC_ATTRIBUTE nAttribID) const;
+	DWORD GetDataType(const TDCCUSTOMATTRIBUTECALCULATIONOPERAND& op) const;
 
 	static void DDX_Operand(CDataExchange* pDX, CTDLAttributeComboBox& combo, TDC_ATTRIBUTE& nAttrib, CString& sCustAttribID);
 };
