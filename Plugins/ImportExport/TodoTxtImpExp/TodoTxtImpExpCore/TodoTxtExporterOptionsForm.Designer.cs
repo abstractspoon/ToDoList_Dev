@@ -29,33 +29,35 @@
 		private new void InitializeComponent()
 		{
 			this.components = new System.ComponentModel.Container();
+			this.btnOK = new System.Windows.Forms.Button();
+			this.btnCancel = new System.Windows.Forms.Button();
 			this.label3 = new System.Windows.Forms.Label();
 			this.label2 = new System.Windows.Forms.Label();
 			this.m_ProjectsAttribCombo = new TodoTxtImpExp.TodoTxtAttributeComboBox(this.components);
 			this.m_ContextsAttribCombo = new TodoTxtImpExp.TodoTxtAttributeComboBox(this.components);
-			this.m_Panel.SuspendLayout();
 			this.SuspendLayout();
 			// 
-			// m_Cancel
+			// btnOK
 			// 
-			this.m_Cancel.Location = new System.Drawing.Point(236, 105);
+			this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
+			this.btnOK.Location = new System.Drawing.Point(166, 86);
+			this.btnOK.Name = "btnOK";
+			this.btnOK.Size = new System.Drawing.Size(75, 23);
+			this.btnOK.TabIndex = 4;
+			this.btnOK.Text = "OK";
+			this.btnOK.UseVisualStyleBackColor = true;
 			// 
-			// m_OK
+			// btnCancel
 			// 
-			this.m_OK.Location = new System.Drawing.Point(155, 105);
-			// 
-			// m_Error
-			// 
-			this.m_Error.Location = new System.Drawing.Point(9, 95);
-			this.m_Error.Size = new System.Drawing.Size(140, 38);
-			// 
-			// m_Panel
-			// 
-			this.m_Panel.Controls.Add(this.label2);
-			this.m_Panel.Controls.Add(this.m_ProjectsAttribCombo);
-			this.m_Panel.Controls.Add(this.label3);
-			this.m_Panel.Controls.Add(this.m_ContextsAttribCombo);
-			this.m_Panel.Size = new System.Drawing.Size(297, 81);
+			this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+			this.btnCancel.Location = new System.Drawing.Point(247, 86);
+			this.btnCancel.Name = "btnCancel";
+			this.btnCancel.Size = new System.Drawing.Size(75, 23);
+			this.btnCancel.TabIndex = 5;
+			this.btnCancel.Text = "Cancel";
+			this.btnCancel.UseVisualStyleBackColor = true;
 			// 
 			// label3
 			// 
@@ -79,33 +81,46 @@
 			// 
 			// m_ProjectsAttribCombo
 			// 
+			this.m_ProjectsAttribCombo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
 			this.m_ProjectsAttribCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.m_ProjectsAttribCombo.FormattingEnabled = true;
 			this.m_ProjectsAttribCombo.Location = new System.Drawing.Point(163, 13);
 			this.m_ProjectsAttribCombo.Name = "m_ProjectsAttribCombo";
-			this.m_ProjectsAttribCombo.Size = new System.Drawing.Size(121, 21);
+			this.m_ProjectsAttribCombo.Size = new System.Drawing.Size(158, 21);
 			this.m_ProjectsAttribCombo.TabIndex = 1;
 			// 
 			// m_ContextsAttribCombo
 			// 
+			this.m_ContextsAttribCombo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
 			this.m_ContextsAttribCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.m_ContextsAttribCombo.FormattingEnabled = true;
 			this.m_ContextsAttribCombo.Location = new System.Drawing.Point(163, 46);
 			this.m_ContextsAttribCombo.Name = "m_ContextsAttribCombo";
-			this.m_ContextsAttribCombo.Size = new System.Drawing.Size(121, 21);
+			this.m_ContextsAttribCombo.Size = new System.Drawing.Size(158, 21);
 			this.m_ContextsAttribCombo.TabIndex = 3;
 			// 
 			// TodoTxtExporterOptionsForm
 			// 
+			this.AcceptButton = this.btnOK;
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(321, 138);
+			this.ClientSize = new System.Drawing.Size(334, 121);
+			this.Controls.Add(this.label2);
+			this.Controls.Add(this.m_ProjectsAttribCombo);
+			this.Controls.Add(this.label3);
+			this.Controls.Add(this.m_ContextsAttribCombo);
+			this.Controls.Add(this.btnOK);
+			this.Controls.Add(this.btnCancel);
+			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			this.Icon = global::TodoTxtImpExp.Properties.Resources.TodoTxt;
 			this.Name = "TodoTxtExporterOptionsForm";
+			this.ShowInTaskbar = false;
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
 			this.Text = "todo.txt Emporter Options";
-			this.m_Panel.ResumeLayout(false);
-			this.m_Panel.PerformLayout();
 			this.ResumeLayout(false);
+			this.PerformLayout();
 
 		}
 
@@ -113,6 +128,8 @@
 
 		private TodoTxtAttributeComboBox m_ContextsAttribCombo;
 		private TodoTxtAttributeComboBox m_ProjectsAttribCombo;
+		private System.Windows.Forms.Button btnOK;
+		private System.Windows.Forms.Button btnCancel;
 		private System.Windows.Forms.Label label3;
 		private System.Windows.Forms.Label label2;
 	}

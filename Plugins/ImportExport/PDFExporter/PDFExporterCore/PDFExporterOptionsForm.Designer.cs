@@ -26,46 +26,49 @@
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
 		/// </summary>
-		private new void InitializeComponent()
+		private void InitializeComponent()
 		{
+			this.btnOK = new System.Windows.Forms.Button();
+			this.btnCancel = new System.Windows.Forms.Button();
 			this.comboInstalledFont = new System.Windows.Forms.ComboBox();
 			this.btnBrowseOtherFont = new System.Windows.Forms.Button();
 			this.editOtherFont = new System.Windows.Forms.TextBox();
 			this.groupBox1 = new System.Windows.Forms.GroupBox();
-			this.radioOtherFont = new System.Windows.Forms.RadioButton();
 			this.radioInstalledFont = new System.Windows.Forms.RadioButton();
+			this.radioOtherFont = new System.Windows.Forms.RadioButton();
 			this.groupBox2 = new System.Windows.Forms.GroupBox();
 			this.checkWatermarkImage = new System.Windows.Forms.CheckBox();
-			this.btnBrowseWatermarkImage = new System.Windows.Forms.Button();
 			this.editWatermarkImage = new System.Windows.Forms.TextBox();
+			this.btnBrowseWatermarkImage = new System.Windows.Forms.Button();
 			this.groupBox3 = new System.Windows.Forms.GroupBox();
-			this.radioApplyFontAsReq = new System.Windows.Forms.RadioButton();
 			this.radioApplyFontToAll = new System.Windows.Forms.RadioButton();
-			this.m_Panel.SuspendLayout();
+			this.radioApplyFontAsReq = new System.Windows.Forms.RadioButton();
 			this.groupBox1.SuspendLayout();
 			this.groupBox2.SuspendLayout();
 			this.groupBox3.SuspendLayout();
 			this.SuspendLayout();
 			// 
-			// m_Cancel
+			// btnOK
 			// 
-			this.m_Cancel.Location = new System.Drawing.Point(383, 335);
+			this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
+			this.btnOK.Location = new System.Drawing.Point(276, 310);
+			this.btnOK.Name = "btnOK";
+			this.btnOK.Size = new System.Drawing.Size(75, 23);
+			this.btnOK.TabIndex = 3;
+			this.btnOK.Text = "OK";
+			this.btnOK.UseVisualStyleBackColor = true;
 			// 
-			// m_OK
+			// btnCancel
 			// 
-			this.m_OK.Location = new System.Drawing.Point(302, 335);
-			// 
-			// m_Error
-			// 
-			this.m_Error.Location = new System.Drawing.Point(9, 325);
-			this.m_Error.Size = new System.Drawing.Size(287, 38);
-			// 
-			// m_Panel
-			// 
-			this.m_Panel.Controls.Add(this.groupBox1);
-			this.m_Panel.Controls.Add(this.groupBox3);
-			this.m_Panel.Controls.Add(this.groupBox2);
-			this.m_Panel.Size = new System.Drawing.Size(444, 311);
+			this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+			this.btnCancel.Location = new System.Drawing.Point(357, 310);
+			this.btnCancel.Name = "btnCancel";
+			this.btnCancel.Size = new System.Drawing.Size(75, 23);
+			this.btnCancel.TabIndex = 4;
+			this.btnCancel.Text = "Cancel";
+			this.btnCancel.UseVisualStyleBackColor = true;
 			// 
 			// comboInstalledFont
 			// 
@@ -103,7 +106,7 @@
 			// 
 			// groupBox1
 			// 
-			this.groupBox1.BackColor = System.Drawing.SystemColors.Window;
+			this.groupBox1.BackColor = System.Drawing.SystemColors.ButtonFace;
 			this.groupBox1.Controls.Add(this.radioInstalledFont);
 			this.groupBox1.Controls.Add(this.radioOtherFont);
 			this.groupBox1.Controls.Add(this.comboInstalledFont);
@@ -116,18 +119,6 @@
 			this.groupBox1.TabIndex = 0;
 			this.groupBox1.TabStop = false;
 			this.groupBox1.Text = "Content Font";
-			// 
-			// radioOtherFont
-			// 
-			this.radioOtherFont.AutoSize = true;
-			this.radioOtherFont.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.radioOtherFont.Location = new System.Drawing.Point(10, 67);
-			this.radioOtherFont.Name = "radioOtherFont";
-			this.radioOtherFont.Size = new System.Drawing.Size(72, 17);
-			this.radioOtherFont.TabIndex = 2;
-			this.radioOtherFont.Text = "&Other font";
-			this.radioOtherFont.UseVisualStyleBackColor = true;
-			this.radioOtherFont.CheckedChanged += new System.EventHandler(this.OnChangeFontType);
 			// 
 			// radioInstalledFont
 			// 
@@ -143,9 +134,21 @@
 			this.radioInstalledFont.UseVisualStyleBackColor = true;
 			this.radioInstalledFont.CheckedChanged += new System.EventHandler(this.OnChangeFontType);
 			// 
+			// radioOtherFont
+			// 
+			this.radioOtherFont.AutoSize = true;
+			this.radioOtherFont.ForeColor = System.Drawing.SystemColors.WindowText;
+			this.radioOtherFont.Location = new System.Drawing.Point(10, 67);
+			this.radioOtherFont.Name = "radioOtherFont";
+			this.radioOtherFont.Size = new System.Drawing.Size(72, 17);
+			this.radioOtherFont.TabIndex = 2;
+			this.radioOtherFont.Text = "&Other font";
+			this.radioOtherFont.UseVisualStyleBackColor = true;
+			this.radioOtherFont.CheckedChanged += new System.EventHandler(this.OnChangeFontType);
+			// 
 			// groupBox2
 			// 
-			this.groupBox2.BackColor = System.Drawing.SystemColors.Window;
+			this.groupBox2.BackColor = System.Drawing.SystemColors.ButtonFace;
 			this.groupBox2.Controls.Add(this.checkWatermarkImage);
 			this.groupBox2.Controls.Add(this.editWatermarkImage);
 			this.groupBox2.Controls.Add(this.btnBrowseWatermarkImage);
@@ -169,6 +172,17 @@
 			this.checkWatermarkImage.UseVisualStyleBackColor = true;
 			this.checkWatermarkImage.CheckedChanged += new System.EventHandler(this.OnCheckChangeWatermark);
 			// 
+			// editWatermarkImage
+			// 
+			this.editWatermarkImage.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+			this.editWatermarkImage.Location = new System.Drawing.Point(29, 47);
+			this.editWatermarkImage.Name = "editWatermarkImage";
+			this.editWatermarkImage.Size = new System.Drawing.Size(344, 20);
+			this.editWatermarkImage.TabIndex = 1;
+			this.editWatermarkImage.WordWrap = false;
+			this.editWatermarkImage.TextChanged += new System.EventHandler(this.OnOtherFontChanged);
+			// 
 			// btnBrowseWatermarkImage
 			// 
 			this.btnBrowseWatermarkImage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -181,20 +195,9 @@
 			this.btnBrowseWatermarkImage.UseVisualStyleBackColor = true;
 			this.btnBrowseWatermarkImage.Click += new System.EventHandler(this.OnBrowseWatermarkImage);
 			// 
-			// editWatermarkImage
-			// 
-			this.editWatermarkImage.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-			this.editWatermarkImage.Location = new System.Drawing.Point(29, 47);
-			this.editWatermarkImage.Name = "editWatermarkImage";
-			this.editWatermarkImage.Size = new System.Drawing.Size(344, 20);
-			this.editWatermarkImage.TabIndex = 1;
-			this.editWatermarkImage.WordWrap = false;
-			this.editWatermarkImage.TextChanged += new System.EventHandler(this.OnOtherFontChanged);
-			// 
 			// groupBox3
 			// 
-			this.groupBox3.BackColor = System.Drawing.SystemColors.Window;
+			this.groupBox3.BackColor = System.Drawing.SystemColors.ButtonFace;
 			this.groupBox3.Controls.Add(this.radioApplyFontToAll);
 			this.groupBox3.Controls.Add(this.radioApplyFontAsReq);
 			this.groupBox3.ForeColor = System.Drawing.SystemColors.WindowText;
@@ -204,17 +207,6 @@
 			this.groupBox3.TabIndex = 1;
 			this.groupBox3.TabStop = false;
 			this.groupBox3.Text = "Font Options";
-			// 
-			// radioApplyFontAsReq
-			// 
-			this.radioApplyFontAsReq.AutoSize = true;
-			this.radioApplyFontAsReq.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.radioApplyFontAsReq.Location = new System.Drawing.Point(10, 43);
-			this.radioApplyFontAsReq.Name = "radioApplyFontAsReq";
-			this.radioApplyFontAsReq.Size = new System.Drawing.Size(205, 17);
-			this.radioApplyFontAsReq.TabIndex = 1;
-			this.radioApplyFontAsReq.Text = "Only apply font to unformatted content";
-			this.radioApplyFontAsReq.UseVisualStyleBackColor = true;
 			// 
 			// radioApplyFontToAll
 			// 
@@ -229,15 +221,35 @@
 			this.radioApplyFontToAll.Text = "Apply font to all content";
 			this.radioApplyFontToAll.UseVisualStyleBackColor = true;
 			// 
+			// radioApplyFontAsReq
+			// 
+			this.radioApplyFontAsReq.AutoSize = true;
+			this.radioApplyFontAsReq.ForeColor = System.Drawing.SystemColors.WindowText;
+			this.radioApplyFontAsReq.Location = new System.Drawing.Point(10, 43);
+			this.radioApplyFontAsReq.Name = "radioApplyFontAsReq";
+			this.radioApplyFontAsReq.Size = new System.Drawing.Size(205, 17);
+			this.radioApplyFontAsReq.TabIndex = 1;
+			this.radioApplyFontAsReq.Text = "Only apply font to unformatted content";
+			this.radioApplyFontAsReq.UseVisualStyleBackColor = true;
+			// 
 			// PDFExporterOptionsForm
 			// 
+			this.AcceptButton = this.btnOK;
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(468, 368);
+			this.CancelButton = this.btnCancel;
+			this.ClientSize = new System.Drawing.Size(444, 343);
+			this.Controls.Add(this.groupBox1);
+			this.Controls.Add(this.groupBox3);
+			this.Controls.Add(this.groupBox2);
+			this.Controls.Add(this.btnOK);
+			this.Controls.Add(this.btnCancel);
+			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			this.Icon = global::PDFExporter.Properties.Resources.PDFExporter;
 			this.Name = "PDFExporterOptionsForm";
+			this.ShowInTaskbar = false;
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
 			this.Text = "PDF Tree View Options";
-			this.m_Panel.ResumeLayout(false);
 			this.groupBox1.ResumeLayout(false);
 			this.groupBox1.PerformLayout();
 			this.groupBox2.ResumeLayout(false);
@@ -250,6 +262,8 @@
 
 		#endregion
 
+		private System.Windows.Forms.Button btnOK;
+		private System.Windows.Forms.Button btnCancel;
 		private System.Windows.Forms.ComboBox comboInstalledFont;
 		private System.Windows.Forms.Button btnBrowseOtherFont;
 		private System.Windows.Forms.TextBox editOtherFont;
