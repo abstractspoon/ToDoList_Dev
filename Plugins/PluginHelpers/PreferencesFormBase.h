@@ -21,6 +21,7 @@ namespace Abstractspoon
 			{
 			public:
 				PreferencesFormBase();
+				PreferencesFormBase(IntPtr hwndNotify, String^ helpId);
 
 			protected:
 				PanelEx^ m_Panel;
@@ -30,7 +31,6 @@ namespace Abstractspoon
 				Windows::Forms::Button^ m_OK;
 				Windows::Forms::Label^  m_Error;
 
-				Drawing::Size m_PrevClient;
 				Abstractspoon::Tdl::PluginHelpers::HelpButton^ m_Help;
 
 			protected:
@@ -38,7 +38,7 @@ namespace Abstractspoon
 				virtual void OnSizeChanged(EventArgs^ e) override;
 
 			protected:
-				void InitializeComponent(Drawing::Size clientSize, IntPtr hwndNotify, String^ helpId);
+				void InitializeComponent();
 
 			protected:
 				void EnableOK(bool enable);

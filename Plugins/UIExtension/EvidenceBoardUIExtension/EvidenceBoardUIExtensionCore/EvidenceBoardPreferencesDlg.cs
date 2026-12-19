@@ -24,6 +24,11 @@ namespace EvidenceBoardUIExtension
 
 		// ------------------------------------------------------------------------
 
+		public EvidenceBoardPreferencesDlg() // for designer
+        {
+			InitializeComponent();
+		}
+
 		public EvidenceBoardPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
 			:
 			base(/*hwndHelpNotify, helpId*/)

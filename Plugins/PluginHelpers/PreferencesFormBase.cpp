@@ -25,13 +25,25 @@ PreferencesFormBase::PreferencesFormBase()
 	m_Error(nullptr),
 	m_Help(nullptr)
 {
+	InitializeComponent();
 }
 
-void PreferencesFormBase::InitializeComponent(Drawing::Size clientSize, IntPtr hwndNotify, String^ helpId)
+PreferencesFormBase::PreferencesFormBase(IntPtr hwndNotify, String^ helpId)
+	: 
+	m_OK(nullptr), 
+	m_Cancel(nullptr), 
+	m_Panel(nullptr),
+	m_Error(nullptr),
+	m_Help(nullptr)
+{
+	InitializeComponent();
+}
+
+void PreferencesFormBase::InitializeComponent()
 {
 	SuspendLayout();
 
-	// 	ClientSize = System::Drawing::Size(361, 264);
+	auto clientSize = System::Drawing::Size(361, 264);
 
 
 	// m_Panel
@@ -46,7 +58,7 @@ void PreferencesFormBase::InitializeComponent(Drawing::Size clientSize, IntPtr h
 	m_Panel->TabIndex = 0;
 
 	// m_Help
-	m_Help = gcnew Abstractspoon::Tdl::PluginHelpers::HelpButton(hwndNotify, helpId);
+	m_Help = gcnew Abstractspoon::Tdl::PluginHelpers::HelpButton(IntPtr::Zero, String::Empty);
 	m_Help->Anchor = (AnchorStyles::Bottom | AnchorStyles::Left);
 //	m_Help->Location = System::Drawing::Point(10, 231);
 	m_Help->Location = System::Drawing::Point(10, clientSize.Height - 33);
@@ -113,8 +125,6 @@ void PreferencesFormBase::InitializeComponent(Drawing::Size clientSize, IntPtr h
 	StartPosition = FormStartPosition::CenterParent;
 	Text = "PreferencesFormBase";
 
-	m_PrevClient = ClientSize;
-
 	ResumeLayout(false);
 }
 
@@ -138,42 +148,6 @@ void PreferencesFormBase::OnSizeChanged(EventArgs^ e)
 {
 	Form::OnSizeChanged(e);
 
-/*
-	const int margin = DPIScaling::Scale(10);
-	const int borders = 2;
-
-	// Reposition controls
-//	if (m_PrevClient != Drawing::Size::Empty)
-	if (Controls->Count > 0)
-	{
-		// Offset private controls first
-// 		auto offset = (ClientSize - m_PrevClient);
-		auto client = ClientRectangle;
-
-		if (DPIScaling::WantScaling())
-			client.Height -= DPIScaling::Scale(16);
-
-		m_Help->Location = Drawing::Point((client.Left + margin), (client.Bottom - margin - m_Help->Height));
-
-		m_Cancel->Location = Drawing::Point((client.Right - margin - m_Cancel->Width), (client.Bottom - margin - m_Cancel->Height));
-		m_OK->Location = Drawing::Point((m_Cancel->Location.X - margin - m_OK->Width), (client.Bottom - margin - m_OK->Height));
-
-		m_Error->Location = Drawing::Point((m_Help->Right + margin), (m_Help->Top - (margin / 2)));
-		m_Error->Size = Drawing::Size((m_OK->Left - m_Help->Right - (2 * margin)), (client.Bottom - m_Error->Top - (margin / 2)));
-
-		// Because m_Panel is not private, the Winforms designer will 
-		// assign a size to it whenever the derived class is modified.
-		// Since this will mess up our positioning here, we explicitly 
-		// calculate its size and position instead.
-		const int borders = 2;
-
-		m_Panel->Location = Drawing::Point(margin + borders, margin + borders);
-		m_Panel->Size = Drawing::Size((client.Width - (margin * 2) - (borders * 2)),
-									  (client.Height - m_Help->Height - (margin * 3) - (borders * 2)));
-	}
-
-	m_PrevClient = ClientSize;
-*/
 	Invalidate(false);
 }
 
