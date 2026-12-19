@@ -20,7 +20,6 @@ namespace Abstractspoon
 			public ref class PreferencesFormBase : Windows::Forms::Form
 			{
 			public:
-				PreferencesFormBase();
 				PreferencesFormBase(IntPtr hwndNotify, String^ helpId);
 
 			protected:

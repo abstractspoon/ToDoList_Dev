@@ -25,6 +25,8 @@ namespace EvidenceBoardUIExtension
 		// ------------------------------------------------------------------------
 
 		public EvidenceBoardPreferencesDlg() // for designer
+			:
+			base(IntPtr.Zero, string.Empty)
         {
 			InitializeComponent();
 		}

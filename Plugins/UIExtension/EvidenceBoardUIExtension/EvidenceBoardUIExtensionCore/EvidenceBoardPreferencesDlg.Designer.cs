@@ -46,7 +46,7 @@
 			this.m_Panel.Controls.Add(this.m_DependsLinkColor);
 			this.m_Panel.Controls.Add(this.label2);
 			this.m_Panel.Controls.Add(this.m_ParentLinkColor);
-			this.m_Panel.Size = new System.Drawing.Size(400, 308);
+			this.m_Panel.Size = new System.Drawing.Size(333, 242);
 			// 
 			// label2
 			// 
@@ -119,7 +119,7 @@
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(422, 365);
+			this.ClientSize = new System.Drawing.Size(355, 299);
 			this.Icon = global::EvidenceBoardUIExtension.Properties.Resources.EvidenceBoard;
 			this.Name = "EvidenceBoardPreferencesDlg";
 			this.Padding = new System.Windows.Forms.Padding(10);

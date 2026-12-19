@@ -17,17 +17,6 @@ using namespace Abstractspoon::Tdl::PluginHelpers::ColorUtil;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-PreferencesFormBase::PreferencesFormBase()
-	: 
-	m_OK(nullptr), 
-	m_Cancel(nullptr), 
-	m_Panel(nullptr),
-	m_Error(nullptr),
-	m_Help(nullptr)
-{
-	InitializeComponent();
-}
-
 PreferencesFormBase::PreferencesFormBase(IntPtr hwndNotify, String^ helpId)
 	: 
 	m_OK(nullptr), 
@@ -111,7 +100,7 @@ void PreferencesFormBase::InitializeComponent()
 	Controls->Add(m_Error);
 	Controls->Add(m_OK);
 	Controls->Add(m_Cancel);
-	//FormBorderStyle = Windows::Forms::FormBorderStyle::FixedDialog;
+	FormBorderStyle = Windows::Forms::FormBorderStyle::FixedDialog;
 	MaximizeBox = false;
 	MinimizeBox = false;
 	Name = "PreferencesFormBase";
@@ -142,9 +131,11 @@ void PreferencesFormBase::OnSizeChanged(EventArgs^ e)
 {
 	Form::OnSizeChanged(e);
 
-	if (DPIScaling::WantScaling())
 	{
-		int margin = DPIScaling::Scale(10);
+		// Position buttons relative to base of panel
+		// since this is controlled by the derived class
+		// and most likely to be correct
+		int margin = (m_Panel->Left - 1);
 
 		m_Help->Location = Drawing::Point(margin, m_Panel->Bottom + margin);
 		m_Cancel->Location = Drawing::Point(ClientRectangle.Right - margin - m_Cancel->Width, m_Panel->Bottom + margin);
