@@ -41,7 +41,14 @@ namespace LoggedTimeUIExtension
 
 		/////////////////////////////////////////////////////////////
 
-        public LoggedTimePreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans) 
+		public LoggedTimePreferencesDlg() // for designer
+			:
+			base(IntPtr.Zero, string.Empty)
+        {
+			InitializeComponent();
+		}
+
+		public LoggedTimePreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans) 
 			: 
 			base(hwndHelpNotify, helpId)
         {

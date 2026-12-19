@@ -20,6 +20,13 @@ namespace TaskDatesUIExtension
 
 		// ---------------------------------------------
 
+		public TaskDatesPreferencesDlg() // for designer
+			:
+			base(IntPtr.Zero, string.Empty)
+        {
+			InitializeComponent();
+		}
+
 		public TaskDatesPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
 			:
 			base(hwndHelpNotify, helpId)
