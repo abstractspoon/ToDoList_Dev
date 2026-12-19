@@ -26,7 +26,7 @@
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent()
+        private new void InitializeComponent()
         {
 			EvidenceBoardUIExtension.UserLinkAttributes userLinkAttributes1 = new EvidenceBoardUIExtension.UserLinkAttributes();
 			this.label2 = new System.Windows.Forms.Label();
@@ -46,7 +46,7 @@
 			this.m_Panel.Controls.Add(this.m_DependsLinkColor);
 			this.m_Panel.Controls.Add(this.label2);
 			this.m_Panel.Controls.Add(this.m_ParentLinkColor);
-			this.m_Panel.Size = new System.Drawing.Size(402, 308);
+			this.m_Panel.Size = new System.Drawing.Size(400, 308);
 			// 
 			// label2
 			// 

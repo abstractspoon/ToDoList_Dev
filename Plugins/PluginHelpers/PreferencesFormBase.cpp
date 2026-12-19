@@ -37,31 +37,29 @@ PreferencesFormBase::PreferencesFormBase(IntPtr hwndNotify, String^ helpId)
 	m_Help(nullptr)
 {
 	InitializeComponent();
+
+	m_Help->NotifyWnd = hwndNotify;
+	m_Help->HelpId = helpId;
 }
 
 void PreferencesFormBase::InitializeComponent()
 {
 	SuspendLayout();
 
-	auto clientSize = System::Drawing::Size(361, 264);
-
-
 	// m_Panel
 	m_Panel = gcnew PanelEx();
 	m_Panel->Anchor = (AnchorStyles::Top | AnchorStyles::Left | AnchorStyles::Bottom | AnchorStyles::Right);
 	m_Panel->AutoScroll = true;
 	m_Panel->BackColor = System::Drawing::SystemColors::Window;
-	m_Panel->Location = System::Drawing::Point(10, 13);
+	m_Panel->Location = System::Drawing::Point(11, 13);
 	m_Panel->Name = "m_Panel";
-	//m_Panel->Size = System::Drawing::Size(337, 207);
-	m_Panel->Size = System::Drawing::Size(clientSize.Width - 20, clientSize.Height - 57);
+	m_Panel->Size = System::Drawing::Size(337, 207);
 	m_Panel->TabIndex = 0;
 
 	// m_Help
-	m_Help = gcnew Abstractspoon::Tdl::PluginHelpers::HelpButton(IntPtr::Zero, String::Empty);
+	m_Help = gcnew Abstractspoon::Tdl::PluginHelpers::HelpButton();
 	m_Help->Anchor = (AnchorStyles::Bottom | AnchorStyles::Left);
-//	m_Help->Location = System::Drawing::Point(10, 231);
-	m_Help->Location = System::Drawing::Point(10, clientSize.Height - 33);
+	m_Help->Location = System::Drawing::Point(10, 231);
 	m_Help->Name = "m_Help";
 	m_Help->Size = System::Drawing::Size(23, 23);
 	m_Help->TabIndex = 51;
@@ -72,8 +70,7 @@ void PreferencesFormBase::InitializeComponent()
 	m_OK = gcnew Button();
 	m_OK->Anchor = (AnchorStyles::Bottom | AnchorStyles::Right);
 	m_OK->DialogResult = Windows::Forms::DialogResult::OK;
-//	m_OK->Location = System::Drawing::Point(195, 231);
-	m_OK->Location = System::Drawing::Point(clientSize.Width - 166, clientSize.Height - 33);
+	m_OK->Location = System::Drawing::Point(195, 231);
 	m_OK->Name = "m_OK";
 	m_OK->Size = System::Drawing::Size(75, 23);
 	m_OK->TabIndex = 50;
@@ -84,8 +81,7 @@ void PreferencesFormBase::InitializeComponent()
 	m_Cancel = gcnew Button();
 	m_Cancel->Anchor = (AnchorStyles::Bottom | AnchorStyles::Right);
 	m_Cancel->DialogResult = Windows::Forms::DialogResult::Cancel;
-//	m_Cancel->Location = System::Drawing::Point(276, 231);
-	m_Cancel->Location = System::Drawing::Point(clientSize.Width - 85, clientSize.Height - 33);
+	m_Cancel->Location = System::Drawing::Point(276, 231);
 	m_Cancel->Name = "m_Cancel";
 	m_Cancel->Size = System::Drawing::Size(75, 23);
 	m_Cancel->TabIndex = 51;
@@ -96,11 +92,9 @@ void PreferencesFormBase::InitializeComponent()
 	m_Error = gcnew Label();
 	m_Error->Anchor = (AnchorStyles::Bottom | AnchorStyles::Left | AnchorStyles::Right);
 	m_Error->ForeColor = DrawingColor::GetErrorLabelTextColor(BackColor);
-// 	m_Error->Location = System::Drawing::Point(36, 221);
-	m_Error->Location = System::Drawing::Point(36, clientSize.Height - 43);
+ 	m_Error->Location = System::Drawing::Point(36, 221);
 	m_Error->Name = "m_Error";
-// 	m_Error->Size = System::Drawing::Size(153, 38);
-	m_Error->Size = System::Drawing::Size(clientSize.Height - 208, 38);
+ 	m_Error->Size = System::Drawing::Size(153, 38);
 	m_Error->TabIndex = 52;
 	m_Error->Text = "";
 	m_Error->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
@@ -111,7 +105,7 @@ void PreferencesFormBase::InitializeComponent()
 	AutoScaleDimensions = System::Drawing::SizeF(6.f, 13.f);
 	AutoScaleMode = Windows::Forms::AutoScaleMode::Font;
 	CancelButton = m_Cancel;
-	ClientSize = clientSize;
+	ClientSize = System::Drawing::Size(361, 264);
 	Controls->Add(m_Panel);
 	Controls->Add(m_Help);
 	Controls->Add(m_Error);
@@ -147,6 +141,15 @@ void PreferencesFormBase::OnPaint(PaintEventArgs^ e)
 void PreferencesFormBase::OnSizeChanged(EventArgs^ e)
 {
 	Form::OnSizeChanged(e);
+
+	if (DPIScaling::WantScaling())
+	{
+		int margin = DPIScaling::Scale(10);
+
+		m_Help->Location = Drawing::Point(margin, m_Panel->Bottom + margin);
+		m_Cancel->Location = Drawing::Point(ClientRectangle.Right - margin - m_Cancel->Width, m_Panel->Bottom + margin);
+		m_OK->Location = Drawing::Point(m_Cancel->Left - margin - m_OK->Width, m_Panel->Bottom + margin);
+	}
 
 	Invalidate(false);
 }

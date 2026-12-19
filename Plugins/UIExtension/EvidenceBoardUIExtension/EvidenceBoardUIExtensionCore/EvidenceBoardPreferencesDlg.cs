@@ -31,12 +31,11 @@ namespace EvidenceBoardUIExtension
 
 		public EvidenceBoardPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
 			:
-			base(/*hwndHelpNotify, helpId*/)
+			base(hwndHelpNotify, helpId)
         {
 			m_Trans = trans;
 
 			InitializeComponent();
- //           base.InitializeComponent(ClientSize, hwndHelpNotify, helpId);
 
 			FormsUtil.SetFont(this, UIExtension.ControlFont());
 			m_Trans.Translate(this);

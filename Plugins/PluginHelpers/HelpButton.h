@@ -15,7 +15,10 @@ namespace Abstractspoon
 			public ref class HelpButton : public Windows::Forms::Button
 			{
 			public:
-				HelpButton(IntPtr hwndNotify, String^ helpId);
+				HelpButton();
+
+				property IntPtr NotifyWnd { IntPtr get(); void set(IntPtr hwnd); }
+				property String^ HelpId { String^ get(); void set(String^ helpId); }
 
 			protected:
 				virtual void OnPaint(System::Windows::Forms::PaintEventArgs^ e) override;
