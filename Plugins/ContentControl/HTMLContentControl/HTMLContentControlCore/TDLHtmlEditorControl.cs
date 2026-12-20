@@ -324,7 +324,13 @@ namespace HTMLContentControl
 					{
 						Keys keyPress = CommandHandling.GetKeyboardShortcutFromVirtualKey(wParam);
 
-						if (keyPress == Keys.Return)
+						if (keyPress == Keys.F1)
+						{
+							// This is only required because WebBrowser doesn't play nice!
+							base.OnHelpRequested(new HelpEventArgs(MousePosition));
+							return true;
+						}
+						else if (keyPress == Keys.Return)
 						{
 							// Establish whether the caret is currently located
 							// within a hyperlink

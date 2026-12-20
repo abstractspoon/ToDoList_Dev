@@ -46,6 +46,7 @@ public:
 	BOOL FindReplaceAll(LPCTSTR szFind, LPCTSTR szReplace, BOOL bCaseSensitive, BOOL bWholeWord);
 
 	LPCTSTR GetTypeID() const;
+	BOOL IsWinForms() const;
 	BOOL IsFormat(const CONTENTFORMAT& cf) const;
 	CONTENTFORMAT GetContentFormat() const;
 

@@ -79,6 +79,7 @@ BEGIN_MESSAGE_MAP(CTDLCommentsCtrl, CRuntimeDlg)
 	ON_WM_CTLCOLOR()
 	ON_WM_ERASEBKGND()
 	ON_WM_SETFOCUS()
+	ON_WM_HELPINFO()
 	ON_CBN_SELENDOK(IDC_COMBO, OnSelchangeCommentsformat)
 	ON_REGISTERED_MESSAGE(WM_ICC_CONTENTCHANGE, OnCommentsChange)
 	ON_REGISTERED_MESSAGE(WM_ICC_KILLFOCUS, OnCommentsKillFocus)
@@ -404,6 +405,16 @@ LRESULT CTDLCommentsCtrl::OnCommentsChange(WPARAM wParam, LPARAM lParam)
 
 	// else
 	return 0L;
+}
+
+BOOL CTDLCommentsCtrl::OnHelpInfo(HELPINFO* lpHelpInfo)
+{
+	if (m_ctrlComments.HasFocus() && m_ctrlComments.IsWinForms())
+		return m_ctrlComments.SendMessage(WM_HELP, 0, (LPARAM)lpHelpInfo);
+
+	// else
+	AfxGetApp()->WinHelp(IDD_COMMENTS_CTRL);
+	return TRUE;
 }
 
 LRESULT CTDLCommentsCtrl::OnCommentsDoHelp(WPARAM wParam, LPARAM lParam)

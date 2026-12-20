@@ -20,16 +20,12 @@ namespace HTMLContentControl
 
 		// ------------------------------------------------------------------------
 
-		public HTMLPreferencesDlg() // for designer
-			:
-			base(IntPtr.Zero, string.Empty)
+		public HTMLPreferencesDlg()
         {
 			InitializeComponent();
 		}
 
-		public HTMLPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
-			:
-			base(hwndHelpNotify, helpId)
+		public HTMLPreferencesDlg(Translator trans)
 		{
 			m_Trans = trans;
 			

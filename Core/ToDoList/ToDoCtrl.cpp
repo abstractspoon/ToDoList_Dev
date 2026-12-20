@@ -5305,7 +5305,9 @@ LRESULT CToDoCtrl::OnCommentsDoHelp(WPARAM /*wParam*/, LPARAM lParam)
 
 BOOL CToDoCtrl::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
 {
-	AfxGetApp()->WinHelp(IDD_TODOCTRL_DIALOG);
+	if (!m_ctrlComments.HasFocus())
+		AfxGetApp()->WinHelp(IDD_TODOCTRL_DIALOG);
+
 	return TRUE;
 }
 

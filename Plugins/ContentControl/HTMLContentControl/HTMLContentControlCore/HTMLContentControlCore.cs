@@ -35,7 +35,11 @@ namespace HTMLContentControl
             m_HwndParent = hwndParent;
             m_Trans = trans;
 			m_HtmlEditControl = new TDLHtmlEditorControl(m_Trans);
-			m_PrefsDlg = new HTMLPreferencesDlg(m_HwndParent, (m_TypeID + "_PREFS"), m_Trans);
+			m_PrefsDlg = new HTMLPreferencesDlg(m_Trans);
+
+			HelpRequested += (s, e) => OnHelpRequested(this, e);
+			m_PrefsDlg.HelpRequested += (s, e) => OnHelpRequested(s, e);
+			// Other forms are hooked at their creation time
 
 			if (s_CoreList.Count > 0)
 				UpdateWatermark(s_CoreList.First().m_PrefsDlg);
@@ -83,6 +87,22 @@ namespace HTMLContentControl
 			return m_HtmlEditControl.ProcessMessage(hwnd, message, wParam, lParam, time, xPos, yPos);
         }
 
+		private void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			string helpId = m_TypeID;
+			
+			if (sender is HTMLPreferencesDlg)
+			{
+				helpId = (helpId + "_PREFS");
+			}
+			// else if (sender is ...)
+				
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+			parent.NotifyDoHelp(helpId);
+
+			e.Handled = true; // Always
+		}
+		
 		public bool DoIdleProcessing()
 		{
 			return false;

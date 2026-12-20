@@ -27,6 +27,7 @@
 #include "..\shared\icon.h"
 #include "..\shared\ScopedTimer.h"
 #include "..\shared\DlgUnits.h"
+#include "..\shared\WinClasses.h"
 
 #include "..\3rdParty\OSVersion.h"
 #include "..\3rdparty\dibdata.h"
@@ -166,6 +167,7 @@ void CTabbedToDoCtrl::DoDataExchange(CDataExchange* pDX)
 
 BEGIN_MESSAGE_MAP(CTabbedToDoCtrl, CToDoCtrl)
 	ON_WM_DESTROY()
+	ON_WM_HELPINFO()
 	ON_CBN_SELCHANGE(IDC_LISTVIEWGROUPBYATTRIB, OnListGroupBySelChanged)
 	ON_CBN_SELCHANGE(IDC_LISTVIEWOPTIONS, OnListOptionsCheckChanged)
 
@@ -470,6 +472,42 @@ BOOL CTabbedToDoCtrl::PreTranslateMessage(MSG* pMsg)
 	}
 
 	return CToDoCtrl::PreTranslateMessage(pMsg);
+}
+
+BOOL CTabbedToDoCtrl::OnHelpInfo(HELPINFO* lpHelpInfo)
+{
+	FTC_VIEW nView = GetActiveTaskView();
+
+	switch (nView)
+	{
+	case FTCV_UIEXTENSION1:
+	case FTCV_UIEXTENSION2:
+	case FTCV_UIEXTENSION3:
+	case FTCV_UIEXTENSION4:
+	case FTCV_UIEXTENSION5:
+	case FTCV_UIEXTENSION6:
+	case FTCV_UIEXTENSION7:
+	case FTCV_UIEXTENSION8:
+	case FTCV_UIEXTENSION9:
+	case FTCV_UIEXTENSION10:
+	case FTCV_UIEXTENSION11:
+	case FTCV_UIEXTENSION12:
+	case FTCV_UIEXTENSION13:
+	case FTCV_UIEXTENSION14:
+	case FTCV_UIEXTENSION15:
+	case FTCV_UIEXTENSION16:
+		{
+			IUIExtensionWindow* pExtWnd = GetExtensionWnd(nView);
+			BOOL bHasFocus = CDialogHelper::IsChildOrSame(pExtWnd->GetHwnd(), ::GetFocus());
+
+			if (bHasFocus && CWinClasses::IsWinFormsControl(pExtWnd->GetHwnd()))
+				return ::SendMessage(pExtWnd->GetHwnd(), WM_HELP, 0, (LPARAM)lpHelpInfo);
+		}
+		break;
+	}
+
+	// else
+	return CToDoCtrl::OnHelpInfo(lpHelpInfo);
 }
 
 void CTabbedToDoCtrl::SetUITheme(const CUIThemeFile& theme)
