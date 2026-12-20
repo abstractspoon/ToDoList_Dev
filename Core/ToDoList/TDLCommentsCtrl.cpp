@@ -18,6 +18,7 @@
 #include "..\Interfaces\contentMgr.h"
 #include "..\interfaces\icontentcontrol.h"
 #include "..\Interfaces\Preferences.h"
+#include "..\Interfaces\IUIExtension.h"
 
 #include "..\3rdparty\XNamedColors.h"
 
@@ -83,6 +84,7 @@ BEGIN_MESSAGE_MAP(CTDLCommentsCtrl, CRuntimeDlg)
 	ON_REGISTERED_MESSAGE(WM_ICC_KILLFOCUS, OnCommentsKillFocus)
 	ON_REGISTERED_MESSAGE(WM_ICC_WANTSPELLCHECK, OnCommentsWantSpellCheck)
 	ON_REGISTERED_MESSAGE(WM_ICC_DOHELP, OnCommentsDoHelp)
+	ON_REGISTERED_MESSAGE(WM_IUI_DOHELP, OnCommentsDoHelp)
 	ON_REGISTERED_MESSAGE(WM_ICC_GETCLIPBOARD, OnCommentsGetClipboard)
 	ON_REGISTERED_MESSAGE(WM_ICC_HASCLIPBOARD, OnCommentsHasClipboard)
 	ON_REGISTERED_MESSAGE(WM_ICC_TASKLINK, OnCommentsTaskLink)

@@ -540,7 +540,7 @@ namespace EisenhowerUIExtension
 		{
 			var prevSelMatrix = SelectedMatrix;
 
-			var dlg = new EisenhowerPreferencesDlg(m_Trans, m_Data.Variables, m_Matrices);
+			var dlg = new EisenhowerPreferencesDlg(m_HwndParent, (m_TypeID + "_PREFS"), m_Trans, m_Data.Variables, m_Matrices);
 
 			if (dlg.ShowDialog() == DialogResult.OK)
 			{

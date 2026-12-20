@@ -14,7 +14,6 @@ namespace WeekPlannerUIExtension
     partial class WeekPlannerPreferencesDlg : PreferencesFormBase
     {
 		private Translator m_Trans;
-		private IWin32Window m_Owner;
 
 		// ------------------------------------------------------------------------
 
@@ -42,10 +41,18 @@ namespace WeekPlannerUIExtension
 
 		// ------------------------------------------------------------------------
 
-        public WeekPlannerPreferencesDlg(IWin32Window owner, Translator trans)
+		public WeekPlannerPreferencesDlg() // for designer
+			:
+			base(IntPtr.Zero, string.Empty)
+        {
+			InitializeComponent();
+		}
+
+		public WeekPlannerPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
+			:
+			base(hwndHelpNotify, helpId)
         {
 			m_Trans = trans;
-			m_Owner = owner;
 			
             InitializeComponent();
 
@@ -111,11 +118,6 @@ namespace WeekPlannerUIExtension
 
 		public new DialogResult ShowDialog()
 		{
-			return ShowDialog(m_Owner);
-		}
-
-		public new DialogResult ShowDialog(IWin32Window owner)
-		{
 			// Snapshot current state
 			var orgHideParents = m_HideParentTasks.Checked;
 			var orgParentByTag = m_HideParentTasksByTag.Checked;
@@ -138,7 +140,7 @@ namespace WeekPlannerUIExtension
 			m_HideParentTasksTag.Enabled = m_HideParentTasksByTag.Enabled && m_HideParentTasksByTag.Checked;
 			m_ShowActiveToday.Enabled = !DisplayTasksContinuous;
 
-			var ret = base.ShowDialog(owner);
+			var ret = base.ShowDialog();
 
 			if (ret != DialogResult.OK)
 			{

@@ -45,6 +45,14 @@ namespace TaskDatesUIExtension
 
 		public TaskDatesUIExtensionCore(string typeID, string uiName, IntPtr parentHandle, Translator trans)
 		{
+			m_TypeID = typeID;
+			m_UiName = uiName;
+			m_Trans = trans;
+			m_HwndParent = parentHandle;
+
+			m_TaskIcons = new UIExtension.TaskIcon(parentHandle);
+			m_PrefsDlg = new TaskDatesPreferencesDlg(parentHandle, (m_TypeID + "_PREFS"), trans);
+
 			InitializeComponent();
 
 			// Fixup the control positions under high DPI
@@ -66,14 +74,6 @@ namespace TaskDatesUIExtension
 				m_Toolbar.Height = (imageSize + 7); // MFC
 			}
 
-			m_TypeID = typeID;
-			m_UiName = uiName;
-			m_Trans = trans;
-			m_HwndParent = parentHandle;
-
-			m_TaskIcons = new UIExtension.TaskIcon(parentHandle);
-			m_PrefsDlg = new TaskDatesPreferencesDlg(trans);
-
 			m_TBRenderer = new UIThemeToolbarRenderer();
 			m_Toolbar.Renderer = m_TBRenderer;
 			Toolbars.FixupButtonSizes(m_Toolbar);
@@ -83,7 +83,6 @@ namespace TaskDatesUIExtension
 			m_OptionsCombo.DropDownClosed += new EventHandler(OnOptionsComboClosed);
 
 			m_GroupByCombo.Sorted = true;
-			//m_GroupByCombo.Initialise(null, m_Trans);
 			m_GroupByCombo.DropDownClosed += new EventHandler(OnGroupsComboClosed);
 			m_GroupByCombo.SelectedIndexChanged += new EventHandler(OnGroupsComboSelChange);
 

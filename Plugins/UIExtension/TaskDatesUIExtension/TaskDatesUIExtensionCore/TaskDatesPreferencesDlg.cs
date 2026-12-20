@@ -20,11 +20,22 @@ namespace TaskDatesUIExtension
 
 		// ---------------------------------------------
 
-		public TaskDatesPreferencesDlg(Translator trans)
+		public TaskDatesPreferencesDlg() // for designer
+			:
+			base(IntPtr.Zero, string.Empty)
+        {
+			InitializeComponent();
+		}
+
+		public TaskDatesPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
+			:
+			base(hwndHelpNotify, helpId)
 		{
 			m_Trans = trans;
 
 			InitializeComponent();
+
+			SetErrorText("No attributes are selected");
 
 			FormsUtil.SetFont(this, UIExtension.ControlFont());
 			m_Trans.Translate(this);

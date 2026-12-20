@@ -33,20 +33,6 @@
 			this.m_Panel.SuspendLayout();
 			this.SuspendLayout();
 			// 
-			// m_Cancel
-			// 
-			this.m_Cancel.Location = new System.Drawing.Point(338, 149);
-			// 
-			// m_OK
-			// 
-			this.m_OK.Location = new System.Drawing.Point(257, 149);
-			// 
-			// m_Error
-			// 
-			this.m_Error.Location = new System.Drawing.Point(9, 139);
-			this.m_Error.Size = new System.Drawing.Size(242, 38);
-			this.m_Error.Text = "No attributes are selected";
-			// 
 			// m_Panel
 			// 
 			this.m_Panel.Controls.Add(this.label1);

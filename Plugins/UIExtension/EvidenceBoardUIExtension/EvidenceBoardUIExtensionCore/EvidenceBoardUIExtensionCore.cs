@@ -17,7 +17,7 @@ namespace EvidenceBoardUIExtension
 	public class EvidenceBoardUIExtensionCore : Panel, IUIExtension
     {
         private IntPtr m_HwndParent = IntPtr.Zero;
-        private String m_UiName;
+        private String m_UiName, m_TypeId;
 
         private Translator m_Trans;
         private UIExtension.TaskIcon m_TaskIcons;
@@ -50,11 +50,12 @@ namespace EvidenceBoardUIExtension
 
 		public EvidenceBoardUIExtensionCore(String typeId, String uiName, IntPtr hwndParent, Translator trans)
         {
-			TaskItem.MetaDataKey = typeId;
-
 			m_UiName = uiName;
 			m_HwndParent = hwndParent;
             m_Trans = trans;
+			m_TypeId = typeId;
+
+			TaskItem.MetaDataKey = typeId;
 
 			InitializeComponent();
         }
@@ -345,8 +346,7 @@ namespace EvidenceBoardUIExtension
         private void InitializeComponent()
         {
             m_TaskIcons = new UIExtension.TaskIcon(m_HwndParent);
-
-			m_PrefsDlg = new EvidenceBoardPreferencesDlg(this, m_Trans);
+			m_PrefsDlg = new EvidenceBoardPreferencesDlg(m_HwndParent, (m_TypeId + "_PREFS"), m_Trans);
 
 			m_Control = new TDLNodeControl(m_Trans, m_TaskIcons);
 			m_Control.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;

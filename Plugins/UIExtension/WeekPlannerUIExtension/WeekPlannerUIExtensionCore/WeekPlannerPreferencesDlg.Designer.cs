@@ -26,7 +26,7 @@
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
-        private new void InitializeComponent()
+        private void InitializeComponent()
         {
 			this.label1 = new System.Windows.Forms.Label();
 			this.m_SlotMinuteCombo = new System.Windows.Forms.ComboBox();
@@ -49,19 +49,6 @@
 			this.m_Panel.SuspendLayout();
 			this.groupBox1.SuspendLayout();
 			this.SuspendLayout();
-			// 
-			// m_Cancel
-			// 
-			this.m_Cancel.Location = new System.Drawing.Point(457, 311);
-			// 
-			// m_OK
-			// 
-			this.m_OK.Location = new System.Drawing.Point(376, 311);
-			// 
-			// m_Error
-			// 
-			this.m_Error.Location = new System.Drawing.Point(9, 301);
-			this.m_Error.Size = new System.Drawing.Size(361, 38);
 			// 
 			// m_Panel
 			// 

@@ -26,7 +26,7 @@
 		/// Required method for Designer support - do not modify 
 		/// the contents of this method with the code editor.
 		/// </summary>
-		private void InitializeComponent()
+		private new void InitializeComponent()
 		{
 			this.components = new System.ComponentModel.Container();
 			this.m_Tooltip = new System.Windows.Forms.ToolTip(this.components);

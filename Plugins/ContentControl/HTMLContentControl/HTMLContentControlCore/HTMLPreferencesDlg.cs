@@ -14,14 +14,23 @@ using Abstractspoon.Tdl.PluginHelpers;
 
 namespace HTMLContentControl
 {
-    partial class HTMLPreferencesDlg : Form
+    partial class HTMLPreferencesDlg : PreferencesFormBase
     {
 		private Translator m_Trans;
 
 		// ------------------------------------------------------------------------
 
-        public HTMLPreferencesDlg(Translator trans)
+		public HTMLPreferencesDlg() // for designer
+			:
+			base(IntPtr.Zero, string.Empty)
         {
+			InitializeComponent();
+		}
+
+		public HTMLPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
+			:
+			base(hwndHelpNotify, helpId)
+		{
 			m_Trans = trans;
 			
             InitializeComponent();
