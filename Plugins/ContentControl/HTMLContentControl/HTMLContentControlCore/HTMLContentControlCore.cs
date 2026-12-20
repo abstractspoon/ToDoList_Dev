@@ -35,7 +35,7 @@ namespace HTMLContentControl
             m_HwndParent = hwndParent;
             m_Trans = trans;
 			m_HtmlEditControl = new TDLHtmlEditorControl(m_Trans);
-			m_PrefsDlg = new HTMLPreferencesDlg(m_Trans);
+			m_PrefsDlg = new HTMLPreferencesDlg(m_HwndParent, (m_TypeID + "_PREFS"), m_Trans);
 
 			if (s_CoreList.Count > 0)
 				UpdateWatermark(s_CoreList.First().m_PrefsDlg);
