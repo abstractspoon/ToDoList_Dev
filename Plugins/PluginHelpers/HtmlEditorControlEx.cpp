@@ -158,6 +158,9 @@ void HtmlEditorControlEx::PreShowDialog(Form^ dialog, Icon^ icon)
 	dialog->Icon = icon;
 	dialog->ShowIcon = (icon != nullptr);
 
+	// F1 Help
+	dialog->HelpRequested += gcnew HelpEventHandler(this, &HtmlEditorControlEx::OnHelpRequested);
+
 	// Per dialog customisations
 	if (ISTYPE(dialog, EnterHrefForm))
 	{
@@ -204,12 +207,20 @@ void HtmlEditorControlEx::PreShowDialog(Form^ dialog, Icon^ icon)
 	{
 		m_Trans->Translate(dialog);
 	}
-
+	
 	Win32::ActivateApp(Handle);
+}
+
+void HtmlEditorControlEx::OnHelpRequested(Object^ sender, Windows::Forms::HelpEventArgs^ args)
+{
+	HelpRequested(sender, args);
 }
 
 DialogResult HtmlEditorControlEx::PostShowDialog(Form^ dialog, DialogResult res)
 {
+	// F1 Help detached
+	dialog->HelpRequested -= gcnew HelpEventHandler(this, &HtmlEditorControlEx::OnHelpRequested);
+
 	if (res == DialogResult::OK)
 	{
 		// Per dialog customisations

@@ -24,6 +24,10 @@ class CShortcutManager;
 
 /////////////////////////////////////////////////////////////////////////////
 
+const DWORD IDD_COMMENTS_CTRL = (DWORD)(LPCTSTR)_T("IDD_COMMENTS_CTRL");
+
+/////////////////////////////////////////////////////////////////////////////
+
 class CTDLCommentsCtrl : public CRuntimeDlg
 {
 	DECLARE_DYNAMIC(CTDLCommentsCtrl)
@@ -107,6 +111,7 @@ protected:
 	afx_msg void OnDestroy();
 	afx_msg void OnSetFocus(CWnd* pOldWnd);
 	afx_msg void OnEnable(BOOL bEnable);
+	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
 
 	afx_msg LRESULT OnCommentsChange(WPARAM wParam, LPARAM lParam);
 	afx_msg LRESULT OnCommentsDoHelp(WPARAM wParam, LPARAM lParam);

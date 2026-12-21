@@ -30,7 +30,7 @@ namespace TaskDatesUIExtension
 
 		// ------------------------------------------------
 
-		private string m_TypeID;
+		private string m_TypeId;
 		private string m_UiName;
 		private IntPtr m_HwndParent;
 		private Translator m_Trans;
@@ -45,13 +45,16 @@ namespace TaskDatesUIExtension
 
 		public TaskDatesUIExtensionCore(string typeID, string uiName, IntPtr parentHandle, Translator trans)
 		{
-			m_TypeID = typeID;
+			m_TypeId = typeID;
 			m_UiName = uiName;
 			m_Trans = trans;
 			m_HwndParent = parentHandle;
 
 			m_TaskIcons = new UIExtension.TaskIcon(parentHandle);
-			m_PrefsDlg = new TaskDatesPreferencesDlg(parentHandle, (m_TypeID + "_PREFS"), trans);
+			m_PrefsDlg = new TaskDatesPreferencesDlg(trans);
+					
+			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+			// Dialogs hooked at their creation time
 
 			InitializeComponent();
 
@@ -399,6 +402,8 @@ namespace TaskDatesUIExtension
 
 		private void OnPreferences(object sender, EventArgs e)
 		{
+			m_PrefsDlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
 			if (m_PrefsDlg.ShowDialog(m_TaskDatesCtrl.DateAttributeTypes) == DialogResult.OK)
 			{
 				Cursor = Cursors.WaitCursor;
@@ -407,12 +412,25 @@ namespace TaskDatesUIExtension
 
 				Cursor = Cursors.Default;
 			}
+
+			m_PrefsDlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
+		}
+
+		protected void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+
+			if (sender is TaskDatesPreferencesDlg)
+				parent.NotifyDoHelp(m_TypeId + "_PREFS");
+			else
+				parent.NotifyDoHelp(m_TypeId);
+
+			e.Handled = true; // always
 		}
 
 		private void OnHelp(object sender, EventArgs e)
 		{
-			var notify = new UIExtension.ParentNotify(m_HwndParent);
-			notify.NotifyDoHelp(m_TypeID);
+			OnHelpRequested(this, new HelpEventArgs(MousePosition));
 		}
 	}
 

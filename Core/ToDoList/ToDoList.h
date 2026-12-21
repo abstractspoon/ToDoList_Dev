@@ -79,7 +79,7 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 protected:
-	void DoHelp(UINT nHelpID = 0);
+	void DoHelp(UINT nHelpID);
 	BOOL InitPreferences(CEnCommandLineInfo& cmdInfo);
 	BOOL SetPreferences(BOOL bIni, LPCTSTR szPrefs, BOOL bExisting);
 	BOOL InitTranslation(BOOL bFirstTime, BOOL bQuiet);

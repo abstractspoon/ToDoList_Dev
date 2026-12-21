@@ -42,15 +42,11 @@ namespace LoggedTimeUIExtension
 		/////////////////////////////////////////////////////////////
 
 		public LoggedTimePreferencesDlg() // for designer
-			:
-			base(IntPtr.Zero, string.Empty)
         {
 			InitializeComponent();
 		}
 
-		public LoggedTimePreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans) 
-			: 
-			base(hwndHelpNotify, helpId)
+		public LoggedTimePreferencesDlg(Translator trans) 
         {
 			m_Trans = trans;
 			

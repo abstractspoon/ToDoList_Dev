@@ -37,6 +37,12 @@ namespace MindMapUIExtension
 			m_UiName = uiName;
 			m_HwndParent = hwndParent;
             m_Trans = trans;
+			
+			HelpRequested += (s, e) =>
+			{
+				var parent = new UIExtension.ParentNotify(m_HwndParent);
+				e.Handled = parent.NotifyDoHelp(m_TypeId);
+			};
 
             InitializeComponent();
         }

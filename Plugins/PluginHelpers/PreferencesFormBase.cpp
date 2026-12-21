@@ -17,21 +17,7 @@ using namespace Abstractspoon::Tdl::PluginHelpers::ColorUtil;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-PreferencesFormBase::PreferencesFormBase(IntPtr hwndNotify, String^ helpId)
-	: 
-	m_OK(nullptr), 
-	m_Cancel(nullptr), 
-	m_Panel(nullptr),
-	m_Error(nullptr),
-	m_Help(nullptr)
-{
-	InitializeComponent();
-
-	m_Help->NotifyWnd = hwndNotify;
-	m_Help->HelpId = helpId;
-}
-
-PreferencesFormBase::PreferencesFormBase() // for designer
+PreferencesFormBase::PreferencesFormBase()
 	:
 	m_OK(nullptr),
 	m_Cancel(nullptr),

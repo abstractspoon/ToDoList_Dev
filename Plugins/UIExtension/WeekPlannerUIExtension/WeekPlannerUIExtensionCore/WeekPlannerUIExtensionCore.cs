@@ -58,11 +58,7 @@ namespace WeekPlannerUIExtension
 			m_TypeId = typeID;
 			m_UiName = uiName;
 
-			m_DefaultNewTimeBlockAttributes = new TimeBlockSeriesAttributes();
-			m_DefaultTimeBlockEditMask = (TimeBlockSeriesAttributes.EditMask.Dates | TimeBlockSeriesAttributes.EditMask.Times);
-
 			InitializeComponent();
-			UpdateMonthYearCombos(DateTime.Now);
 		}
 
 		// IUIExtension
@@ -412,8 +408,14 @@ namespace WeekPlannerUIExtension
 
 		private void InitializeComponent()
 		{
-			m_PrefsDlg = new WeekPlannerPreferencesDlg(m_HwndParent, (m_TypeId + "_PREFS"), m_Trans);
+			m_DefaultNewTimeBlockAttributes = new TimeBlockSeriesAttributes();
+			m_DefaultTimeBlockEditMask = (TimeBlockSeriesAttributes.EditMask.Dates | TimeBlockSeriesAttributes.EditMask.Times);
+
+			m_PrefsDlg = new WeekPlannerPreferencesDlg(m_Trans);
 			m_WorkWeek = new WorkingWeek();
+
+			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+			// Dialogs hooked at their creation time
 
 			CreateMonthYearCombos();
 			CreateToolbar();
@@ -423,6 +425,8 @@ namespace WeekPlannerUIExtension
 
 			FormsUtil.SetFont(this, UIExtension.ControlFont());
 			m_WeekLabel.Font = new Font(Font.Name, 14);
+
+			UpdateMonthYearCombos(DateTime.Now);
 		}
 
 		private void CreateDayView()
@@ -703,6 +707,19 @@ namespace WeekPlannerUIExtension
 			EditSelectedTimeBlockSeries();
 		}
 
+		private DialogResult ShowDialog(Form dlg, bool forceShowSel = false)
+		{
+			m_DayView.ForceShowSelection = forceShowSel;
+			dlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
+			var res = dlg.ShowDialog();
+
+			dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
+			m_DayView.ForceShowSelection = false;
+
+			return res;
+		}
+
 		private bool EditSelectedTimeBlockSeries()
 		{
 			if (m_DayView.SelectedAppointment is TaskTimeBlock)
@@ -719,7 +736,7 @@ namespace WeekPlannerUIExtension
 																	series.Attributes, 
 																	m_DefaultTimeBlockEditMask,
 																	m_Trans);
-					if (dlg.ShowDialog() != DialogResult.OK)
+					if (ShowDialog(dlg) != DialogResult.OK)
 						return false;
 
 					m_DefaultTimeBlockEditMask = dlg.EditMask;
@@ -789,13 +806,8 @@ namespace WeekPlannerUIExtension
 														m_SelectedTaskId,
 														attribs,
 														m_Trans);
-			m_DayView.ForceShowSelection = true;
-
-			var res = dlg.ShowDialog();
-
-			m_DayView.ForceShowSelection = false;
-			
-			if (res != DialogResult.OK)
+		
+			if (ShowDialog(dlg, true) != DialogResult.OK)
 				return false;
 
 			m_DefaultNewTimeBlockAttributes = attribs = dlg.Attributes;
@@ -829,7 +841,7 @@ namespace WeekPlannerUIExtension
 		{
 			m_PrefsDlg.StartPosition = FormStartPosition.CenterParent;
 
-            if (m_PrefsDlg.ShowDialog() == DialogResult.OK)
+            if (ShowDialog(m_PrefsDlg) == DialogResult.OK)
 				UpdateDayViewPreferences();
 		}
 
@@ -865,11 +877,33 @@ namespace WeekPlannerUIExtension
             m_DayView.LunchEnd.Set(m_WorkWeek.WorkDay().EndOfLunchInHours());
 		}
 
+		protected void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+
+			if (sender is WeekPlannerPreferencesDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_PREFS");
+			}
+			else if (sender is WeekPlannerCreateTimeBlockDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_NEWBLOCK");
+			}
+			else if (sender is WeekPlannerEditTimeBlockSeriesDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_EDITBLOCK");
+			}
+			else
+			{
+				parent.NotifyDoHelp(m_TypeId);
+			}
+
+			e.Handled = true; // Always
+		}
+
 		private void OnHelp(object sender, EventArgs e)
 		{
-            UIExtension.ParentNotify notify = new UIExtension.ParentNotify(m_HwndParent);
-
-            notify.NotifyDoHelp(m_TypeId);
+			OnHelpRequested(this, new HelpEventArgs(MousePosition));
 		}
 
 		private void CreateMonthYearCombos()

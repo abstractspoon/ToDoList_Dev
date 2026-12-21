@@ -76,19 +76,6 @@ namespace WordCloudUIExtension
 			m_UiName = uiName;
 			m_HwndParent = hwndParent;
 			m_Trans = trans;
-			m_Attrib = Task.Attribute.Title;
-            m_ExcludedWords = new CommonWords(); // English by default
-
-			m_TaskIcons = new UIExtension.TaskIcon(hwndParent);
-
-			m_CommentsTimer = new Timer();
-			m_CommentsTimer.Interval = 2000;
-			m_CommentsTimer.Tick += new EventHandler(OnUpdateTimer);
-
-			m_Splitting = false;
-			m_InitialSplitPos = -1;
-			m_SplitterColor = Color.Gray;
-            m_SplitterWidth = DPIScaling.Scale(6);
 
 			InitializeComponent();
 		}
@@ -632,9 +619,26 @@ namespace WordCloudUIExtension
 
 		private void InitializeComponent()
 		{
-			this.BackColor = Color.White;
-			m_Items = new Dictionary<UInt32, CloudTaskItem>();
+			BackColor = Color.White;
 
+			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+			// Other dialogs hooked at their creation time
+
+			m_Items = new Dictionary<UInt32, CloudTaskItem>();
+			m_Attrib = Task.Attribute.Title;
+			m_ExcludedWords = new CommonWords(); // English by default
+
+			m_TaskIcons = new UIExtension.TaskIcon(m_HwndParent);
+
+			m_CommentsTimer = new Timer();
+			m_CommentsTimer.Interval = 2000;
+			m_CommentsTimer.Tick += new EventHandler(OnUpdateTimer);
+
+			m_Splitting = false;
+			m_InitialSplitPos = -1;
+			m_SplitterColor = Color.Gray;
+			m_SplitterWidth = DPIScaling.Scale(6);
+			
 			CreateWordCloud();
 			CreateTaskMatchesListView();
             CreateAttributeCombo();
@@ -1026,15 +1030,31 @@ namespace WordCloudUIExtension
 
 		private void OnWordCloudEditIgnoreList(object sender, EventArgs e)
 		{
-			if (EditIgnoreListDlg.DoEdit(m_Trans, m_UserIgnoreFilePath))
-			{
+			var dlg = new EditIgnoreListDlg(m_Trans, m_UserIgnoreFilePath);
+
+			dlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
+			if (dlg.ShowDialog() == DialogResult.OK)
 				UpdateBlacklist();
-			}
+
+			dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
+		}
+
+		protected void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+
+			if (sender is EditIgnoreListDlg)
+				parent.NotifyDoHelp(m_TypeId + "_EDITIGNORE");
+			else
+				parent.NotifyDoHelp(m_TypeId);
+
+			e.Handled = true; // Always
 		}
 
 		private void OnHelp(object sender, EventArgs e)
 		{
-			// TODO
+			OnHelpRequested(this, new HelpEventArgs(MousePosition));
 		}
 
 		private void OnWordSelectionChanged(object sender)

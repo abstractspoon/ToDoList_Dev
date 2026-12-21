@@ -20,8 +20,7 @@ namespace Abstractspoon
 			public ref class PreferencesFormBase : Windows::Forms::Form
 			{
 			public:
-				PreferencesFormBase(); // for designer
-				PreferencesFormBase(IntPtr hwndNotify, String^ helpId);
+				PreferencesFormBase();
 
 			protected:
 				PanelEx^ m_Panel;
@@ -39,8 +38,6 @@ namespace Abstractspoon
 
 			protected:
 				void InitializeComponent();
-
-			protected:
 				void EnableOK(bool enable);
 				void SetErrorText(String^ text) { m_Error->Text = text; }
 			};

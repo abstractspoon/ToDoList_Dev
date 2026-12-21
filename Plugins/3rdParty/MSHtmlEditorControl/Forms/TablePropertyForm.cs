@@ -20,7 +20,7 @@ namespace MSDN.Html.Editor
     /// Form used to enter an Html Table structure
     /// Input based on the HtmlTableProperty struct
     /// </summary>
-    internal partial class TablePropertyForm : Form
+    public partial class TablePropertyForm : Form
     {
 
         // private variable for the table properties

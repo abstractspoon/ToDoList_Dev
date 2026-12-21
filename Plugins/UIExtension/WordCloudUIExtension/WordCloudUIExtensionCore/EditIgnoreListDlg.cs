@@ -8,27 +8,31 @@ namespace WordCloudUIExtension
 {
 	public partial class EditIgnoreListDlg : Form
 	{
-		protected EditIgnoreListDlg(string filePath)
+		private string m_FilePath;
+
+		// ----------------------------------------------------
+		
+		public EditIgnoreListDlg(Translator trans, string filePath)
 		{
+			m_FilePath = filePath;
+
 			InitializeComponent();
 
 			IgnoredWords.Text = File.ReadAllText(filePath);
 			IgnoredWords.SelectionStart = IgnoredWords.TextLength;
 
+			trans.Translate(this);
 			FormsUtil.SetFont(this, UIExtension.ControlFont());
 		}
 
-		public static bool DoEdit(Translator trans, string filePath)
+		public new DialogResult ShowDialog()
 		{
-			var dlg = new EditIgnoreListDlg(filePath);
+			var res = base.ShowDialog();
+			
+			if (res == DialogResult.OK)
+				File.WriteAllText(m_FilePath, IgnoredWords.Text);
 
-			trans.Translate(dlg);
-
-			if (dlg.ShowDialog() != DialogResult.OK)
-				return false;
-
-			File.WriteAllText(filePath, dlg.IgnoredWords.Text);
-			return true;
+			return res;
 		}
 	}
 }

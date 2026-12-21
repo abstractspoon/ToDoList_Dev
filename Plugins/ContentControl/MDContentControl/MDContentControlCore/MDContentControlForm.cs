@@ -30,6 +30,7 @@ namespace MDContentControl
 		public event EventHandler SpellCheckInputText;
 
 		public event NeedLinkTooltipEventHandler NeedLinkTooltip;
+		public new event HelpEventHandler HelpRequested;
 
 		// -----------------------------------------------------------------
 
@@ -103,6 +104,7 @@ namespace MDContentControl
 			InputTextCtrl.TextChanged		+= (s, e) => { InputTextChanged?.Invoke(this, e); };
 			InputTextCtrl.LostFocus			+= (s, e) => { InputLostFocus?	.Invoke(this, e); };
 			InputTextCtrl.NeedLinkTooltip	+= (s, e) => { NeedLinkTooltip?	.Invoke(this, e); };
+			InputTextCtrl.HelpRequested     += (s, e) => { HelpRequested?   .Invoke(this, e); };
 
 			InputTextCtrl.DragEnter			+= (s, e) => { OnInputDragEnter(e); };
 			InputTextCtrl.DragDrop			+= (s, e) => { OnInputDragDrop(e); };
@@ -665,6 +667,15 @@ namespace MDContentControl
 
 			switch (CommandHandling.GetKeyboardShortcutFromVirtualKey(keypress))
 			{
+			case Keys.F1:
+				// Required because WebBrowser does not play nicely
+				if (PreviewBrowser.Focused)
+				{
+					HelpRequested?.Invoke(this, new HelpEventArgs(MousePosition));
+					return true;
+				}
+				return false;
+
 			case Keys.Delete:
 				return false; // default handling
 

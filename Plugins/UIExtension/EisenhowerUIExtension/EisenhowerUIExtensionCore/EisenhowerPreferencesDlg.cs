@@ -24,17 +24,13 @@ namespace EisenhowerUIExtension
 		// ---------------------------------------------
 
 		public EisenhowerPreferencesDlg() // for designer
-			:
-			base(IntPtr.Zero, string.Empty)
         {
 			InitializeComponent();
 		}
 
-		public EisenhowerPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans,
+		public EisenhowerPreferencesDlg(Translator trans,
 										EisenhowerVariables variables,
 										EisenhowerMatrices matrices)
-			:
-			base(hwndHelpNotify, helpId)
 		{
 			m_Trans = trans;
 

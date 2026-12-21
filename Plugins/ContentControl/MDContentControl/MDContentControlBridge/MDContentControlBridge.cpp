@@ -148,8 +148,9 @@ BOOL CMDContentControlBridge::Create(UINT nCtrlID, DWORD nStyle,
 {
 	auto trans = gcnew Translator(m_pTT);
 	auto parent = static_cast<IntPtr>(hwndParent);
+	auto typeID = gcnew String(MARKDOWN_GUID);
 
-	m_wnd = gcnew MDContentControlCore(parent, trans);
+	m_wnd = gcnew MDContentControlCore(typeID, parent, trans);
 
 	HWND hWnd = GetHwnd();
 

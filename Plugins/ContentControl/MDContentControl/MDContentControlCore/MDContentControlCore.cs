@@ -10,36 +10,40 @@ namespace MDContentControl
 	[System.ComponentModel.DesignerCategory("")]
     public class MDContentControlCore : MDContentControlForm, IContentControlWnd
     {
-        private IntPtr m_hwndParent;
+        private IntPtr m_HwndParent;
+		private String m_TypeId;
 		private int m_PrevSplitPos = -1;
 
 		// ITDLContentControl ------------------------------------------------------------------
 
-		public MDContentControlCore(IntPtr hwndParent, Translator trans) : base(trans)
+		public MDContentControlCore(String typeId, IntPtr hwndParent, Translator trans) : base(trans)
         {
-            m_hwndParent = hwndParent;
+            m_HwndParent = hwndParent;
+			m_TypeId = typeId;
 
-            InputTextChanged += (s, e) =>
+			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+
+			InputTextChanged += (s, e) =>
 			{
-				ContentControlWnd.ParentNotify notify = new ContentControlWnd.ParentNotify(m_hwndParent);
+				ContentControlWnd.ParentNotify notify = new ContentControlWnd.ParentNotify(m_HwndParent);
 				notify.NotifyChange();
 			};
 
 			InputLostFocus += (s, e) =>
 			{
-				ContentControlWnd.ParentNotify notify = new ContentControlWnd.ParentNotify(m_hwndParent);
+				ContentControlWnd.ParentNotify notify = new ContentControlWnd.ParentNotify(m_HwndParent);
 				notify.NotifyKillFocus();
 			};
 
 			SpellCheckInputText += (s, e) =>
 			{
-				ContentControlWnd.ParentNotify notify = new ContentControlWnd.ParentNotify(m_hwndParent);
+				ContentControlWnd.ParentNotify notify = new ContentControlWnd.ParentNotify(m_HwndParent);
 				notify.NotifyWantSpellcheck();
 			};
 
 			NeedLinkTooltip += (s, e) =>
 			{
-				var tooltip = ContentControlWnd.HandleNeedLinkTooltip(e.linkUri, m_hwndParent, Handle);
+				var tooltip = ContentControlWnd.HandleNeedLinkTooltip(e.linkUri, m_HwndParent, Handle);
 
 				if (!string.IsNullOrEmpty(tooltip))
 					tooltip = (tooltip + "\n");
@@ -139,6 +143,14 @@ namespace MDContentControl
 		}
 
 		// --------------------------------------------------------------------
+
+		protected void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+			parent.NotifyDoHelp(m_TypeId);
+
+			e.Handled = true; // Always
+		}
 
 		protected override void OnResize(System.EventArgs e)
         {

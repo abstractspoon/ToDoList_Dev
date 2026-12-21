@@ -17,7 +17,7 @@ namespace HTMLContentControl
     {
         private IntPtr m_HwndParent;
         private Translator m_Trans;
-        private String m_TypeID;
+        private String m_TypeId;
 
 		private TDLHtmlEditorControl m_HtmlEditControl;
 		private HTMLPreferencesDlg m_PrefsDlg;
@@ -31,11 +31,13 @@ namespace HTMLContentControl
 
         public HTMLContentControlCore(String typeId, IntPtr hwndParent, Translator trans)
         {
-            m_TypeID = typeId;
+            m_TypeId = typeId;
             m_HwndParent = hwndParent;
             m_Trans = trans;
-			m_HtmlEditControl = new TDLHtmlEditorControl(m_Trans);
-			m_PrefsDlg = new HTMLPreferencesDlg(m_HwndParent, (m_TypeID + "_PREFS"), m_Trans);
+			m_PrefsDlg = new HTMLPreferencesDlg(m_Trans);
+
+			HelpRequested += (s, e) => OnHelpRequested(s, e);
+			// Dialogs are hooked at their creation time
 
 			if (s_CoreList.Count > 0)
 				UpdateWatermark(s_CoreList.First().m_PrefsDlg);
@@ -82,7 +84,7 @@ namespace HTMLContentControl
         {
 			return m_HtmlEditControl.ProcessMessage(hwnd, message, wParam, lParam, time, xPos, yPos);
         }
-
+		
 		public bool DoIdleProcessing()
 		{
 			return false;
@@ -204,6 +206,7 @@ namespace HTMLContentControl
 			m_HtmlEditControl.HtmlNavigation += new MSDN.Html.Editor.HtmlNavigationEventHandler(OnNavigateLink);
 			m_HtmlEditControl.NeedLinkTooltip += new NeedLinkTooltipEventHandler(OnNeedLinkTooltip);
 			m_HtmlEditControl.NeedAttributeValues += new NeedAttributeValuesEventHandler(OnNeedAttributeList);
+			m_HtmlEditControl.HelpRequested += (s, e) => OnHelpRequested(s, e);
 
 			this.Controls.Add(this.m_HtmlEditControl);
 
@@ -254,6 +257,8 @@ namespace HTMLContentControl
 			String curWatermark = m_PrefsDlg.WatermarkPath;
 			bool curEnabled = m_PrefsDlg.WatermarkEnabled;
 
+			m_PrefsDlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
 			if (m_PrefsDlg.ShowDialog(Control.FromHandle(m_HwndParent)) == DialogResult.OK)
 			{
 				if ((m_PrefsDlg.WatermarkPath != curWatermark) ||
@@ -267,6 +272,8 @@ namespace HTMLContentControl
 					UpdateControlPreferences();
 				}
 			}
+
+			m_PrefsDlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
 		}
 
 		private void UpdateWatermark(HTMLPreferencesDlg prefs)
@@ -277,11 +284,57 @@ namespace HTMLContentControl
 			UpdateControlPreferences();
 		}
 
+		private void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+
+			if (sender is HTMLPreferencesDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_PREFS");
+			}
+			else if (sender is MSDN.Html.Editor.EditHtmlForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_EDITHTML");
+			}
+			else if (sender is MSDN.Html.Editor.EnterHrefForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_INSERTLINK");
+			}
+			else if (sender is MSDN.Html.Editor.EnterImageForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_INSERTIMAGE");
+			}
+			else if (sender is MSDN.Html.Editor.FindReplaceForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_FINDREPLACE");
+			}
+			else if (sender is MSDN.Html.Editor.FontAttributeForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_FONTATTRIB");
+			}
+			else if (sender is MSDN.Html.Editor.TablePropertyForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_TABLE");
+			}
+			else if (sender is MSDN.Html.Editor.TableCellPropertyForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_TABLECELL");
+			}
+			else if (sender is MSDN.Html.Editor.TableRowPropertyForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_TABLEROW");
+			}
+			else
+			{
+				parent.NotifyDoHelp(m_TypeId);
+			}
+
+			e.Handled = true; // Always
+		}
+
 		private void OnShowHelp(object sender, EventArgs e)
 		{
-			UIExtension.ParentNotify notify = new UIExtension.ParentNotify(m_HwndParent);
-
-			notify.NotifyDoHelp(m_TypeID);
+			OnHelpRequested(this, new HelpEventArgs(MousePosition));
 		}
 
 		private void OnInputTextChanged(object sender, EventArgs e)

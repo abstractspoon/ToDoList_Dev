@@ -324,52 +324,63 @@ namespace HTMLContentControl
 					{
 						Keys keyPress = CommandHandling.GetKeyboardShortcutFromVirtualKey(wParam);
 
-						if (keyPress == Keys.Return)
+						switch (keyPress)
 						{
-							// Establish whether the caret is currently located
-							// within a hyperlink
-							var anchor = GetAnchorAtCaret();
-
-							// Handle <enter> manually because the default handling
-							// appears to fail when we are hosted in a win32 modal dialog
-							IntPtr hwndFind = WebBrowser.GetIEServerWindowHandle();
-
-							if (hwndFind != null)
+						case Keys.F1:
+							// Required because WebBrowser doesn't play nicely
+							if (WebBrowser.Focused)
 							{
-								SendMessage(hwndFind, WM_CHAR, VK_RETURN, 0);
+								base.OnHelpRequested(new HelpEventArgs(MousePosition));
+								return true;
+							}
+							break;
 
-								// When we insert a newline in the middle of a hyperlink
-								// the caret does not move to the next line so we need to do this
-								if (anchor != null)
+						case Keys.Return:
+							{
+								// Establish whether the caret is currently located
+								// within a hyperlink
+								var anchor = GetAnchorAtCaret();
+
+								// Handle <enter> manually because the default handling
+								// appears to fail when we are hosted in a win32 modal dialog
+								IntPtr hwndFind = WebBrowser.GetIEServerWindowHandle();
+
+								if (hwndFind != null)
 								{
-									var range = GetTextRange();
+									SendMessage(hwndFind, WM_CHAR, VK_RETURN, 0);
 
-									if (range != null)
+									// When we insert a newline in the middle of a hyperlink
+									// the caret does not move to the next line so we need to do this
+									if (anchor != null)
 									{
-	 									range.move("character", 1);
-	 									range.collapse();
-	 									range.select();
+										var range = GetTextRange();
+
+										if (range != null)
+										{
+											range.move("character", 1);
+											range.collapse();
+											range.select();
+										}
 									}
 								}
 							}
-
 							return true;
-						}
-						else if (keyPress == (Keys.Return | Keys.Control))
-						{
-							var anchor = GetAnchorAtCaret();
 
-							if ((anchor != null) && !String.IsNullOrWhiteSpace(anchor.href))
-								HtmlNavigation?.Invoke(this, new MSDN.Html.Editor.HtmlNavigationEventArgs(anchor.href));
+						case (Keys.Return | Keys.Control):
+							{
+								var anchor = GetAnchorAtCaret();
 
+								if ((anchor != null) && !String.IsNullOrWhiteSpace(anchor.href))
+									HtmlNavigation?.Invoke(this, new MSDN.Html.Editor.HtmlNavigationEventArgs(anchor.href));
+
+							}
 							return true;
-						}
-						else if (keyPress != Keys.None)
-						{
+
+						case Keys.None:
 							return OnDocumentKeyPress(keyPress);
-						}
 					}
-					break;
+				}
+				break;
 
 				case WM_CHAR:
 					if ((wParam == '@') && (NeedAttributeValues != null))

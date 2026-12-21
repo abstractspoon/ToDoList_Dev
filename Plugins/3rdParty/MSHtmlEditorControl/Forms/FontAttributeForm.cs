@@ -16,7 +16,7 @@ namespace MSDN.Html.Editor
     /// Form used to enter an Html Font attribute
     /// Input based on the HtmlFontAttribute struct
     /// </summary>
-    internal partial class FontAttributeForm : Form
+    public partial class FontAttributeForm : Form
     {
 
         // variable for passing back and forth the font attributes

@@ -26,7 +26,7 @@ using unvell.ReoGrid.Editor.LangRes;
 
 namespace unvell.ReoGrid.Editor
 {
-	internal partial class HeaderPropertyDialog : Form
+	public partial class HeaderPropertyDialog : Form
 	{
 		public RowOrColumn RowOrColumn { get; set; }
 

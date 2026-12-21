@@ -276,8 +276,11 @@ namespace LoggedTimeUIExtension
 
 		private void InitializeComponent()
 		{
-			m_PrefsDlg = new LoggedTimePreferencesDlg(m_HwndParent, (m_TypeId + "_PREFS"), m_Trans);
+			m_PrefsDlg = new LoggedTimePreferencesDlg(m_Trans);
 			m_WorkWeek = new WorkingWeek();
+
+			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+			// Dialogs hooked at their creation time
 
 			CreateMonthYearCombos();
 			CreateToolbar();
@@ -543,13 +546,7 @@ namespace LoggedTimeUIExtension
 												attrib,
 												m_Trans);
 
-			m_TimeLog.ForceShowSelection = true;
-
-			var res = dlg.ShowDialog();
-
-			m_TimeLog.ForceShowSelection = false;
-
-			if (res == DialogResult.OK)
+			if (ShowDialog(dlg, true) == DialogResult.OK)
 			{
 				var taskItem = m_TimeLog.GetTask(dlg.TaskId);
 
@@ -576,6 +573,19 @@ namespace LoggedTimeUIExtension
 			}
 		}
 
+		private DialogResult ShowDialog(Form dlg, bool forceShowSel = false)
+		{
+			m_TimeLog.ForceShowSelection = forceShowSel;
+			dlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
+			var res = dlg.ShowDialog();
+
+			m_TimeLog.ForceShowSelection = false;
+			dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
+
+			return res;
+		}
+
 		private void OnEditLogEntry(object sender, EventArgs e)
 		{
 			if (!m_TimeLog.CanModifySelectedLogEntry)
@@ -590,13 +600,7 @@ namespace LoggedTimeUIExtension
 											 (m_TimeLog.ReadOnly || (taskItem == null) || taskItem.IsLocked),
 											 m_Trans);
 
-			m_TimeLog.ForceShowSelection = true;
-
-			var res = dlg.ShowDialog();
-
-			m_TimeLog.ForceShowSelection = false;
-
-			if (res == DialogResult.OK)
+			if (ShowDialog(dlg) == DialogResult.OK)
 			{
 				if (m_TimeLog.ModifySelectedLogEntry(dlg.Dates, dlg.TimeSpent, dlg.Comment, dlg.FillColor))
 				{
@@ -622,7 +626,7 @@ namespace LoggedTimeUIExtension
 		{
 			m_PrefsDlg.StartPosition = FormStartPosition.CenterParent;
 
-            if (m_PrefsDlg.ShowDialog() == DialogResult.OK)
+            if (ShowDialog(m_PrefsDlg) == DialogResult.OK)
 				UpdateTimeLogPreferences();
 		}
 
@@ -646,12 +650,34 @@ namespace LoggedTimeUIExtension
             m_TimeLog.LunchStart.Set(m_WorkWeek.WorkDay().StartOfLunchInHours());
             m_TimeLog.LunchEnd.Set(m_WorkWeek.WorkDay().EndOfLunchInHours());
 		}
+		
+		protected void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+
+			if (sender is LoggedTimePreferencesDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_PREFS");
+			}
+			else if (sender is CreateLoggedEntryDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_NEWENTRY");
+			}
+			else if (sender is EditLoggedEntryDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_EDITENTRY");
+			}
+			else
+			{
+				parent.NotifyDoHelp(m_TypeId);
+			}
+
+			e.Handled = true; // always
+		}
 
 		private void OnHelp(object sender, EventArgs e)
 		{
-            UIExtension.ParentNotify notify = new UIExtension.ParentNotify(m_HwndParent);
-
-            notify.NotifyDoHelp(m_TypeId);
+			OnHelpRequested(this, new HelpEventArgs(MousePosition));
 		}
 
 		private void CreateMonthYearCombos()

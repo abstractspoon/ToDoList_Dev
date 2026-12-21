@@ -55,8 +55,6 @@ namespace EvidenceBoardUIExtension
             m_Trans = trans;
 			m_TypeId = typeId;
 
-			TaskItem.MetaDataKey = typeId;
-
 			InitializeComponent();
         }
 
@@ -341,12 +339,46 @@ namespace EvidenceBoardUIExtension
 			m_Control.Focus();
 		}
 
-        // PRIVATE ------------------------------------------------------------------------------
+		// PRIVATE ------------------------------------------------------------------------------
+		
+		protected void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
 
-        private void InitializeComponent()
+			if (sender is EvidenceBoardPreferencesDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_PREFS");
+			}
+			else if (sender is EvidenceBoardAddLinkDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_NEWLINK");
+			}
+			else if (sender is EvidenceBoardEditLinkDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_EDITLINK");
+			}
+			else
+			{
+				parent.NotifyDoHelp(m_TypeId);
+			}
+
+			e.Handled = true; // Always
+		}
+
+		private void OnHelp(object sender, EventArgs e)
+		{
+			OnHelpRequested(this, new HelpEventArgs(MousePosition));
+		}
+
+		private void InitializeComponent()
         {
-            m_TaskIcons = new UIExtension.TaskIcon(m_HwndParent);
-			m_PrefsDlg = new EvidenceBoardPreferencesDlg(m_HwndParent, (m_TypeId + "_PREFS"), m_Trans);
+			TaskItem.MetaDataKey = m_TypeId;
+
+			m_TaskIcons = new UIExtension.TaskIcon(m_HwndParent);
+			m_PrefsDlg = new EvidenceBoardPreferencesDlg(m_Trans);
+
+			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+			// Dialogs hooked at their creation time
 
 			m_Control = new TDLNodeControl(m_Trans, m_TaskIcons);
 			m_Control.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
@@ -808,7 +840,7 @@ namespace EvidenceBoardUIExtension
 
 					var dlg = new EvidenceBoardAddLinkDlg(m_Trans, m_Control.UserLinkTypes);
 
-					if (dlg.ShowDialog() == DialogResult.OK)
+					if (ShowDialog(dlg) == DialogResult.OK)
 					{
 						var link = m_Control.CreateUserLink(fromId, toId, dlg.LinkAttributes);
 
@@ -827,13 +859,26 @@ namespace EvidenceBoardUIExtension
 			}
 		}
 
+		private DialogResult ShowDialog(Form dlg)
+		{
+			dlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
+			var res = dlg.ShowDialog();
+
+			dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
+
+			return res;
+		}
+
 		private bool EditSelectedUserLink()
 		{
 			Debug.Assert(m_Control.HasSelectedUserLink);
 
 			var dlg = new EvidenceBoardEditLinkDlg(m_Trans, m_Control.SelectedUserLink, m_Control.UserLinkTypes);
 
-			if (dlg.ShowDialog() == DialogResult.OK)
+			dlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
+			if (ShowDialog(dlg) == DialogResult.OK)
 			{
 				string prevType = m_Control.SelectedUserLink.Attributes.Type;
 
@@ -846,11 +891,15 @@ namespace EvidenceBoardUIExtension
 					}
 				}
 
+				dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
 				UpdateToolbarButtonStates();
+
 				return true;
 			}
 
 			// else
+			dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
+
 			return false;
 		}
 
@@ -858,7 +907,7 @@ namespace EvidenceBoardUIExtension
 		{
 			m_PrefsDlg.StartPosition = FormStartPosition.CenterParent;
 
-			if (m_PrefsDlg.ShowDialog(this) == DialogResult.OK)
+			if (ShowDialog(m_PrefsDlg) == DialogResult.OK)
 			{
 				UpdateEvidenceBoardPreferences();
 			}
@@ -870,11 +919,6 @@ namespace EvidenceBoardUIExtension
 
 			m_Control.DependencyColor = m_PrefsDlg.DependencyColor;
 			m_Control.ParentConnectionColor = m_PrefsDlg.ParentConnectionColor;
-		}
-
-		private void OnHelp(object sender, EventArgs e)
-		{
-			// TODO
 		}
 
 		private void OnSetBackgroundImage(object sender, EventArgs e)
