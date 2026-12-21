@@ -34,12 +34,10 @@ namespace HTMLContentControl
             m_TypeId = typeId;
             m_HwndParent = hwndParent;
             m_Trans = trans;
-			m_HtmlEditControl = new TDLHtmlEditorControl(m_Trans);
 			m_PrefsDlg = new HTMLPreferencesDlg(m_Trans);
 
-			HelpRequested += (s, e) => OnHelpRequested(this, e);
-			m_PrefsDlg.HelpRequested += (s, e) => OnHelpRequested(s, e);
-			// Other forms are hooked at their creation time
+			HelpRequested += (s, e) => OnHelpRequested(s, e);
+			// Dialogs are hooked at their creation time
 
 			if (s_CoreList.Count > 0)
 				UpdateWatermark(s_CoreList.First().m_PrefsDlg);
@@ -208,6 +206,7 @@ namespace HTMLContentControl
 			m_HtmlEditControl.HtmlNavigation += new MSDN.Html.Editor.HtmlNavigationEventHandler(OnNavigateLink);
 			m_HtmlEditControl.NeedLinkTooltip += new NeedLinkTooltipEventHandler(OnNeedLinkTooltip);
 			m_HtmlEditControl.NeedAttributeValues += new NeedAttributeValuesEventHandler(OnNeedAttributeList);
+			m_HtmlEditControl.HelpRequested += (s, e) => OnHelpRequested(s, e);
 
 			this.Controls.Add(this.m_HtmlEditControl);
 
@@ -258,6 +257,8 @@ namespace HTMLContentControl
 			String curWatermark = m_PrefsDlg.WatermarkPath;
 			bool curEnabled = m_PrefsDlg.WatermarkEnabled;
 
+			m_PrefsDlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
 			if (m_PrefsDlg.ShowDialog(Control.FromHandle(m_HwndParent)) == DialogResult.OK)
 			{
 				if ((m_PrefsDlg.WatermarkPath != curWatermark) ||
@@ -271,6 +272,8 @@ namespace HTMLContentControl
 					UpdateControlPreferences();
 				}
 			}
+
+			m_PrefsDlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
 		}
 
 		private void UpdateWatermark(HTMLPreferencesDlg prefs)
@@ -283,16 +286,48 @@ namespace HTMLContentControl
 
 		private void OnHelpRequested(object sender, HelpEventArgs e)
 		{
-			string helpId = m_TypeId;
-			
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+
 			if (sender is HTMLPreferencesDlg)
 			{
-				helpId = (helpId + "_PREFS");
+				parent.NotifyDoHelp(m_TypeId + "_PREFS");
 			}
-			// else if (sender is ...)
-				
-			var parent = new UIExtension.ParentNotify(m_HwndParent);
-			parent.NotifyDoHelp(helpId);
+			else if (sender is MSDN.Html.Editor.EditHtmlForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_EDITHTML");
+			}
+			else if (sender is MSDN.Html.Editor.EnterHrefForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_INSERTLINK");
+			}
+			else if (sender is MSDN.Html.Editor.EnterImageForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_INSERTIMAGE");
+			}
+			else if (sender is MSDN.Html.Editor.FindReplaceForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_FINDREPLACE");
+			}
+			else if (sender is MSDN.Html.Editor.FontAttributeForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_FONTATTRIB");
+			}
+			else if (sender is MSDN.Html.Editor.TablePropertyForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_TABLE");
+			}
+			else if (sender is MSDN.Html.Editor.TableCellPropertyForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_TABLECELL");
+			}
+			else if (sender is MSDN.Html.Editor.TableRowPropertyForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_TABLEROW");
+			}
+			else
+			{
+				parent.NotifyDoHelp(m_TypeId);
+			}
 
 			e.Handled = true; // Always
 		}

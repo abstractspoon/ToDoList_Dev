@@ -37,6 +37,9 @@ namespace Abstractspoon
 					void set(Drawing::Size size) { s_SizeEditHtmlForm = size; }
 				}
 
+			public:
+				event Windows::Forms::HelpEventHandler^ HelpRequested;
+
 			protected:
 				void SetControlFont(Drawing::Font^ font);
 				void SetTranslator(Translator^ trans);
@@ -68,6 +71,7 @@ namespace Abstractspoon
 
 				void Translate();
 				bool InitialiseClipboardSupport();
+				void OnHelpRequested(Object^ sender, Windows::Forms::HelpEventArgs^ args);
 			};
 		}
 	}
