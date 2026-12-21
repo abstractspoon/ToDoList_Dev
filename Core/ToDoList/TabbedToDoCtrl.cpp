@@ -27,7 +27,6 @@
 #include "..\shared\icon.h"
 #include "..\shared\ScopedTimer.h"
 #include "..\shared\DlgUnits.h"
-#include "..\shared\WinClasses.h"
 
 #include "..\3rdParty\OSVersion.h"
 #include "..\3rdparty\dibdata.h"

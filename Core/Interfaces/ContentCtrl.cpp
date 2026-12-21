@@ -14,7 +14,6 @@
 #include "..\shared\binarydata.h"
 #include "..\shared\tooltipctrlex.h"
 #include "..\shared\dialoghelper.h"
-#include "..\shared\WinClasses.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -377,11 +376,6 @@ BOOL CContentCtrl::InsertTextContent(LPCTSTR szContent, BOOL bAtEnd)
 LPCTSTR CContentCtrl::GetTypeID() const
 {
 	return m_sTypeID;
-}
-
-BOOL CContentCtrl::IsWinForms() const
-{
-	return CWinClasses::IsWinFormsControl(GetSafeHwnd());
 }
 
 BOOL CContentCtrl::IsFormat(const CONTENTFORMAT& cf) const
