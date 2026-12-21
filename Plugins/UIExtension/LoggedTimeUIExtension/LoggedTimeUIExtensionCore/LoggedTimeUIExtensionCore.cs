@@ -280,8 +280,7 @@ namespace LoggedTimeUIExtension
 			m_WorkWeek = new WorkingWeek();
 
 			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
-			m_PrefsDlg.HelpRequested += (s, e) => { OnHelpRequested(s, e); };
-			// Other dialogs hooked at their creation time
+			// Dialogs hooked at their creation time
 
 			CreateMonthYearCombos();
 			CreateToolbar();
@@ -547,13 +546,7 @@ namespace LoggedTimeUIExtension
 												attrib,
 												m_Trans);
 
-			m_TimeLog.ForceShowSelection = true;
-
-			var res = dlg.ShowDialog();
-
-			m_TimeLog.ForceShowSelection = false;
-
-			if (res == DialogResult.OK)
+			if (ShowDialog(dlg, true) == DialogResult.OK)
 			{
 				var taskItem = m_TimeLog.GetTask(dlg.TaskId);
 
@@ -580,6 +573,19 @@ namespace LoggedTimeUIExtension
 			}
 		}
 
+		private DialogResult ShowDialog(Form dlg, bool forceShowSel = false)
+		{
+			m_TimeLog.ForceShowSelection = forceShowSel;
+			dlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
+			var res = dlg.ShowDialog();
+
+			m_TimeLog.ForceShowSelection = false;
+			dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
+
+			return res;
+		}
+
 		private void OnEditLogEntry(object sender, EventArgs e)
 		{
 			if (!m_TimeLog.CanModifySelectedLogEntry)
@@ -594,13 +600,7 @@ namespace LoggedTimeUIExtension
 											 (m_TimeLog.ReadOnly || (taskItem == null) || taskItem.IsLocked),
 											 m_Trans);
 
-			m_TimeLog.ForceShowSelection = true;
-
-			var res = dlg.ShowDialog();
-
-			m_TimeLog.ForceShowSelection = false;
-
-			if (res == DialogResult.OK)
+			if (ShowDialog(dlg) == DialogResult.OK)
 			{
 				if (m_TimeLog.ModifySelectedLogEntry(dlg.Dates, dlg.TimeSpent, dlg.Comment, dlg.FillColor))
 				{
@@ -626,7 +626,7 @@ namespace LoggedTimeUIExtension
 		{
 			m_PrefsDlg.StartPosition = FormStartPosition.CenterParent;
 
-            if (m_PrefsDlg.ShowDialog() == DialogResult.OK)
+            if (ShowDialog(m_PrefsDlg) == DialogResult.OK)
 				UpdateTimeLogPreferences();
 		}
 
@@ -653,19 +653,26 @@ namespace LoggedTimeUIExtension
 		
 		protected void OnHelpRequested(object sender, HelpEventArgs e)
 		{
-			var helpId = m_TypeId;
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
 
 			if (sender is LoggedTimePreferencesDlg)
 			{
-				helpId = (helpId + "_PREFS");
+				parent.NotifyDoHelp(m_TypeId + "_PREFS");
 			}
-// 			else if (sender is ...)
-// 			{
-// 				helpId = (helpId + "...");
-// 			}
+			else if (sender is CreateLoggedEntryDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_NEWENTRY");
+			}
+			else if (sender is EditLoggedEntryDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_EDITENTRY");
+			}
+			else
+			{
+				parent.NotifyDoHelp(m_TypeId);
+			}
 
-			var parent = new UIExtension.ParentNotify(m_HwndParent);
-			e.Handled = parent.NotifyDoHelp(helpId);
+			e.Handled = true; // always
 		}
 
 		private void OnHelp(object sender, EventArgs e)

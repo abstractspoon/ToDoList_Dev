@@ -415,8 +415,7 @@ namespace WeekPlannerUIExtension
 			m_WorkWeek = new WorkingWeek();
 
 			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
-			m_PrefsDlg.HelpRequested += (s, e) => { OnHelpRequested(s, e); };
-			// Other dialogs hooked at their creation time
+			// Dialogs hooked at their creation time
 
 			CreateMonthYearCombos();
 			CreateToolbar();
@@ -708,6 +707,19 @@ namespace WeekPlannerUIExtension
 			EditSelectedTimeBlockSeries();
 		}
 
+		private DialogResult ShowDialog(Form dlg, bool forceShowSel = false)
+		{
+			m_DayView.ForceShowSelection = forceShowSel;
+			dlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
+			var res = dlg.ShowDialog();
+
+			dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
+			m_DayView.ForceShowSelection = false;
+
+			return res;
+		}
+
 		private bool EditSelectedTimeBlockSeries()
 		{
 			if (m_DayView.SelectedAppointment is TaskTimeBlock)
@@ -724,7 +736,7 @@ namespace WeekPlannerUIExtension
 																	series.Attributes, 
 																	m_DefaultTimeBlockEditMask,
 																	m_Trans);
-					if (dlg.ShowDialog() != DialogResult.OK)
+					if (ShowDialog(dlg) != DialogResult.OK)
 						return false;
 
 					m_DefaultTimeBlockEditMask = dlg.EditMask;
@@ -794,13 +806,8 @@ namespace WeekPlannerUIExtension
 														m_SelectedTaskId,
 														attribs,
 														m_Trans);
-			m_DayView.ForceShowSelection = true;
-
-			var res = dlg.ShowDialog();
-
-			m_DayView.ForceShowSelection = false;
-			
-			if (res != DialogResult.OK)
+		
+			if (ShowDialog(dlg, true) != DialogResult.OK)
 				return false;
 
 			m_DefaultNewTimeBlockAttributes = attribs = dlg.Attributes;
@@ -834,7 +841,7 @@ namespace WeekPlannerUIExtension
 		{
 			m_PrefsDlg.StartPosition = FormStartPosition.CenterParent;
 
-            if (m_PrefsDlg.ShowDialog() == DialogResult.OK)
+            if (ShowDialog(m_PrefsDlg) == DialogResult.OK)
 				UpdateDayViewPreferences();
 		}
 
@@ -872,19 +879,26 @@ namespace WeekPlannerUIExtension
 
 		protected void OnHelpRequested(object sender, HelpEventArgs e)
 		{
-			var helpId = m_TypeId;
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
 
 			if (sender is WeekPlannerPreferencesDlg)
 			{
-				helpId = (helpId + "_PREFS");
+				parent.NotifyDoHelp(m_TypeId + "_PREFS");
 			}
-			//	else if (sender is ...)
-			//	{
-			//		helpId = (helpId + "...");
-			//	}
+			else if (sender is WeekPlannerCreateTimeBlockDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_NEWBLOCK");
+			}
+			else if (sender is WeekPlannerEditTimeBlockSeriesDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_EDITBLOCK");
+			}
+			else
+			{
+				parent.NotifyDoHelp(m_TypeId);
+			}
 
-			var parent = new UIExtension.ParentNotify(m_HwndParent);
-			e.Handled = parent.NotifyDoHelp(helpId);
+			e.Handled = true; // Always
 		}
 
 		private void OnHelp(object sender, EventArgs e)

@@ -43,7 +43,7 @@ namespace EisenhowerUIExtension
 			m_Matrices = new EisenhowerMatrices();
 
 			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
-			// Other dialogs hooked at their creation time
+			// Dialogs hooked at their creation time
 
 			InitializeComponent();
 
@@ -568,15 +568,14 @@ namespace EisenhowerUIExtension
 
 		protected void OnHelpRequested(object sender, HelpEventArgs e)
 		{
-			var helpId = m_TypeId;
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
 
 			if (sender is EisenhowerPreferencesDlg)
-			{
-				helpId = (helpId + "_PREFS");
-			}
+				parent.NotifyDoHelp(m_TypeId +"_PREFS");
+			else
+				parent.NotifyDoHelp(m_TypeId);
 
-			var parent = new UIExtension.ParentNotify(m_HwndParent);
-			e.Handled = parent.NotifyDoHelp(helpId);
+			e.Handled = true; // always
 		}
 
 		private void OnHelp(object sender, EventArgs e)

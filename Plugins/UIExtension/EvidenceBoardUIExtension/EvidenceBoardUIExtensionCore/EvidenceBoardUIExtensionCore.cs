@@ -343,19 +343,26 @@ namespace EvidenceBoardUIExtension
 		
 		protected void OnHelpRequested(object sender, HelpEventArgs e)
 		{
-			var helpId = m_TypeId;
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
 
 			if (sender is EvidenceBoardPreferencesDlg)
 			{
-				helpId = (helpId + "_PREFS");
+				parent.NotifyDoHelp(m_TypeId + "_PREFS");
 			}
-// 			else if (sender is ...)
-// 			{
-// 				helpId = (helpId + "...");
-// 			}
+			else if (sender is EvidenceBoardAddLinkDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_NEWLINK");
+			}
+			else if (sender is EvidenceBoardEditLinkDlg)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_EDITLINK");
+			}
+			else
+			{
+				parent.NotifyDoHelp(m_TypeId);
+			}
 
-			var parent = new UIExtension.ParentNotify(m_HwndParent);
-			e.Handled = parent.NotifyDoHelp(helpId);
+			e.Handled = true; // Always
 		}
 
 		private void OnHelp(object sender, EventArgs e)
@@ -371,8 +378,7 @@ namespace EvidenceBoardUIExtension
 			m_PrefsDlg = new EvidenceBoardPreferencesDlg(m_Trans);
 
 			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
-			m_PrefsDlg.HelpRequested += (s, e) => { OnHelpRequested(s, e); };
-			// Other dialogs hooked at their creation time
+			// Dialogs hooked at their creation time
 
 			m_Control = new TDLNodeControl(m_Trans, m_TaskIcons);
 			m_Control.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
@@ -834,7 +840,7 @@ namespace EvidenceBoardUIExtension
 
 					var dlg = new EvidenceBoardAddLinkDlg(m_Trans, m_Control.UserLinkTypes);
 
-					if (dlg.ShowDialog() == DialogResult.OK)
+					if (ShowDialog(dlg) == DialogResult.OK)
 					{
 						var link = m_Control.CreateUserLink(fromId, toId, dlg.LinkAttributes);
 
@@ -853,13 +859,26 @@ namespace EvidenceBoardUIExtension
 			}
 		}
 
+		private DialogResult ShowDialog(Form dlg)
+		{
+			dlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
+			var res = dlg.ShowDialog();
+
+			dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
+
+			return res;
+		}
+
 		private bool EditSelectedUserLink()
 		{
 			Debug.Assert(m_Control.HasSelectedUserLink);
 
 			var dlg = new EvidenceBoardEditLinkDlg(m_Trans, m_Control.SelectedUserLink, m_Control.UserLinkTypes);
 
-			if (dlg.ShowDialog() == DialogResult.OK)
+			dlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
+			if (ShowDialog(dlg) == DialogResult.OK)
 			{
 				string prevType = m_Control.SelectedUserLink.Attributes.Type;
 
@@ -872,11 +891,15 @@ namespace EvidenceBoardUIExtension
 					}
 				}
 
+				dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
 				UpdateToolbarButtonStates();
+
 				return true;
 			}
 
 			// else
+			dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
+
 			return false;
 		}
 
@@ -884,7 +907,7 @@ namespace EvidenceBoardUIExtension
 		{
 			m_PrefsDlg.StartPosition = FormStartPosition.CenterParent;
 
-			if (m_PrefsDlg.ShowDialog(this) == DialogResult.OK)
+			if (ShowDialog(m_PrefsDlg) == DialogResult.OK)
 			{
 				UpdateEvidenceBoardPreferences();
 			}

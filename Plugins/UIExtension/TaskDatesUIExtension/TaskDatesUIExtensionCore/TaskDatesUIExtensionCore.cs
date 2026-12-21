@@ -54,8 +54,7 @@ namespace TaskDatesUIExtension
 			m_PrefsDlg = new TaskDatesPreferencesDlg(trans);
 					
 			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
-			m_PrefsDlg.HelpRequested += (s, e) => { OnHelpRequested(s, e); };
-			// Other dialogs hooked at their creation time
+			// Dialogs hooked at their creation time
 
 			InitializeComponent();
 
@@ -403,6 +402,8 @@ namespace TaskDatesUIExtension
 
 		private void OnPreferences(object sender, EventArgs e)
 		{
+			m_PrefsDlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
 			if (m_PrefsDlg.ShowDialog(m_TaskDatesCtrl.DateAttributeTypes) == DialogResult.OK)
 			{
 				Cursor = Cursors.WaitCursor;
@@ -411,23 +412,20 @@ namespace TaskDatesUIExtension
 
 				Cursor = Cursors.Default;
 			}
+
+			m_PrefsDlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
 		}
 
 		protected void OnHelpRequested(object sender, HelpEventArgs e)
 		{
-			var helpId = m_TypeId;
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
 
 			if (sender is TaskDatesPreferencesDlg)
-			{
-				helpId = (helpId + "_PREFS");
-			}
-// 			else if (sender is ...)
-// 			{
-// 				helpId = (helpId + "...");
-// 			}
+				parent.NotifyDoHelp(m_TypeId + "_PREFS");
+			else
+				parent.NotifyDoHelp(m_TypeId);
 
-			var parent = new UIExtension.ParentNotify(m_HwndParent);
-			e.Handled = parent.NotifyDoHelp(helpId);
+			e.Handled = true; // always
 		}
 
 		private void OnHelp(object sender, EventArgs e)

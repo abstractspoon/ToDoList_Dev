@@ -1030,23 +1030,26 @@ namespace WordCloudUIExtension
 
 		private void OnWordCloudEditIgnoreList(object sender, EventArgs e)
 		{
-			if (EditIgnoreListDlg.DoEdit(m_Trans, m_UserIgnoreFilePath))
-			{
+			var dlg = new EditIgnoreListDlg(m_Trans, m_UserIgnoreFilePath);
+
+			dlg.HelpRequested += (s, h) => OnHelpRequested(s, h);
+
+			if (dlg.ShowDialog() == DialogResult.OK)
 				UpdateBlacklist();
-			}
+
+			dlg.HelpRequested -= (s, h) => OnHelpRequested(s, h);
 		}
 
 		protected void OnHelpRequested(object sender, HelpEventArgs e)
 		{
-			var helpId = m_TypeId;
-
-			// if (sender is ...)
-			// {
-			//	helpId = (helpId + "...");
-			// }
-
 			var parent = new UIExtension.ParentNotify(m_HwndParent);
-			e.Handled = parent.NotifyDoHelp(helpId);
+
+			if (sender is EditIgnoreListDlg)
+				parent.NotifyDoHelp(m_TypeId + "_EDITIGNORE");
+			else
+				parent.NotifyDoHelp(m_TypeId);
+
+			e.Handled = true; // Always
 		}
 
 		private void OnHelp(object sender, EventArgs e)
