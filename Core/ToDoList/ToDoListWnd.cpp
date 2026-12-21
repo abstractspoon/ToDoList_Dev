@@ -1919,6 +1919,10 @@ BOOL CToDoListWnd::ProcessShortcut(MSG* pMsg)
 	if (HandleReservedShortcut(dwShortcut))
 		return TRUE;
 
+	// If it's F1 then let Windows handle it 
+	if (dwShortcut == VK_F1)
+		return FALSE;
+
 	// Try active ToDoCtrl unless App overrides depending on context
 	if (!AppOverridesToDoCtrlProcessing(nCmdID, dwShortcut))
 	{

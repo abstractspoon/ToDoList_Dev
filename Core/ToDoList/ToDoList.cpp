@@ -83,6 +83,10 @@ const LPCTSTR FORUM_URL			= _T("https://www.abstractspoon.com/phpBB/");
 const LPCTSTR DONATE_URL		= _T("https://www.paypal.com/donate/?hosted_button_id=Z3KT3PNZZGHX2"); 
 
 /////////////////////////////////////////////////////////////////////////////
+
+const DWORD APP_HELPID = 0x0000FFFF;
+
+/////////////////////////////////////////////////////////////////////////////
 // The one and only CToDoListApp object
 
 CToDoListApp theApp;
@@ -742,7 +746,7 @@ BOOL CToDoListApp::PreTranslateMessage(MSG* pMsg)
 
 void CToDoListApp::OnHelpWiki() 
 { 
-	DoHelp();
+	DoHelp(APP_HELPID);
 }
 
 void CToDoListApp::WinHelp(DWORD dwData, UINT nCmd) 
@@ -756,7 +760,11 @@ void CToDoListApp::DoHelp(UINT nHelpID)
 	CString sHelpID;
 
 	// nHelpID may already be the address of a literal string
-	if (HIWORD(nHelpID))
+	if (nHelpID == 0)
+	{
+		return; // Unknown request
+	}
+	else if (HIWORD(nHelpID))
 	{
 		sHelpID = (LPCTSTR)nHelpID;
 	}
@@ -766,7 +774,6 @@ void CToDoListApp::DoHelp(UINT nHelpID)
 		
 		switch (nHelpID)
 		{
-			CASE(0) // App itself
 			CASE(IDD_ABOUT_DIALOG)               
 			CASE(IDD_ADDCUSTOMATTRIB_DIALOG)      
 			CASE(IDD_ADDLOGGEDTIME_DIALOG)        
@@ -829,8 +836,11 @@ void CToDoListApp::DoHelp(UINT nHelpID)
 			//	CASE(IDD_WELCOME_PAGE2)               
 			//	CASE(IDD_WELCOME_PAGE3)               
 				
+		case APP_HELPID:
+			break;
+
 		default:
-			ASSERT(0);
+			ASSERT(0); // Unhandled request
 			break;
 		}
 	}
@@ -839,10 +849,10 @@ void CToDoListApp::DoHelp(UINT nHelpID)
 	CIni ini(FileMisc::GetAppFilePath(_T("Resources\\Misc"), _T("Help.ini")));
 	CString sHelpPage = ini.GetString(_T("Help IDs"), sHelpID);
 
-	if (sHelpID.IsEmpty())
+#ifdef _DEBUG
+	if ((nHelpID != APP_HELPID) && sHelpID.IsEmpty())
 		TRACE(_T("CToDoListApp::DoHelp(%d = no help ID)\n"), nHelpID);
 
-#ifdef _DEBUG
 	CString sHelpMsg;
 	sHelpMsg.Format(_T("DoHelp(%s = %s)   Do you want to go here?"), sHelpID, sHelpPage);
 

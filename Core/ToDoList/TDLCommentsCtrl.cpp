@@ -409,10 +409,6 @@ LRESULT CTDLCommentsCtrl::OnCommentsChange(WPARAM wParam, LPARAM lParam)
 
 BOOL CTDLCommentsCtrl::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
-	if (m_ctrlComments.HasFocus() && m_ctrlComments.IsWinForms())
-		return m_ctrlComments.SendMessage(WM_HELP, 0, (LPARAM)lpHelpInfo);
-
-	// else
 	AfxGetApp()->WinHelp(IDD_COMMENTS_CTRL);
 	return TRUE;
 }
