@@ -55,8 +55,6 @@ namespace EvidenceBoardUIExtension
             m_Trans = trans;
 			m_TypeId = typeId;
 
-			TaskItem.MetaDataKey = typeId;
-
 			InitializeComponent();
         }
 
@@ -341,12 +339,40 @@ namespace EvidenceBoardUIExtension
 			m_Control.Focus();
 		}
 
-        // PRIVATE ------------------------------------------------------------------------------
+		// PRIVATE ------------------------------------------------------------------------------
+		
+		protected void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var helpId = m_TypeId;
 
-        private void InitializeComponent()
+			if (sender is EvidenceBoardPreferencesDlg)
+			{
+				helpId = (helpId + "_PREFS");
+			}
+// 			else if (sender is ...)
+// 			{
+// 				helpId = (helpId + "...");
+// 			}
+
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+			e.Handled = parent.NotifyDoHelp(helpId);
+		}
+
+		private void OnHelp(object sender, EventArgs e)
+		{
+			OnHelpRequested(this, new HelpEventArgs(MousePosition));
+		}
+
+		private void InitializeComponent()
         {
-            m_TaskIcons = new UIExtension.TaskIcon(m_HwndParent);
-			m_PrefsDlg = new EvidenceBoardPreferencesDlg(m_HwndParent, (m_TypeId + "_PREFS"), m_Trans);
+			TaskItem.MetaDataKey = m_TypeId;
+
+			m_TaskIcons = new UIExtension.TaskIcon(m_HwndParent);
+			m_PrefsDlg = new EvidenceBoardPreferencesDlg(m_Trans);
+
+			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+			m_PrefsDlg.HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+			// Other dialogs hooked at their creation time
 
 			m_Control = new TDLNodeControl(m_Trans, m_TaskIcons);
 			m_Control.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
@@ -870,11 +896,6 @@ namespace EvidenceBoardUIExtension
 
 			m_Control.DependencyColor = m_PrefsDlg.DependencyColor;
 			m_Control.ParentConnectionColor = m_PrefsDlg.ParentConnectionColor;
-		}
-
-		private void OnHelp(object sender, EventArgs e)
-		{
-			// TODO
 		}
 
 		private void OnSetBackgroundImage(object sender, EventArgs e)

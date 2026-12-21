@@ -276,8 +276,12 @@ namespace LoggedTimeUIExtension
 
 		private void InitializeComponent()
 		{
-			m_PrefsDlg = new LoggedTimePreferencesDlg(m_HwndParent, (m_TypeId + "_PREFS"), m_Trans);
+			m_PrefsDlg = new LoggedTimePreferencesDlg(m_Trans);
 			m_WorkWeek = new WorkingWeek();
+
+			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+			m_PrefsDlg.HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+			// Other dialogs hooked at their creation time
 
 			CreateMonthYearCombos();
 			CreateToolbar();
@@ -646,12 +650,27 @@ namespace LoggedTimeUIExtension
             m_TimeLog.LunchStart.Set(m_WorkWeek.WorkDay().StartOfLunchInHours());
             m_TimeLog.LunchEnd.Set(m_WorkWeek.WorkDay().EndOfLunchInHours());
 		}
+		
+		protected void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var helpId = m_TypeId;
+
+			if (sender is LoggedTimePreferencesDlg)
+			{
+				helpId = (helpId + "_PREFS");
+			}
+// 			else if (sender is ...)
+// 			{
+// 				helpId = (helpId + "...");
+// 			}
+
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+			e.Handled = parent.NotifyDoHelp(helpId);
+		}
 
 		private void OnHelp(object sender, EventArgs e)
 		{
-            UIExtension.ParentNotify notify = new UIExtension.ParentNotify(m_HwndParent);
-
-            notify.NotifyDoHelp(m_TypeId);
+			OnHelpRequested(this, new HelpEventArgs(MousePosition));
 		}
 
 		private void CreateMonthYearCombos()

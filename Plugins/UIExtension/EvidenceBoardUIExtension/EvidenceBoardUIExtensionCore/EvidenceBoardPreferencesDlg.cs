@@ -25,15 +25,11 @@ namespace EvidenceBoardUIExtension
 		// ------------------------------------------------------------------------
 
 		public EvidenceBoardPreferencesDlg() // for designer
-			:
-			base(IntPtr.Zero, string.Empty)
         {
 			InitializeComponent();
 		}
 
-		public EvidenceBoardPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
-			:
-			base(hwndHelpNotify, helpId)
+		public EvidenceBoardPreferencesDlg(Translator trans)
         {
 			m_Trans = trans;
 

@@ -42,15 +42,11 @@ namespace WeekPlannerUIExtension
 		// ------------------------------------------------------------------------
 
 		public WeekPlannerPreferencesDlg() // for designer
-			:
-			base(IntPtr.Zero, string.Empty)
         {
 			InitializeComponent();
 		}
 
-		public WeekPlannerPreferencesDlg(IntPtr hwndHelpNotify, String helpId, Translator trans)
-			:
-			base(hwndHelpNotify, helpId)
+		public WeekPlannerPreferencesDlg(Translator trans)
         {
 			m_Trans = trans;
 			

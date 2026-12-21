@@ -193,7 +193,6 @@ protected:
 	afx_msg BOOL OnEraseBkgnd(CDC* pDC);
 	afx_msg void OnListGroupBySelChanged();
 	afx_msg void OnListOptionsCheckChanged();
-	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
 
 	afx_msg LRESULT OnDropObject(WPARAM wParam, LPARAM lParam);
 	afx_msg LRESULT OnCanDropObject(WPARAM wParam, LPARAM lParam);

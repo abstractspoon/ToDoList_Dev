@@ -15,7 +15,7 @@ namespace EisenhowerUIExtension
 {
 	public partial class EisenhowerUIExtensionCore : UserControl, IUIExtension
 	{
-		private string m_TypeID;
+		private string m_TypeId;
 		private string m_UiName;
 		private IntPtr m_HwndParent;
 		private Translator m_Trans;
@@ -33,6 +33,18 @@ namespace EisenhowerUIExtension
 
 		public EisenhowerUIExtensionCore(string typeID, string uiName, IntPtr parentHandle, Translator trans)
 		{
+			m_TypeId = typeID;
+			m_UiName = uiName;
+			m_Trans = trans;
+			m_HwndParent = parentHandle;
+
+			m_TaskIcons = new UIExtension.TaskIcon(parentHandle);
+			m_Data = new EisenhowerData(trans);
+			m_Matrices = new EisenhowerMatrices();
+
+			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
+			// Other dialogs hooked at their creation time
+
 			InitializeComponent();
 
 			// Fixup the control positions under high DPI
@@ -53,15 +65,6 @@ namespace EisenhowerUIExtension
 				m_Toolbar.ImageScalingSize = new Size(imageSize, imageSize);
 				m_Toolbar.Height = (imageSize + 7); // MFC
 			}
-
-			m_TypeID = typeID;
-			m_UiName = uiName;
-			m_Trans = trans;
-			m_HwndParent = parentHandle;
-
-			m_TaskIcons = new UIExtension.TaskIcon(parentHandle);
-			m_Data = new EisenhowerData(trans);
-			m_Matrices = new EisenhowerMatrices();
 
 			m_TBRenderer = new UIThemeToolbarRenderer();
 			m_Toolbar.Renderer = m_TBRenderer;
@@ -540,7 +543,9 @@ namespace EisenhowerUIExtension
 		{
 			var prevSelMatrix = SelectedMatrix;
 
-			var dlg = new EisenhowerPreferencesDlg(m_HwndParent, (m_TypeID + "_PREFS"), m_Trans, m_Data.Variables, m_Matrices);
+			var dlg = new EisenhowerPreferencesDlg(m_Trans, m_Data.Variables, m_Matrices);
+
+			dlg.HelpRequested += (s, h) => { OnHelpRequested(s, h); };
 
 			if (dlg.ShowDialog() == DialogResult.OK)
 			{
@@ -557,12 +562,26 @@ namespace EisenhowerUIExtension
 				m_MatrixCombo.SelectedMatrix = newSelMatrix;
 				EnableMatrixComboEvents(false);
 			}
+
+			dlg.HelpRequested -= (s, h) => { OnHelpRequested(s, h); };
+		}
+
+		protected void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var helpId = m_TypeId;
+
+			if (sender is EisenhowerPreferencesDlg)
+			{
+				helpId = (helpId + "_PREFS");
+			}
+
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+			e.Handled = parent.NotifyDoHelp(helpId);
 		}
 
 		private void OnHelp(object sender, EventArgs e)
 		{
-			var notify = new UIExtension.ParentNotify(m_HwndParent);
-			notify.NotifyDoHelp(m_TypeID);
+			OnHelpRequested(this, new HelpEventArgs(MousePosition));
 		}
 	}
 

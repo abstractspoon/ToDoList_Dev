@@ -19,6 +19,12 @@ namespace SampleUIExtension
         public SampleUIExtensionCore()
         {
             InitializeComponent();
+			
+			//HelpRequested += (s, e) =>
+			//{
+			//	var parent = new UIExtension.ParentNotify(m_HwndParent);
+			//	e.Handled = parent.NotifyDoHelp(m_TypeId);
+			//};
         }
 
         // IUIExtension ------------------------------------------------------------------
