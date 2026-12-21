@@ -43,6 +43,7 @@ namespace SpreadsheetContentControl
 
 		public event EventHandler ContentChanged;
 		public new event EventHandler LostFocus; // replaces base class event
+		public new event HelpEventHandler HelpRequested; // replaces base class event
 
 		public event NeedLinkTooltipEventHandler NeedLinkTooltip;
 		public event NeedAttributeValuesEventHandler NeedAttributeValues;
@@ -1227,6 +1228,9 @@ namespace SpreadsheetContentControl
 			dialog.Icon = SpreadsheetContentControl.Resource.Spreadsheet;
 			dialog.ShowIcon = true;
 
+			// F1 support
+			dialog.HelpRequested += (s, e) => HelpRequested?.Invoke(s, e);
+
 			// Per dialog customisations
 // 			if (dialog is ...))
 // 			{
@@ -1238,7 +1242,12 @@ namespace SpreadsheetContentControl
 
 			Win32.ActivateApp(Handle);
 
-			return base.ShowDialog(dialog);
+			var res = base.ShowDialog(dialog);
+
+			// Unhook F1 support
+			dialog.HelpRequested -= (s, e) => HelpRequested?.Invoke(s, e);
+
+			return res;
 		}
 
 		protected override DialogResult ShowDialog(CommonDialog dialog)

@@ -37,6 +37,7 @@ namespace SpreadsheetContentControl
 			m_EditorControl.ContentChanged += new System.EventHandler(OnContentChanged);
             m_EditorControl.LostFocus += new System.EventHandler(OnGridControlLostFocus);
 			m_EditorControl.LinkNavigation += new EventHandler<TDLGridEditorControl.LinkEventArgs>(OnGridControlLinkNavigation);
+			m_EditorControl.HelpRequested += (s, e) => OnHelpRequested(s, e);
 
 			m_EditorControl.NeedLinkTooltip += new NeedLinkTooltipEventHandler(OnNeedLinkTooltip);
 			m_EditorControl.NeedAttributeValues += new NeedAttributeValuesEventHandler(OnNeedAttributeList);
@@ -128,7 +129,35 @@ namespace SpreadsheetContentControl
 		protected void OnHelpRequested(object sender, HelpEventArgs e)
 		{
 			var parent = new UIExtension.ParentNotify(m_HwndParent);
-			parent.NotifyDoHelp(m_TypeId);
+
+			if (sender is unvell.ReoGrid.Editor.HeaderPropertyDialog)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_HEADERPROPS");
+			}
+			else if (sender is unvell.ReoGrid.Editor.DefineNamedRangeDialog)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_DEFINERANGE");
+			}
+			else if (sender is unvell.ReoGrid.Editor.NamedRangeManageForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_MANAGERANGE");
+			}
+			else if (sender is unvell.ReoGrid.PropertyPages.PropertyForm)
+			{
+				parent.NotifyDoHelp(m_TypeId + "_FORMATCELL");
+			}
+// 			else if (sender is unvell.ReoGrid.Editor.)
+// 			{
+// 				parent.NotifyDoHelp(m_TypeId + "_");
+// 			}
+// 			else if (sender is unvell.ReoGrid.Editor)
+// 			{
+// 				parent.NotifyDoHelp(m_TypeId + "_");
+// 			}
+			else
+			{
+				parent.NotifyDoHelp(m_TypeId);
+			}
 
 			e.Handled = true; // Always
 		}
