@@ -17,7 +17,7 @@ namespace HTMLContentControl
     {
         private IntPtr m_HwndParent;
         private Translator m_Trans;
-        private String m_TypeID;
+        private String m_TypeId;
 
 		private TDLHtmlEditorControl m_HtmlEditControl;
 		private HTMLPreferencesDlg m_PrefsDlg;
@@ -31,7 +31,7 @@ namespace HTMLContentControl
 
         public HTMLContentControlCore(String typeId, IntPtr hwndParent, Translator trans)
         {
-            m_TypeID = typeId;
+            m_TypeId = typeId;
             m_HwndParent = hwndParent;
             m_Trans = trans;
 			m_HtmlEditControl = new TDLHtmlEditorControl(m_Trans);
@@ -86,22 +86,6 @@ namespace HTMLContentControl
         {
 			return m_HtmlEditControl.ProcessMessage(hwnd, message, wParam, lParam, time, xPos, yPos);
         }
-
-		private void OnHelpRequested(object sender, HelpEventArgs e)
-		{
-			string helpId = m_TypeID;
-			
-			if (sender is HTMLPreferencesDlg)
-			{
-				helpId = (helpId + "_PREFS");
-			}
-			// else if (sender is ...)
-				
-			var parent = new UIExtension.ParentNotify(m_HwndParent);
-			parent.NotifyDoHelp(helpId);
-
-			e.Handled = true; // Always
-		}
 		
 		public bool DoIdleProcessing()
 		{
@@ -297,11 +281,25 @@ namespace HTMLContentControl
 			UpdateControlPreferences();
 		}
 
+		private void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			string helpId = m_TypeId;
+			
+			if (sender is HTMLPreferencesDlg)
+			{
+				helpId = (helpId + "_PREFS");
+			}
+			// else if (sender is ...)
+				
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+			parent.NotifyDoHelp(helpId);
+
+			e.Handled = true; // Always
+		}
+
 		private void OnShowHelp(object sender, EventArgs e)
 		{
-			UIExtension.ParentNotify notify = new UIExtension.ParentNotify(m_HwndParent);
-
-			notify.NotifyDoHelp(m_TypeID);
+			OnHelpRequested(this, new HelpEventArgs(MousePosition));
 		}
 
 		private void OnInputTextChanged(object sender, EventArgs e)

@@ -17,13 +17,13 @@ namespace SpreadsheetContentControl
         private IntPtr m_HwndParent;
         private TDLGridEditorControl m_EditorControl;
 		private Translator m_Trans;
-		private String m_TypeID;
+		private String m_TypeId;
 
 		// --------------------------------------------------------------------
 
 		public SpreadsheetContentControlCore(String typeId, IntPtr hwndParent, Translator trans)
         {
-			m_TypeID = typeId;
+			m_TypeId = typeId;
 			m_HwndParent = hwndParent;
 			m_Trans = trans;
 
@@ -125,6 +125,14 @@ namespace SpreadsheetContentControl
 
 		// --------------------------------------------------------------------
 
+		protected void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new UIExtension.ParentNotify(m_HwndParent);
+			parent.NotifyDoHelp(m_TypeId);
+
+			e.Handled = true; // Always
+		}
+
 		protected override void OnResize(System.EventArgs e)
         {
             base.OnResize(e);
@@ -141,6 +149,8 @@ namespace SpreadsheetContentControl
             //this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.ClientSize = new System.Drawing.Size(603, 716);
             this.Name = "SpreadsheetContentControlCore";
+
+			HelpRequested += (s, e) => { OnHelpRequested(s, e); };
 
 			m_EditorControl = new TDLGridEditorControl(m_Trans);
 			m_EditorControl.Bounds = this.ClientRectangle;
