@@ -25,9 +25,6 @@ const UINT WM_CALENDAR_SELCHANGE			= ::RegisterWindowMessage(_T("WM_CALENDAR_SEL
 // WPARAM = Drag Mode, LPARAM = Task ID
 const UINT WM_CALENDAR_DRAGCHANGE			= ::RegisterWindowMessage(_T("WM_CALENDAR_DRAGCHANGE"));
 
-// WPARAM = , LPARAM = 
-const UINT WM_CALENDAR_PREFSHELP			= ::RegisterWindowMessage(_T("WM_CALENDAR_PREFSHELP"));
-
 // WPARAM = LPCTSTR (Task Icon), LPARAM = int* (imageIndex), return HIMAGELIST
 const UINT WM_CALENDAR_GETTASKICON			= ::RegisterWindowMessage(_T("WM_CALENDAR_GETTASKICON"));
 

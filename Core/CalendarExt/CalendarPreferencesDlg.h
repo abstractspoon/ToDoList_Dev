@@ -21,9 +21,8 @@ class IPreferences;
 
 class CCalendarPreferencesPage : public CPreferencesPageBase
 {
-// Construction
 public:
-	CCalendarPreferencesPage();   // standard constructor
+	CCalendarPreferencesPage();
 
 	BOOL GetShowMiniCalendar() const { return m_bShowMiniCalendar; }
 	BOOL GetAdjustTaskHeights() const { return m_bAdjustTaskHeights; }
@@ -56,9 +55,6 @@ public:
 	void SetThemeBkgndColors(COLORREF crLight, COLORREF crDark);
 
 protected:
-// Dialog Data
-	//{{AFX_DATA(CCalendarPreferencesPage)
-	enum { IDD = IDD_PREFERENCES_PAGE };
 	BOOL	m_bShowDueDates;
 	BOOL	m_bShowMiniCalendar;
 	BOOL	m_bShowStartDates;
@@ -69,7 +65,6 @@ protected:
 	BOOL	m_bShowDoneDates;
 	BOOL	m_bShowActiveToday;
 	BOOL	m_bTreatOverdueAsDueToday;
-	//}}AFX_DATA
 	int		m_nCalcMissingStartDates;
 	int		m_nCalcMissingDueDates;
 	BOOL	m_bHideParentTasks;
@@ -85,21 +80,13 @@ protected:
 	TDC_ATTRIBUTE m_nHeatMapAttrib;
 	COLORREF m_crThemeBkgnd;
 	
-// Overrides
-	// ClassWizard generated virtual function overrides
-	//{{AFX_VIRTUAL(CCalendarPreferencesPage)
-	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
-	//}}AFX_VIRTUAL
 
-// Implementation
 protected:
 
-	// Generated message map functions
-	//{{AFX_MSG(CCalendarPreferencesPage)
 	afx_msg void OnOptionChanged();
-	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 
 protected:
@@ -152,16 +139,8 @@ protected:
 	virtual BOOL OnInitDialog();
 	virtual void DoHelp();
 
-// Implementation
 protected:
-	// Generated message map functions
-	//{{AFX_MSG(CCalendarPreferencesDlg)
-	//}}AFX_MSG
-
 	DECLARE_MESSAGE_MAP()
 };
-
-//{{AFX_INSERT_LOCATION}}
-// Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 
 #endif // !defined(AFX_CALENDARPREFERENCESDLG_H__4BEDF571_7002_4C0D_B355_1334515CA1F9__INCLUDED_)
