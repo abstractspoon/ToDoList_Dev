@@ -24,11 +24,10 @@ const COLORREF DEF_DEFAULTCOLOR			= RGB(70, 135, 245);
 /////////////////////////////////////////////////////////////////////////////
 // CGanttPreferencesPage dialog
 
-CGanttPreferencesPage::CGanttPreferencesPage(CWnd* /*pParent*/ /*=NULL*/)
-	: CPreferencesPageBase(IDD_PREFERENCES_PAGE)
+CGanttPreferencesPage::CGanttPreferencesPage(CWnd* /*pParent*/)
+	: 
+	CPreferencesPageBase(IDD_PREFERENCES_PAGE)
 {
-	//{{AFX_DATA_INIT(CGanttPreferencesPage)
-	//}}AFX_DATA_INIT
 	m_crParent = DEF_PARENTCOLOR;
 	m_crDefault = DEF_DEFAULTCOLOR;
 	m_nParentColoring = 0;
@@ -40,7 +39,6 @@ void CGanttPreferencesPage::DoDataExchange(CDataExchange* pDX)
 {
 	CPropertyPage::DoDataExchange(pDX);
 
-	//{{AFX_DATA_MAP(CGanttPreferencesPage)
 	DDX_Check(pDX, IDC_DISPLAYALLOCTO, m_bDisplayTrailingAllocTo);
 	DDX_Check(pDX, IDC_DISPLAYTASKTITLE, m_bDisplayTrailingTaskTitle);
 	DDX_Check(pDX, IDC_AUTOSCROLLSELECTION, m_bAutoScrollSelection);
@@ -54,7 +52,6 @@ void CGanttPreferencesPage::DoDataExchange(CDataExchange* pDX)
 	DDX_Check(pDX, IDC_DISPLAYPROGRESS, m_bDisplayProgressInBar);
 	DDX_Check(pDX, IDC_DECADESAREONEBASED, m_bDecadesAreOneBased);
 	DDX_Check(pDX, IDC_DISPLAYPARENTSASROLLUPS, m_bDisplayParentsAsRollups);
-	//}}AFX_DATA_MAP
 	DDX_Control(pDX, IDC_SETPARENTCOLOR, m_btParentColor);
 	DDX_Control(pDX, IDC_SETDEFAULTCOLOR, m_btDefaultColor);
 	DDX_Control(pDX, IDC_COLUMNVISIBILITY, m_lbColumnVisibility);
@@ -62,7 +59,6 @@ void CGanttPreferencesPage::DoDataExchange(CDataExchange* pDX)
 
 
 BEGIN_MESSAGE_MAP(CGanttPreferencesPage, CPreferencesPageBase)
-	//{{AFX_MSG_MAP(CGanttPreferencesPage)
 	ON_BN_CLICKED(IDC_DEFAULTCOLOR, OnDefaultcolor)
 	ON_BN_CLICKED(IDC_SETDEFAULTCOLOR, OnSetDefaultcolor)
 	ON_BN_CLICKED(IDC_DEFAULTPARENTCOLORS, OnChangeParentColoring)
@@ -71,11 +67,9 @@ BEGIN_MESSAGE_MAP(CGanttPreferencesPage, CPreferencesPageBase)
 	ON_BN_CLICKED(IDC_SETPARENTCOLOR, OnSetParentColor)
 	ON_BN_CLICKED(IDC_SPECIFYPARENTCOLOR, OnChangeParentColoring)
 	ON_BN_CLICKED(IDC_CALCULATEPARENTDATES, OnCalculateParentDates)
-	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
-/////////////////////////////////////////////////////////////////////////////
-// CGanttPreferencesPage message handlers
+// ---------------------------------------------------------------
 
 COLORREF CGanttPreferencesPage::GetDefaultColor() const 
 { 
@@ -118,8 +112,7 @@ BOOL CGanttPreferencesPage::OnInitDialog()
 	GetDlgItem(IDC_MILESTONETAG)->EnableWindow(m_bUseTagForMilestone);
 	GetDlgItem(IDC_DISPLAYPARENTSASROLLUPS)->EnableWindow(m_bAutoCalcParentDates);
 
-	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return TRUE;
 }
 
 void CGanttPreferencesPage::OnChangeParentColoring() 
@@ -249,23 +242,17 @@ CGanttPreferencesDlg::CGanttPreferencesDlg(CWnd* pParent /*=NULL*/)
 	: 
 	CPreferencesDlgBase(IDD_PREFERENCES_DIALOG, IDC_PPHOST, IDR_GANTTCHART, IDI_HELP_BUTTON, pParent)
 {
-	//{{AFX_DATA_INIT(CGanttPreferencesDlg)
-	//}}AFX_DATA_INIT
-
 	m_ppHost.AddPage(&m_page);
 }
 
 BEGIN_MESSAGE_MAP(CGanttPreferencesDlg, CPreferencesDlgBase)
-	//{{AFX_MSG_MAP(CGanttPreferencesPage)
-	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
 BOOL CGanttPreferencesDlg::OnInitDialog() 
 {
 	CPreferencesDlgBase::OnInitDialog();
 
-	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return TRUE;
 }
 
 void CGanttPreferencesDlg::DoHelp()
@@ -273,6 +260,6 @@ void CGanttPreferencesDlg::DoHelp()
 	ASSERT(m_pParentWnd);
 	
 	if (m_pParentWnd)
-		m_pParentWnd->SendMessage(WM_GTLC_PREFSHELP);
+		m_pParentWnd->SendMessage(WM_GTLC_DLGHELP, 0, IDD_PREFERENCES_DIALOG);
 }
 

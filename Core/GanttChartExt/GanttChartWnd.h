@@ -124,7 +124,7 @@ protected:
 	afx_msg LRESULT OnGanttNotifySortChange(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnGanttNotifyZoomChange(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnGanttDependencyDlgClose(WPARAM wp, LPARAM lp);
-	afx_msg LRESULT OnGanttPrefsHelp(WPARAM wp, LPARAM lp);
+	afx_msg LRESULT OnGanttDlgHelp(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnGanttGetTaskIcon(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnGanttEditTaskIcon(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnGanttMoveTask(WPARAM wp, LPARAM lp);

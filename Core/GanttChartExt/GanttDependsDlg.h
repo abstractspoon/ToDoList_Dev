@@ -79,6 +79,8 @@ protected:
 
 protected:
 	afx_msg void OnDestroy();
+	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
+
 	DECLARE_MESSAGE_MAP()
 
 protected:

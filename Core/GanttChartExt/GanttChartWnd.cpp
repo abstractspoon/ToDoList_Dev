@@ -102,7 +102,7 @@ BEGIN_MESSAGE_MAP(CGanttChartWnd, CDialog)
 	ON_REGISTERED_MESSAGE(WM_GTLC_COMPLETIONCHANGE, OnGanttNotifyCompletionChange)
 	ON_REGISTERED_MESSAGE(WM_GTLC_NOTIFYSORT, OnGanttNotifySortChange)
 	ON_REGISTERED_MESSAGE(WM_GTLC_NOTIFYZOOM, OnGanttNotifyZoomChange)
-	ON_REGISTERED_MESSAGE(WM_GTLC_PREFSHELP, OnGanttPrefsHelp)
+	ON_REGISTERED_MESSAGE(WM_GTLC_DLGHELP, OnGanttDlgHelp)
 	ON_REGISTERED_MESSAGE(WM_GTLC_GETTASKICON, OnGanttGetTaskIcon)
 	ON_REGISTERED_MESSAGE(WM_GTLC_EDITTASKICON, OnGanttEditTaskIcon)
 	ON_REGISTERED_MESSAGE(WM_GTLC_MOVETASK, OnGanttMoveTask)
@@ -133,10 +133,25 @@ BOOL CGanttChartWnd::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
 	return TRUE;
 }
 
-LRESULT CGanttChartWnd::OnGanttPrefsHelp(WPARAM /*wp*/, LPARAM /*lp*/)
+LRESULT CGanttChartWnd::OnGanttDlgHelp(WPARAM wp, LPARAM lp)
 {
 	CString sHelpID(GetTypeID());
-	sHelpID += _T("_PREFS");
+
+	switch (lp)
+	{
+	case IDD_PREFERENCES_DIALOG:
+		sHelpID += _T("_PREFS");
+		break;
+
+	case IDD_DEPENDS_DIALOG:
+		switch (wp)
+		{
+		case GCDDM_ADD:		sHelpID += _T("_NEWDEPEND");	break;
+		case GCDDM_EDIT:	sHelpID += _T("_EDITDEPEND");	break;
+		case GCDDM_DELETE:	sHelpID += _T("_DELETEDEPEND"); break;
+		}
+		break;
+	}
 	
 	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
 	return 0L;

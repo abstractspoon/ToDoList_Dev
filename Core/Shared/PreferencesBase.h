@@ -5,6 +5,8 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
+/////////////////////////////////////////////////////////////////////////////
+
 #include "scrollingpropertypagehost.h"
 #include "dialoghelper.h"
 #include "winhelpbutton.h"
@@ -34,7 +36,6 @@ class CPreferencesPageBase : public CPropertyPage, protected CDialogHelper
 {
 	DECLARE_DYNAMIC(CPreferencesPageBase);
 
-	// Construction
 public:
 	CPreferencesPageBase(UINT nDlgTemplateID);
 	virtual ~CPreferencesPageBase();
@@ -86,7 +87,6 @@ class CPreferencesDlgBase : public CDialog, protected CDialogHelper
 {
 	DECLARE_DYNAMIC(CPreferencesDlgBase);
 
-	// Construction
 public:
 	CPreferencesDlgBase(UINT nDlgTemplateID, 
 						UINT nPPHostFrameCtrlID,
@@ -153,8 +153,5 @@ protected:
 	CPreferencesPageBase* GetActivePage() { return (CPreferencesPageBase*)m_ppHost.GetActivePage(); }
 	int FindPage(CPreferencesPageBase* pPage) { return m_ppHost.FindPage(pPage); }
 };
-
-//{{AFX_INSERT_LOCATION}}
-// Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 
 #endif // !defined(AFX_PREFERENCESBASE_H__19D0237F_28DC_4B45_9762_DF9B4F7D8492__INCLUDED_)

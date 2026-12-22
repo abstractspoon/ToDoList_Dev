@@ -89,6 +89,7 @@ void CGanttDependsDlg::DoDataExchange(CDataExchange* pDX)
 
 BEGIN_MESSAGE_MAP(CGanttDependsDlg, CDialog)
 	ON_WM_DESTROY()
+	ON_WM_HELPINFO()
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -364,6 +365,18 @@ BOOL CGanttDependsDlg::OnInitDialog()
 	UpdatePrompt();
 
 	CDependsDlgHookMgr::Initialise(this);
+
+	return TRUE;
+}
+
+BOOL CGanttDependsDlg::OnHelpInfo(HELPINFO* /*pHelpInfo*/)
+{
+	CWnd* pOwner = GetOwner();
+
+	if (pOwner)
+		pOwner->SendMessage(WM_GTLC_DLGHELP, m_nMode, IDD_DEPENDS_DIALOG);
+	else
+		ASSERT(0);
 
 	return TRUE;
 }

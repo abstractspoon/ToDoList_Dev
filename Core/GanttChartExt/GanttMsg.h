@@ -23,8 +23,8 @@ const UINT WM_GTLC_NOTIFYZOOM				= ::RegisterWindowMessage(_T("WM_GTLC_NOTIFYZOO
 // WPARAM = , LPARAM = 
 const UINT WM_GTLC_NOTIFYSORT				= ::RegisterWindowMessage(_T("WM_GTLC_NOTIFYSORT"));
 
-// WPARAM = , LPARAM = 
-const UINT WM_GTLC_PREFSHELP				= ::RegisterWindowMessage(_T("WM_GTLC_PREFSHELP"));
+// WPARAM = GCDD_MODE, LPARAM = Dialog Template ID
+const UINT WM_GTLC_DLGHELP					= ::RegisterWindowMessage(_T("WM_GTLC_DLGHELP"));
 
 // WPARAM = LPCTSTR (Task Icon), LPARAM = int* (imageIndex), return HIMAGELIST
 const UINT WM_GTLC_GETTASKICON				= ::RegisterWindowMessage(_T("WM_GTLC_GETTASKICON"));
