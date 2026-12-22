@@ -115,7 +115,7 @@ protected:
 
 protected:
 	virtual BOOL OnInitDialog();
-	virtual void DoHelp();
+	virtual void DoHelp() { SendHelpToParent(FALSE); }
 
 // Implementation
 protected:

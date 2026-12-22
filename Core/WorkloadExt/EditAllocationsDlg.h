@@ -4,8 +4,7 @@
 #if _MSC_VER > 1000
 #pragma once
 #endif // _MSC_VER > 1000
-// EditAllocationsDlg.h : header file
-//
+
 /////////////////////////////////////////////////////////////////////////////
 
 #include "EditAllocationsListCtrl.h"
@@ -13,12 +12,11 @@
 #include "..\shared\Icon.h"
 
 /////////////////////////////////////////////////////////////////////////////
-// CEditAllocationsDlg dialog
 
 class CEditAllocationsDlg : public CDialog
 {
 public:
-	CEditAllocationsDlg(const WORKLOADITEM& wi, const CStringArray& aAllocTo, LPCTSTR szAllocTo, CWnd* pParent = NULL);   // standard constructor
+	CEditAllocationsDlg(const WORKLOADITEM& wi, const CStringArray& aAllocTo, LPCTSTR szAllocTo, CWnd* pParent = NULL);
 
 	const WORKLOADITEM& GetAllocations() const;
 
@@ -29,10 +27,11 @@ protected:
 	CIcon m_icon;
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
 
 protected:
+	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
 	DECLARE_MESSAGE_MAP()
 };
 

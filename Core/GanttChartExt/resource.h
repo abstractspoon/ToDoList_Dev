@@ -44,7 +44,7 @@
 #define IDC_DEFAULTCOLOR                16006
 #define IDC_DATESGROUP                  16007
 #define IDC_COLORSGROUP                 16008
-#define IDD_CREATEDEPENDS_DIALOG        16008
+#define IDD_DEPENDS_DIALOG              16008
 #define IDC_NONWORKINGHOURSCOLOR        16009
 #define IDB_CHECKBOXES                  16010
 #define IDC_CALCULATEMISSINGSTARTDATE   16012

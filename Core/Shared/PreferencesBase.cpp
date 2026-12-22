@@ -690,13 +690,52 @@ void CPreferencesDlgBase::OnClickHelpButton()
 
 void CPreferencesDlgBase::DoHelp()
 {
-	const CPreferencesPageBase* pPage = GetActivePage();
-	ASSERT(pPage);
-	
-	if (pPage && pPage->IsKindOf(RUNTIME_CLASS(CPreferencesPageBase)))
-		AfxGetApp()->WinHelp(pPage->GetHelpID());
-	else
-		AfxGetApp()->WinHelp(m_nDlgTemplateID);
+	// Default implementation
+	SendWinHelp(TRUE);
+}
+
+void CPreferencesDlgBase::SendWinHelp(BOOL bActivePage)
+{
+	if (bActivePage)
+	{
+		const CPreferencesPageBase* pPage = GetActivePage();
+		ASSERT(pPage);
+
+		if (pPage && pPage->IsKindOf(RUNTIME_CLASS(CPreferencesPageBase)))
+		{
+			AfxGetApp()->WinHelp(pPage->GetHelpID()); // page dialog template ID
+			return;
+		}
+	}
+
+	// all else
+	AfxGetApp()->WinHelp(m_nDlgTemplateID);
+}
+
+void CPreferencesDlgBase::SendHelpToParent(BOOL bActivePage)
+{
+	ASSERT(m_pParentWnd);
+
+	HELPINFO hi = { sizeof(HELPINFO), 0 };
+
+	hi.dwContextId = HELPINFO_WINDOW;
+	hi.hItemHandle = *this;
+	hi.iCtrlId = m_nDlgTemplateID;
+	::GetCursorPos(&hi.MousePos);
+
+	if (bActivePage)
+	{
+		const CPreferencesPageBase* pPage = GetActivePage();
+		ASSERT(pPage);
+
+		if (pPage && pPage->IsKindOf(RUNTIME_CLASS(CPreferencesPageBase)))
+		{
+			hi.hItemHandle = *pPage;
+			hi.iCtrlId = pPage->GetHelpID(); // page dialog template ID
+		}
+	}
+
+	m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)&hi);
 }
 
 void CPreferencesDlgBase::InvalidateActivePage(BOOL bErase)

@@ -11,9 +11,6 @@
 
 /////////////////////////////////////////////////////////////////////////////
 
-// WPARAM = , LPARAM = 
-const UINT WM_WLC_PREFSHELP				= ::RegisterWindowMessage(_T("WM_WLC_PREFSHELP"));
-
 // WPARAM = LPCTSTR (Task Icon), LPARAM = int* (imageIndex), return HIMAGELIST
 const UINT WM_WLC_GETTASKICON			= ::RegisterWindowMessage(_T("WM_WLC_GETTASKICON"));
 

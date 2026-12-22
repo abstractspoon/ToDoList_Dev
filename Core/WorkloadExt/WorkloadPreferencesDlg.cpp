@@ -4,7 +4,6 @@
 #include "stdafx.h"
 #include "resource.h"
 #include "WorkloadPreferencesDlg.h"
-#include "WorkloadMsg.h"
 #include "Workloadstatic.h"
 
 #include "..\shared\dialoghelper.h"
@@ -231,8 +230,6 @@ void CWorkloadPreferencesPage::OnEnableOverlapColor()
 /////////////////////////////////////////////////////////////////////////////
 // CWorkloadPreferencesDlg dialog
 
-const UINT IDC_HELPBUTTON = 1001;
-
 CWorkloadPreferencesDlg::CWorkloadPreferencesDlg(CWnd* pParent /*=NULL*/)
 	: 
 	CPreferencesDlgBase(IDD_PREFERENCES_DIALOG, IDC_PPHOST, IDR_WORKLOAD, IDI_HELP_BUTTON, pParent)
@@ -248,12 +245,4 @@ BOOL CWorkloadPreferencesDlg::OnInitDialog()
 	CPreferencesDlgBase::OnInitDialog();
 
 	return TRUE;
-}
-
-void CWorkloadPreferencesDlg::DoHelp()
-{
-	ASSERT(m_pParentWnd);
-	
-	if (m_pParentWnd)
-		m_pParentWnd->SendMessage(WM_WLC_PREFSHELP);
 }

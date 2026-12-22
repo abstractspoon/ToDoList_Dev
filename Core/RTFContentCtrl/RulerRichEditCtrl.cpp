@@ -1011,7 +1011,7 @@ void CRulerRichEditCtrl::IncrementFontSize(BOOL bIncrement)
 
 void CRulerRichEditCtrl::DoInsertTable()
 {
-	CInsertTableDlg dialog;
+	CInsertTableDlg dialog(this);
 
 	if (dialog.DoModal() == IDOK)
 	{

@@ -16,6 +16,7 @@
 #include "..\shared\localizer.h"
 #include "..\shared\autoflag.h"
 #include "..\shared\holdredraw.h"
+#include "..\shared\WinClasses.h"
 
 #include "..\3rdparty\T64Utils.h"
 #include "..\3rdparty\dibdata.h"
@@ -88,7 +89,6 @@ BEGIN_MESSAGE_MAP(CKanbanWnd, CDialog)
 	ON_REGISTERED_MESSAGE(WM_KBC_EDITTASKFLAG, OnKanbanNotifyEditTaskFlag)
 	ON_REGISTERED_MESSAGE(WM_KBC_EDITTASKLOCK, OnKanbanNotifyEditTaskLock)
 	ON_REGISTERED_MESSAGE(WM_KBC_SELECTIONCHANGE, OnKanbanNotifySelectionChange)
-	ON_REGISTERED_MESSAGE(WM_KBC_PREFSHELP, OnKanbanPrefsHelp)
 	ON_REGISTERED_MESSAGE(WM_KBC_GETTASKICON, OnKanbanNotifyGetTaskIcon)
 	ON_REGISTERED_MESSAGE(WM_KBC_EDITTASKTITLE, OnKanbanNotifyEditTaskTitle)
 	ON_REGISTERED_MESSAGE(WM_KBC_EDITTASKICON, OnKanbanNotifyEditTaskIcon)
@@ -113,19 +113,22 @@ LRESULT CKanbanWnd::OnGetFont(WPARAM /*wp*/, LPARAM /*lp*/)
 
 void CKanbanWnd::OnHelp()
 {
-	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)GetTypeID());
+	OnHelpInfo(NULL);
 }
 
-BOOL CKanbanWnd::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
-{
-	OnHelp();
-	return TRUE;
-}
-
-LRESULT CKanbanWnd::OnKanbanPrefsHelp(WPARAM /*wp*/, LPARAM /*lp*/)
+BOOL CKanbanWnd::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
 	CString sHelpID(GetTypeID());
-	sHelpID += _T("_PREFS");
+
+	if (lpHelpInfo && CWinClasses::IsDialog((HWND)lpHelpInfo->hItemHandle))
+	{
+		switch (lpHelpInfo->iCtrlId)
+		{
+		case IDD_PREFERENCES_DIALOG:
+			sHelpID += _T("_PREFS");
+			break;
+		}
+	}
 
 	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
 	return 0L;

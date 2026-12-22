@@ -13,6 +13,7 @@
 #include "..\shared\graphicsmisc.h"
 #include "..\shared\localizer.h"
 #include "..\shared\WorkingWeek.h"
+#include "..\shared\WinClasses.h"
 
 #include "..\3rdparty\GdiPlus.h"
 #include "..\3rdparty\XNamedColors.h"
@@ -94,7 +95,6 @@ BEGIN_MESSAGE_MAP(CCalendarWnd, CDialog)
 	ON_REGISTERED_MESSAGE(WM_CALENDAR_SELCHANGE, OnBigCalendarNotifySelectionChange)
 	ON_REGISTERED_MESSAGE(WM_CALENDAR_DRAGCHANGE, OnBigCalendarNotifyDragChange)
 	ON_REGISTERED_MESSAGE(WM_CALENDAR_VISIBLEWEEKCHANGE, OnBigCalendarNotifyVisibleWeekChange)
-	ON_REGISTERED_MESSAGE(WM_CALENDAR_PREFSHELP, OnBigCalendarPrefsHelp)
 	ON_REGISTERED_MESSAGE(WM_CALENDAR_EDITTASKICON, OnBigCalendarEditTaskIcon)
 	ON_REGISTERED_MESSAGE(WM_CALENDAR_GETTASKICON, OnBigCalendarGetTaskIcon)
 	ON_REGISTERED_MESSAGE(WM_CALENDAR_GETTASKFUTUREDATES, OnBigCalendarGetTaskFutureDates)
@@ -193,20 +193,23 @@ void CCalendarWnd::OnNcDestroy()
 
 void CCalendarWnd::OnHelp()
 {
-	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)GetTypeID());
+	OnHelpInfo(NULL);
 }
 
-BOOL CCalendarWnd::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
-{
-	OnHelp();
-	return TRUE;
-}
-
-LRESULT CCalendarWnd::OnBigCalendarPrefsHelp(WPARAM /*wp*/, LPARAM /*lp*/)
+BOOL CCalendarWnd::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
 	CString sHelpID(GetTypeID());
-	sHelpID += _T("_PREFS");
-	
+
+	if (lpHelpInfo && CWinClasses::IsDialog((HWND)lpHelpInfo->hItemHandle))
+	{
+		switch (lpHelpInfo->iCtrlId)
+		{
+		case IDD_PREFERENCES_DIALOG:
+			sHelpID += _T("_PREFS");
+			break;
+		}
+	}
+
 	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
 	return 0L;
 }

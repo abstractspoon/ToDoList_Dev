@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "resource.h"
 #include "GanttMsg.h"
-#include "GanttCreateDependsDlg.h"
+#include "GanttDependsDlg.h"
 
 #include "..\shared\enstring.h"
 #include "..\shared\misc.h"
@@ -64,42 +64,37 @@ protected:
 };
 
 /////////////////////////////////////////////////////////////////////////////
-// CGanttCreateDependsDlg dialog
+// CGanttDependsDlg dialog
 
-CGanttCreateDependsDlg::CGanttCreateDependsDlg(CWnd* pParent /*=NULL*/)
+CGanttDependsDlg::CGanttDependsDlg(CWnd* pParent)
 	: 
-	CDialog(IDD_CREATEDEPENDS_DIALOG, pParent),
+	CDialog(IDD_DEPENDS_DIALOG, pParent),
 	m_dwFromTaskID(0),
 	m_dwNewToTaskID(0),
 	m_nStage(GCDDS_PICKINGCANCELLED),
 	m_nMode(GCDDM_NONE),
 	m_icon(IDR_GANTTCHART)
 {
-	//{{AFX_DATA_INIT(CGanttCreateDependsDlg)
 	m_sCurStage = _T("");
-	//}}AFX_DATA_INIT
 }
 
 
-void CGanttCreateDependsDlg::DoDataExchange(CDataExchange* pDX)
+void CGanttDependsDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
-	//{{AFX_DATA_MAP(CGanttCreateDependsDlg)
-	//}}AFX_DATA_MAP
+
 	DDX_Text(pDX, IDC_CURRENTSTAGE, m_sCurStage);
 }
 
 
-BEGIN_MESSAGE_MAP(CGanttCreateDependsDlg, CDialog)
-	//{{AFX_MSG_MAP(CGanttCreateDependsDlg)
+BEGIN_MESSAGE_MAP(CGanttDependsDlg, CDialog)
 	ON_WM_DESTROY()
-	//}}AFX_MSG_MAP
+	ON_WM_HELPINFO()
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
-// CGanttCreateDependsDlg message handlers
 
-GCDD_MODE CGanttCreateDependsDlg::GetMode() const
+GCDD_MODE CGanttDependsDlg::GetMode() const
 { 
 	if (GetSafeHwnd())
 		return m_nMode;
@@ -108,22 +103,23 @@ GCDD_MODE CGanttCreateDependsDlg::GetMode() const
 	return GCDDM_NONE;
 }
 
-BOOL CGanttCreateDependsDlg::Create(GCDD_MODE nMode, CWnd* pOwner)
+BOOL CGanttDependsDlg::Create(GCDD_MODE nMode, CWnd* pParent)
 {
-	// so that DoDataExchange will work
+	// For DoDataExchange
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 	
 	// sanity check
-	ASSERT ((nMode == GCDDM_ADD) || 
+	ASSERT(pParent);
+	ASSERT((nMode == GCDDM_ADD) || 
 			(nMode == GCDDM_EDIT) || 
 			(nMode == GCDDM_DELETE));
 
 	// set mode here so we can handle it in WM_INITDIALOG
 	m_nMode = nMode;
 
-	if (CDialog::Create(IDD_CREATEDEPENDS_DIALOG, pOwner))
+	if (CDialog::Create(IDD_DEPENDS_DIALOG, pParent))
 	{
-		SetOwner(pOwner);
+		m_pParentWnd = pParent;
 		return TRUE;
 	}
 
@@ -134,34 +130,34 @@ BOOL CGanttCreateDependsDlg::Create(GCDD_MODE nMode, CWnd* pOwner)
 	return FALSE;
 }
 
-void CGanttCreateDependsDlg::OnDestroy() 
+void CGanttDependsDlg::OnDestroy() 
 {
 	CDependsDlgHookMgr::Release();
 
 	if (!IsPickingCompleted())
 		Cancel(FALSE);
 
-	if (GetOwner())
-		GetOwner()->SendMessage(WM_GANTTDEPENDDLG_CLOSE, m_nMode, (LPARAM)GetSafeHwnd());
+	if (m_pParentWnd)
+		m_pParentWnd->SendMessage(WM_GANTTDEPENDDLG_CLOSE, m_nMode, (LPARAM)GetSafeHwnd());
 
 	m_nMode = GCDDM_NONE;
 	
 	CDialog::OnDestroy();
 }
 
-void CGanttCreateDependsDlg::OnCancel()
+void CGanttDependsDlg::OnCancel()
 {
 	Cancel(TRUE);
 }
 
 // external
-void CGanttCreateDependsDlg::Cancel()
+void CGanttDependsDlg::Cancel()
 {
 	Cancel(TRUE);
 }
 
 // internal
-void CGanttCreateDependsDlg::Cancel(BOOL bDestroyWindow)
+void CGanttDependsDlg::Cancel(BOOL bDestroyWindow)
 {
 	// so that DestroyWindow() will work
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
@@ -173,7 +169,7 @@ void CGanttCreateDependsDlg::Cancel(BOOL bDestroyWindow)
 		DestroyWindow();
 }
 
-BOOL CGanttCreateDependsDlg::SetFromTask(DWORD dwFromTaskID)
+BOOL CGanttDependsDlg::SetFromTask(DWORD dwFromTaskID)
 {
 	ASSERT(IsPickingFromTask());
 
@@ -190,7 +186,7 @@ BOOL CGanttCreateDependsDlg::SetFromTask(DWORD dwFromTaskID)
 	return TRUE;
 }
 
-BOOL CGanttCreateDependsDlg::SetFromDependency(DWORD dwFromTaskID, DWORD dwCurToTaskID)
+BOOL CGanttDependsDlg::SetFromDependency(DWORD dwFromTaskID, DWORD dwCurToTaskID)
 {
 	// so that DestroyWindow() will work
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
@@ -229,7 +225,7 @@ BOOL CGanttCreateDependsDlg::SetFromDependency(DWORD dwFromTaskID, DWORD dwCurTo
 	return TRUE;
 }
 
-BOOL CGanttCreateDependsDlg::SetToTask(DWORD dwToTaskID)
+BOOL CGanttDependsDlg::SetToTask(DWORD dwToTaskID)
 {
 	// so that DestroyWindow() will work
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
@@ -252,7 +248,7 @@ BOOL CGanttCreateDependsDlg::SetToTask(DWORD dwToTaskID)
 	return TRUE;
 }
 
-DWORD CGanttCreateDependsDlg::GetFromTask() const
+DWORD CGanttDependsDlg::GetFromTask() const
 {
 	switch (m_nMode)
 	{
@@ -279,7 +275,7 @@ DWORD CGanttCreateDependsDlg::GetFromTask() const
 	return m_dwFromTaskID;
 }
 
-DWORD CGanttCreateDependsDlg::GetFromDependency(DWORD& dwCurToTaskID) const
+DWORD CGanttDependsDlg::GetFromDependency(DWORD& dwCurToTaskID) const
 {
 	switch (m_nMode)
 	{
@@ -304,7 +300,7 @@ DWORD CGanttCreateDependsDlg::GetFromDependency(DWORD& dwCurToTaskID) const
 	return m_dwFromTaskID;
 }
 
-DWORD CGanttCreateDependsDlg::GetToTask() const
+DWORD CGanttDependsDlg::GetToTask() const
 {
 	switch (m_nMode)
 	{
@@ -325,14 +321,14 @@ DWORD CGanttCreateDependsDlg::GetToTask() const
 	return m_dwNewToTaskID;
 }
 
-BOOL CGanttCreateDependsDlg::IsPicking() const 
+BOOL CGanttDependsDlg::IsPicking() const 
 { 
 	return (IsPickingFromTask() || 
 			IsPickingToTask() ||
 			IsPickingFromDependency()); 
 }
 
-BOOL CGanttCreateDependsDlg::OnInitDialog() 
+BOOL CGanttDependsDlg::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
 
@@ -371,11 +367,25 @@ BOOL CGanttCreateDependsDlg::OnInitDialog()
 
 	CDependsDlgHookMgr::Initialise(this);
 
-	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return TRUE;
 }
 
-void CGanttCreateDependsDlg::UpdatePrompt()
+BOOL CGanttDependsDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
+{
+	ASSERT(m_pParentWnd);
+
+	if (m_pParentWnd)
+	{
+		lpHelpInfo->hItemHandle = *this;
+		lpHelpInfo->iCtrlId = (IDD_DEPENDS_DIALOG + m_nMode);
+
+		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)lpHelpInfo);
+	}
+
+	return TRUE;
+}
+
+void CGanttDependsDlg::UpdatePrompt()
 {
 	// so that UpdateData() will work
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());

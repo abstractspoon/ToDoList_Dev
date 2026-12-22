@@ -136,7 +136,6 @@ protected:
 	afx_msg void OnUpdateEditUnderline(CCmdUI* pCmdUI);
 	afx_msg void OnUpdateEditWordwrap(CCmdUI* pCmdUI);
 
-
 	LRESULT OnTrackRuler(WPARAM mode, LPARAM pt);
 	LRESULT OnGetScrollPos(WPARAM, LPARAM);
 	LRESULT OnSetCurrentFontName(WPARAM font, LPARAM size);

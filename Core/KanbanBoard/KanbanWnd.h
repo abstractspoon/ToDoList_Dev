@@ -120,7 +120,6 @@ protected:
 	afx_msg LRESULT OnKanbanNotifyEditTaskLock(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnKanbanNotifySortChange(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnKanbanNotifyShowFileLink(WPARAM wp, LPARAM lp);
-	afx_msg LRESULT OnKanbanPrefsHelp(WPARAM wp, LPARAM lp);
 	DECLARE_MESSAGE_MAP()
 
 protected:

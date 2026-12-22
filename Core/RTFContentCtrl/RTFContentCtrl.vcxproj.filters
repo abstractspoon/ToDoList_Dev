@@ -22,9 +22,6 @@
     <ClCompile Include="CreateFileLinkDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="EditWebLinkDlg.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="InsertTableDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -60,9 +57,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CreateFileLinkDlg.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="EditWebLinkDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="ids.h">

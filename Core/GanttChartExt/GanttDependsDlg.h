@@ -4,15 +4,14 @@
 #if _MSC_VER > 1000
 #pragma once
 #endif // _MSC_VER > 1000
-// GanttCreateDependsDlg.h : header file
-//
+
+/////////////////////////////////////////////////////////////////////////////
 
 #include "GanttStruct.h"
 
 #include "..\shared\icon.h"
 
 /////////////////////////////////////////////////////////////////////////////
-// CGanttCreateDependsDlg dialog
 
 enum GCDD_MODE
 {
@@ -24,14 +23,13 @@ enum GCDD_MODE
 
 /////////////////////////////////////////////////////////////////////////////
 
-class CGanttCreateDependsDlg : public CDialog, public IGanttDependencyEditor
+class CGanttDependsDlg : public CDialog, public IGanttDependencyEditor
 {
-// Construction
 public:
-	CGanttCreateDependsDlg(CWnd* pParent = NULL);   // standard constructor
-	virtual ~CGanttCreateDependsDlg() {}
+	CGanttDependsDlg(CWnd* pParent = NULL);
+	virtual ~CGanttDependsDlg() {}
 
-	BOOL Create(GCDD_MODE nMode, CWnd* pOwner);
+	BOOL Create(GCDD_MODE nMode, CWnd* pParent);
 	GCDD_MODE GetMode() const;
 
 	// CGanttDependencyEditor interface
@@ -58,9 +56,6 @@ public:
 	void Cancel();
 
 protected:
-// Dialog Data
-	//{{AFX_DATA(CGanttCreateDependsDlg)
-	//}}AFX_DATA
 	CString	m_sCurStage;
 	DWORD m_dwFromTaskID, m_dwCurToTaskID, m_dwNewToTaskID;
 	GCDD_MODE m_nMode;
@@ -76,32 +71,22 @@ protected:
 	};
 	GCDD_STAGE m_nStage;
 
-// Overrides
-	// ClassWizard generated virtual function overrides
-	//{{AFX_VIRTUAL(CGanttCreateDependsDlg)
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
-	//}}AFX_VIRTUAL
 	virtual void OnOK() {}
 	virtual void OnCancel();
-
-// Implementation
-protected:
-	BOOL DoModal() { ASSERT(0); return TRUE; }
-	void Cancel(BOOL bDestroyWindow);
-
-	// Generated message map functions
-	//{{AFX_MSG(CGanttCreateDependsDlg)
-	afx_msg void OnDestroy();
 	virtual BOOL OnInitDialog();
-	//}}AFX_MSG
+
+protected:
+	afx_msg void OnDestroy();
+	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
+
 	DECLARE_MESSAGE_MAP()
 
 protected:
 	void UpdatePrompt();
+	BOOL DoModal() { ASSERT(0); return TRUE; }
+	void Cancel(BOOL bDestroyWindow);
 };
-
-//{{AFX_INSERT_LOCATION}}
-// Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 
 #endif // !defined(AFX_GANTTCREATEDEPENDSDLG_H__813AC0DB_65CE_4CD8_823B_814838F5E898__INCLUDED_)

@@ -216,7 +216,7 @@ LRESULT CRulerRichEdit::OnDropFiles(WPARAM wp, LPARAM /*lp*/)
 		// else
 		if (!m_bLinkOptionIsDefault)
 		{
-			CCreateFileLinkDlg dialog(aFiles[0], m_nFileLinkOption, FALSE, m_bReduceImageColors);
+			CCreateFileLinkDlg dialog(aFiles[0], m_nFileLinkOption, FALSE, m_bReduceImageColors, this);
 
 			if (dialog.DoModal() != IDOK)
 				return 0L;
@@ -535,7 +535,7 @@ BOOL CRulerRichEdit::Paste()
 	}
 	else if (!IsFileLinkOptionDefault())
 	{
-		CCreateFileLinkDlg dialog(aFiles[0], nLinkOption, FALSE, m_bReduceImageColors);
+		CCreateFileLinkDlg dialog(aFiles[0], nLinkOption, FALSE, m_bReduceImageColors, this);
 
 		if (dialog.DoModal() != IDOK)
 			return FALSE; // cancelled
@@ -555,7 +555,7 @@ BOOL CRulerRichEdit::PasteFiles(const CStringArray& aFiles)
 {
 	if (!IsFileLinkOptionDefault())
 	{
-		CCreateFileLinkDlg dialog(aFiles[0], m_nFileLinkOption, FALSE, m_bReduceImageColors);
+		CCreateFileLinkDlg dialog(aFiles[0], m_nFileLinkOption, FALSE, m_bReduceImageColors, this);
 		
 		if (dialog.DoModal() != IDOK)
 			return FALSE;
@@ -702,7 +702,7 @@ HRESULT CRulerRichEdit::QueryAcceptData(LPDATAOBJECT lpdataobj, CLIPFORMAT* lpcf
 				{
 					if (!IsFileLinkOptionDefault())
 					{
-						CCreateFileLinkDlg dialog(sImagePath, m_nFileLinkOption, FALSE, m_bReduceImageColors);
+						CCreateFileLinkDlg dialog(sImagePath, m_nFileLinkOption, FALSE, m_bReduceImageColors, this);
 						
 						if (dialog.DoModal() != IDOK)
 							return E_FAIL;

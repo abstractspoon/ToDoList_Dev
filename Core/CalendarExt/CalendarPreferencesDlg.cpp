@@ -4,7 +4,6 @@
 #include "stdafx.h"
 #include "resource.h"
 #include "CalendarPreferencesDlg.h"
-#include "CalMsg.h"
 
 #include "..\Shared\DialogHelper.h"
 #include "..\Shared\Misc.h"
@@ -51,7 +50,6 @@ CCalendarPreferencesPage::CCalendarPreferencesPage()
 	m_crThemeBkgnd(CLR_NONE),
 	m_nHeatMapAttrib(TDCA_DONEDATE)
 {
-	//{{AFX_DATA_INIT(CCalendarPreferencesPage)
 	m_bShowCalcStartDates = FALSE;
 	m_bShowCalcDueDates = FALSE;
 	m_bAdjustTaskHeights = FALSE;
@@ -61,7 +59,6 @@ CCalendarPreferencesPage::CCalendarPreferencesPage()
 	m_bShowStartDates = TRUE;
 	m_bShowActiveToday = TRUE;
 
-	//}}AFX_DATA_INIT
 	m_bHideParentTasks = TRUE;
 	m_bHideParentTasksByTag = FALSE;
 	m_nCalcMissingStartDates = CALCSTART_ASCREATION;
@@ -74,7 +71,6 @@ void CCalendarPreferencesPage::DoDataExchange(CDataExchange* pDX)
 {
 	CPreferencesPageBase::DoDataExchange(pDX);
 
-	//{{AFX_DATA_MAP(CCalendarPreferencesPage)
 	DDX_Check(pDX, IDC_SHOWDUEDATES, m_bShowDueDates);
 	DDX_Check(pDX, IDC_SHOWMINICALENDAR, m_bShowMiniCalendar);
 	DDX_Check(pDX, IDC_SHOWSTARTDATES, m_bShowStartDates);
@@ -88,7 +84,6 @@ void CCalendarPreferencesPage::DoDataExchange(CDataExchange* pDX)
 	DDX_Check(pDX, IDC_HIDEPARENTTASKSBYTAG, m_bHideParentTasksByTag);
 	DDX_Check(pDX, IDC_SHOWACTIVETODAY, m_bShowActiveToday);
 	DDX_Text(pDX, IDC_HIDEPARENTTAG, m_sHideParentTag);
-	//}}AFX_DATA_MAP
 	DDX_Check(pDX, IDC_SHOWFUTUREITEMS, m_bShowFutureOcurrences);
 	DDX_Check(pDX, IDC_SHOWDATEINEVERYCELL, m_bShowDateInEveryCell);
 	DDX_Check(pDX, IDC_SHOWWEEKNUMINCELL, m_bShowWeekNumInCell);
@@ -104,12 +99,10 @@ void CCalendarPreferencesPage::DoDataExchange(CDataExchange* pDX)
 
 
 BEGIN_MESSAGE_MAP(CCalendarPreferencesPage, CPreferencesPageBase)
-	//{{AFX_MSG_MAP(CCalendarPreferencesPage)
 	ON_BN_CLICKED(IDC_SHOWTASKSDISCONTINUOUS, OnOptionChanged)
 	ON_BN_CLICKED(IDC_SHOWSTARTDATES, OnOptionChanged)
 	ON_BN_CLICKED(IDC_SHOWDUEDATES, OnOptionChanged)
 	ON_BN_CLICKED(IDC_SHOWMINICALENDAR, OnOptionChanged)
-	//}}AFX_MSG_MAP
 	ON_BN_CLICKED(IDC_HIDEPARENTTASKSBYTAG, OnOptionChanged)
 	ON_BN_CLICKED(IDC_HIDEPARENTTASKS, OnOptionChanged)
 	ON_CBN_SELCHANGE(IDC_HEATMAPPALETTE, OnOptionChanged)
@@ -131,8 +124,7 @@ BOOL CCalendarPreferencesPage::OnInitDialog()
 	UpdateData(FALSE);
 	EnableDisableControls();
 		
-	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return TRUE;
 }
 
 void CCalendarPreferencesPage::EnableDisableControls()
@@ -301,35 +293,19 @@ void CCalendarPreferencesPage::SetThemeBkgndColors(COLORREF crLight, COLORREF cr
 /////////////////////////////////////////////////////////////////////////////
 // CCalendarPreferencesDlg dialog
 
-const UINT IDC_HELPBUTTON = 1001;
-
-CCalendarPreferencesDlg::CCalendarPreferencesDlg(CWnd* pParent /*=NULL*/)
+CCalendarPreferencesDlg::CCalendarPreferencesDlg(CWnd* pParent)
 	: 
 	CPreferencesDlgBase(IDD_PREFERENCES_DIALOG, IDC_PPHOST, IDR_CALENDAR, IDI_HELP_BUTTON, pParent)
 {
-	//{{AFX_DATA_INIT(CCalendarPreferencesDlg)
-	//}}AFX_DATA_INIT
-
 	m_ppHost.AddPage(&m_page);
 }
 
 BEGIN_MESSAGE_MAP(CCalendarPreferencesDlg, CPreferencesDlgBase)
-	//{{AFX_MSG_MAP(CCalendarPreferencesDlg)
-	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
 BOOL CCalendarPreferencesDlg::OnInitDialog() 
 {
 	CPreferencesDlgBase::OnInitDialog();
 
-	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
-}
-
-void CCalendarPreferencesDlg::DoHelp()
-{
-	ASSERT(m_pParentWnd);
-	
-	if (m_pParentWnd)
-		m_pParentWnd->SendMessage(WM_CALENDAR_PREFSHELP);
+	return TRUE;
 }

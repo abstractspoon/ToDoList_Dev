@@ -13,11 +13,6 @@
 #include "..\shared\preferencesbase.h"
 
 /////////////////////////////////////////////////////////////////////////////
-
-// WPARAM = , LPARAM = 
-const UINT WM_RTF_PREFSHELP			= ::RegisterWindowMessage(_T("WM_RTF_PREFSHELP"));
-
-/////////////////////////////////////////////////////////////////////////////
 // CRTFPreferencesDlg dialog
 
 class CRTFPreferencesPage : public CPreferencesPageBase
@@ -78,7 +73,7 @@ protected:
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
-	virtual void DoHelp();
+	virtual void DoHelp() { SendHelpToParent(FALSE); }
 
 	DECLARE_MESSAGE_MAP()
 };

@@ -16,6 +16,7 @@
 #include "..\shared\enstring.h"
 #include "..\shared\WorkingWeek.h"
 #include "..\shared\AutoFlag.h"
+#include "..\shared\WinClasses.h"
 
 #include "..\3rdparty\GdiPlus.h"
 #include "..\3rdparty\XNamedColors.h"
@@ -130,13 +131,25 @@ void CBurndownWnd::OnNcDestroy()
 
 void CBurndownWnd::OnHelp()
 {
-	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)GetTypeID());
+	OnHelpInfo(NULL);
 }
 
-BOOL CBurndownWnd::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
+BOOL CBurndownWnd::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
-	OnHelp();
-	return TRUE;
+	CString sHelpID(GetTypeID());
+
+	if (lpHelpInfo && CWinClasses::IsDialog((HWND)lpHelpInfo->hItemHandle))
+	{
+		switch (lpHelpInfo->iCtrlId)
+		{
+		case IDD_PREFERENCES_DIALOG:
+			sHelpID += _T("_PREFS");
+			break;
+		}
+	}
+
+	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
+	return 0L;
 }
 
 BOOL CBurndownWnd::Create(DWORD dwStyle, const RECT &/*rect*/, CWnd* pParentWnd, UINT nID)

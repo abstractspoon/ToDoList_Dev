@@ -2,7 +2,7 @@
 //
 
 #include "stdafx.h"
-#include "rtfcontentctrl.h"
+#include "RTFContentCtrl.h"
 #include "InsertTableDlg.h"
 
 #ifdef _DEBUG
@@ -15,27 +15,24 @@ static char THIS_FILE[] = __FILE__;
 // CInsertTableDlg dialog
 
 
-CInsertTableDlg::CInsertTableDlg(CWnd* pParent /*=NULL*/)
+CInsertTableDlg::CInsertTableDlg(CWnd* pParent)
 	: 
-	CDialog(CInsertTableDlg::IDD, pParent), 
+	CDialog(IDD_INSERTTABLE_DIALOG, pParent),
 	m_nNumRows(4), 
 	m_nNumCols(4), 
 	m_nColWidth(3),
 	m_icon(IDR_RTFCOMMENTS)
 {
-	//{{AFX_DATA_INIT(CInsertTableDlg)
-	//}}AFX_DATA_INIT
 }
 
 
 void CInsertTableDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
-	//{{AFX_DATA_MAP(CInsertTableDlg)
+
 	DDX_Control(pDX, IDC_COLWIDTH, m_cbColWidth);
 	DDX_Control(pDX, IDC_NUMCOLS, m_cbCols);
 	DDX_Control(pDX, IDC_NUMROWS, m_cbRows);
-	//}}AFX_DATA_MAP
 
 	if (pDX->m_bSaveAndValidate)
 	{
@@ -65,14 +62,11 @@ void CInsertTableDlg::DoDataExchange(CDataExchange* pDX)
 	}
 }
 
-
 BEGIN_MESSAGE_MAP(CInsertTableDlg, CDialog)
-	//{{AFX_MSG_MAP(CInsertTableDlg)
-	//}}AFX_MSG_MAP
+	ON_WM_HELPINFO()
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
-// CInsertTableDlg message handlers
 
 BOOL CInsertTableDlg::OnInitDialog() 
 {
@@ -80,6 +74,20 @@ BOOL CInsertTableDlg::OnInitDialog()
 	
 	SetIcon(m_icon, FALSE);
 	
-	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return TRUE;  
+}
+
+BOOL CInsertTableDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
+{
+	ASSERT(m_pParentWnd);
+
+	if (m_pParentWnd)
+	{
+		lpHelpInfo->hItemHandle = *this;
+		lpHelpInfo->iCtrlId = IDD_INSERTTABLE_DIALOG;
+
+		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)lpHelpInfo);
+	}
+
+	return TRUE;
 }

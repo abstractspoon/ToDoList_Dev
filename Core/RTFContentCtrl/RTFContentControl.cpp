@@ -22,6 +22,7 @@
 #include "..\shared\clipboard.h"
 #include "..\shared\localizer.h"
 #include "..\shared\holdredraw.h"
+#include "..\shared\WinClasses.h"
 
 #include "..\3rdparty\compression.h"
 #include "..\3rdparty\zlib\zlib.h"
@@ -129,7 +130,6 @@ BEGIN_MESSAGE_MAP(CRTFContentControl, CRulerRichEditCtrl)
 	ON_WM_NCDESTROY()
 	ON_REGISTERED_MESSAGE(WM_UREN_CUSTOMURL, OnCustomUrl)
 	ON_REGISTERED_MESSAGE(WM_UREN_FAILEDURL, OnFailedUrl)
-	ON_REGISTERED_MESSAGE(WM_RTF_PREFSHELP, OnPrefsHelp)
 	ON_REGISTERED_MESSAGE(WM_REB_NOTIFYSELECTPOPUPLISTITEM, OnSelectPopupListItem)
 END_MESSAGE_MAP()
 
@@ -174,24 +174,34 @@ LRESULT CRTFContentControl::OnSelectPopupListItem(WPARAM wp, LPARAM lp)
 	return 0L;
 }
 
-
-LRESULT CRTFContentControl::OnPrefsHelp(WPARAM /*wp*/, LPARAM /*lp*/)
-{
-	OnHelp();
-	return 0L;
-}
-
 void CRTFContentControl::OnHelp()
 {
-	CString sHelpID(GetTypeID());
-	sHelpID += _T("_PREFS");
-	
-	GetParent()->SendMessage(WM_ICC_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
+	OnHelpInfo(NULL);
 }
 
-BOOL CRTFContentControl::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
+BOOL CRTFContentControl::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
-	OnHelp();
+	CString sHelpID(GetTypeID());
+
+	if (lpHelpInfo && ::CWinClasses::IsDialog((HWND)lpHelpInfo->hItemHandle))
+	{
+		switch (lpHelpInfo->iCtrlId)
+		{
+		case IDD_PREFERENCES_DIALOG:
+			sHelpID += _T("_PREFS");
+			break;
+
+		case IDD_INSERTTABLE_DIALOG:
+			sHelpID += _T("_INSERTTABLE");
+			break;
+
+		case IDD_LINKTOFILE_DIALOG:
+			sHelpID += _T("_LINKTOFILE");
+			break;
+		}
+	}
+
+	GetParent()->SendMessage(WM_ICC_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
 	return TRUE;
 }
 

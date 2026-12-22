@@ -173,8 +173,8 @@ copy unicode_debug\GanttChartExt.dll ..\todolist\unicode_debug /y
   <ItemGroup>
     <ClCompile Include="GanttChartExt.cpp" />
     <ClCompile Include="GanttChartWnd.cpp" />
-    <ClCompile Include="GanttCreateDependsDlg.cpp" />
     <ClCompile Include="GanttDateRangeSlider.cpp" />
+    <ClCompile Include="GanttDependsDlg.cpp" />
     <ClCompile Include="GanttDisplayComboBox.cpp" />
     <ClCompile Include="GanttPreferencesDlg.cpp" />
     <ClCompile Include="GanttSnapComboBox.cpp" />
@@ -202,8 +202,8 @@ copy unicode_debug\GanttChartExt.dll ..\todolist\unicode_debug /y
   <ItemGroup>
     <ClInclude Include="GanttChartExt.h" />
     <ClInclude Include="GanttChartWnd.h" />
-    <ClInclude Include="GanttCreateDependsDlg.h" />
     <ClInclude Include="GanttDateRangeSlider.h" />
+    <ClInclude Include="GanttDependsDlg.h" />
     <ClInclude Include="GanttDisplayComboBox.h" />
     <ClInclude Include="GanttEnum.h" />
     <ClInclude Include="GanttMsg.h" />

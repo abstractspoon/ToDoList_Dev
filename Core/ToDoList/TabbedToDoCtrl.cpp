@@ -166,6 +166,11 @@ void CTabbedToDoCtrl::DoDataExchange(CDataExchange* pDX)
 
 BEGIN_MESSAGE_MAP(CTabbedToDoCtrl, CToDoCtrl)
 	ON_WM_DESTROY()
+	ON_WM_HELPINFO()
+	ON_WM_DRAWITEM()
+	ON_WM_ERASEBKGND()
+	ON_WM_CONTEXTMENU()
+
 	ON_CBN_SELCHANGE(IDC_LISTVIEWGROUPBYATTRIB, OnListGroupBySelChanged)
 	ON_CBN_SELCHANGE(IDC_LISTVIEWOPTIONS, OnListOptionsCheckChanged)
 
@@ -199,9 +204,6 @@ BEGIN_MESSAGE_MAP(CTabbedToDoCtrl, CToDoCtrl)
 	ON_MESSAGE(WM_TDC_RECREATERECURRINGTASK, OnRecreateRecurringTask)
 	ON_MESSAGE(WM_TDC_RESTORELASTTASKVIEW, OnRestoreLastTaskView)
 
-	ON_WM_DRAWITEM()
-	ON_WM_ERASEBKGND()
-	ON_WM_CONTEXTMENU()
 END_MESSAGE_MAP()
 
 ///////////////////////////////////////////////////////////////////////////
@@ -7305,6 +7307,19 @@ void CTabbedToDoCtrl::OnContextMenu(CWnd* pWnd, CPoint point)
 	}
 
 	CToDoCtrl::OnContextMenu(pWnd, point);
+}
+
+BOOL CTabbedToDoCtrl::OnHelpInfo(HELPINFO* lpHelpInfo)
+{
+	switch (lpHelpInfo->iCtrlId)
+	{
+	case IDC_LISTVIEWGROUPBYATTRIB:
+	case IDC_LISTVIEWOPTIONS:
+		AfxGetApp()->WinHelp(m_taskList.GetHelpID());
+		return TRUE;
+	}
+
+	return CToDoCtrl::OnHelpInfo(lpHelpInfo);
 }
 
 LRESULT CTabbedToDoCtrl::OnRestoreLastTaskView(WPARAM nCurView, LPARAM nNewView)
