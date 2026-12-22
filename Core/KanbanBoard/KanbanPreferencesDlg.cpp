@@ -537,8 +537,6 @@ int CKanbanPreferencesPage::GetDisplayAttributes(CKanbanAttributeArray& aAttrib)
 /////////////////////////////////////////////////////////////////////////////
 // CKanbanPreferencesDlg dialog
 
-const UINT IDC_HELPBUTTON = 1001;
-
 CKanbanPreferencesDlg::CKanbanPreferencesDlg(CWnd* pParent)
 	: 
 	CPreferencesDlgBase(IDD_PREFERENCES_DIALOG, IDC_PPHOST, IDR_KANBAN, IDI_HELP_BUTTON, pParent)

@@ -235,8 +235,6 @@ CString CGanttPreferencesPage::GetMilestoneTag() const
 /////////////////////////////////////////////////////////////////////////////
 // CGanttPreferencesDlg dialog
 
-const UINT IDC_HELPBUTTON = 1001;
-
 CGanttPreferencesDlg::CGanttPreferencesDlg(CWnd* pParent /*=NULL*/)
 	: 
 	CPreferencesDlgBase(IDD_PREFERENCES_DIALOG, IDC_PPHOST, IDR_GANTTCHART, IDI_HELP_BUTTON, pParent)

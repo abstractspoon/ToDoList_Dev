@@ -293,8 +293,6 @@ void CCalendarPreferencesPage::SetThemeBkgndColors(COLORREF crLight, COLORREF cr
 /////////////////////////////////////////////////////////////////////////////
 // CCalendarPreferencesDlg dialog
 
-const UINT IDC_HELPBUTTON = 1001;
-
 CCalendarPreferencesDlg::CCalendarPreferencesDlg(CWnd* pParent)
 	: 
 	CPreferencesDlgBase(IDD_PREFERENCES_DIALOG, IDC_PPHOST, IDR_CALENDAR, IDI_HELP_BUTTON, pParent)
