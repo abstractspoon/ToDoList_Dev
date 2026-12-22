@@ -17,9 +17,6 @@ const UINT WM_KBC_VALUECHANGE		= ::RegisterWindowMessage(_T("WM_KBC_VALUECHANGE"
 // WPARAM = , LPARAM = 
 const UINT WM_KBC_SELECTIONCHANGE	= ::RegisterWindowMessage(_T("WM_KBC_SELECTIONCHANGE"));
 
-// WPARAM = , LPARAM = 
-const UINT WM_KBC_PREFSHELP			= ::RegisterWindowMessage(_T("WM_KBC_PREFSHELP"));
-
 // WPARAM = Task ID, LPARAM = int* (imageIndex), return HIMAGELIST
 const UINT WM_KBC_GETTASKICON 		= ::RegisterWindowMessage(_T("WM_KBC_GETTASKICON"));
 

@@ -5,7 +5,6 @@
 #include "resource.h"
 #include "KanbanPreferencesDlg.h"
 #include "Kanbanenum.h"
-#include "KanbanMsg.h"
 
 #include "..\shared\misc.h"
 #include "..\shared\localizer.h"
@@ -24,7 +23,7 @@ static char THIS_FILE[] = __FILE__;
 
 IMPLEMENT_DYNCREATE(CKanbanPreferencesPage, CPreferencesPageBase)
 
-CKanbanPreferencesPage::CKanbanPreferencesPage(CWnd* /*pParent*/ /*=NULL*/)
+CKanbanPreferencesPage::CKanbanPreferencesPage(CWnd* /*pParent*/)
 	: 
 	CPreferencesPageBase(IDD_PREFERENCES_PAGE), 
 	m_nFixedAttrib(TDCA_STATUS),
@@ -96,8 +95,7 @@ BOOL CKanbanPreferencesPage::OnInitDialog()
 	UpdateFixedAttributeValueCombo();
 	BuildDisplayAttributeListBox();
 	
-	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return TRUE;
 }
 
 void CKanbanPreferencesPage::OnSpecifyFullColor()
@@ -541,19 +539,14 @@ int CKanbanPreferencesPage::GetDisplayAttributes(CKanbanAttributeArray& aAttrib)
 
 const UINT IDC_HELPBUTTON = 1001;
 
-CKanbanPreferencesDlg::CKanbanPreferencesDlg(CWnd* pParent /*=NULL*/)
+CKanbanPreferencesDlg::CKanbanPreferencesDlg(CWnd* pParent)
 	: 
 	CPreferencesDlgBase(IDD_PREFERENCES_DIALOG, IDC_PPHOST, IDR_KANBAN, IDI_HELP_BUTTON, pParent)
 {
-	//{{AFX_DATA_INIT(CKanbanPreferencesDlg)
-	//}}AFX_DATA_INIT
-
 	m_ppHost.AddPage(&m_page);
 }
 
 BEGIN_MESSAGE_MAP(CKanbanPreferencesDlg, CPreferencesDlgBase)
-	//{{AFX_MSG_MAP(CKanbanPreferencesDlg)
-	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
 void CKanbanPreferencesDlg::SetCustomAttributeDefs(const CKanbanCustomAttributeDefinitionArray& aCustomAttribDefs)
@@ -570,8 +563,7 @@ BOOL CKanbanPreferencesDlg::OnInitDialog()
 {
 	CPreferencesDlgBase::OnInitDialog();
 
-	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return TRUE;
 }
 
 void CKanbanPreferencesDlg::DoHelp()
@@ -579,7 +571,14 @@ void CKanbanPreferencesDlg::DoHelp()
 	ASSERT(m_pParentWnd);
 
 	if (m_pParentWnd)
-		m_pParentWnd->SendMessage(WM_KBC_PREFSHELP);
+	{
+		HELPINFO hi = { sizeof(HELPINFO), 0 };
+
+		hi.hItemHandle = *this;
+		hi.iCtrlId = IDD_PREFERENCES_DIALOG;
+
+		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)&hi);
+	}
 }
 
 int CKanbanPreferencesDlg::GetDisplayAttributes(CKanbanAttributeArray& aAttrib, TDC_ATTRIBUTE nExclude) const
