@@ -4,7 +4,6 @@
 #include "stdafx.h"
 #include "RTFContentCtrl.h"
 #include "RTFContentControl.h"
-#include "RTFContentMsg.h"
 #include "CreateFileLinkDlg.h"
 #include "RTFPreferencesDlg.h"
 
@@ -23,6 +22,7 @@
 #include "..\shared\clipboard.h"
 #include "..\shared\localizer.h"
 #include "..\shared\holdredraw.h"
+#include "..\shared\WinClasses.h"
 
 #include "..\3rdparty\compression.h"
 #include "..\3rdparty\zlib\zlib.h"
@@ -130,7 +130,6 @@ BEGIN_MESSAGE_MAP(CRTFContentControl, CRulerRichEditCtrl)
 	ON_WM_NCDESTROY()
 	ON_REGISTERED_MESSAGE(WM_UREN_CUSTOMURL, OnCustomUrl)
 	ON_REGISTERED_MESSAGE(WM_UREN_FAILEDURL, OnFailedUrl)
-	ON_REGISTERED_MESSAGE(WM_RTFC_DLGHELP, OnDlgHelp)
 	ON_REGISTERED_MESSAGE(WM_REB_NOTIFYSELECTPOPUPLISTITEM, OnSelectPopupListItem)
 END_MESSAGE_MAP()
 
@@ -175,38 +174,34 @@ LRESULT CRTFContentControl::OnSelectPopupListItem(WPARAM wp, LPARAM lp)
 	return 0L;
 }
 
+void CRTFContentControl::OnHelp()
+{
+	OnHelpInfo(NULL);
+}
 
-LRESULT CRTFContentControl::OnDlgHelp(WPARAM /*wp*/, LPARAM lp)
+BOOL CRTFContentControl::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
 	CString sHelpID(GetTypeID());
 
-	switch (lp)
+	if (lpHelpInfo && ::CWinClasses::IsDialog((HWND)lpHelpInfo->hItemHandle))
 	{
-	case IDD_PREFERENCES_DIALOG:
-		sHelpID += _T("_PREFS");
-		break;
+		switch (lpHelpInfo->iCtrlId)
+		{
+		case IDD_PREFERENCES_DIALOG:
+			sHelpID += _T("_PREFS");
+			break;
 
-	case IDD_INSERTTABLE_DIALOG:
-		sHelpID += _T("_INSERTTABLE");
-		break;
+		case IDD_INSERTTABLE_DIALOG:
+			sHelpID += _T("_INSERTTABLE");
+			break;
 
-	case IDD_LINKTOFILE_DIALOG:
-		sHelpID += _T("_LINKTOFILE");
-		break;
+		case IDD_LINKTOFILE_DIALOG:
+			sHelpID += _T("_LINKTOFILE");
+			break;
+		}
 	}
 
 	GetParent()->SendMessage(WM_ICC_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
-	return 0L;
-}
-
-void CRTFContentControl::OnHelp()
-{
-	GetParent()->SendMessage(WM_ICC_DOHELP, 0, (LPARAM)GetTypeID());
-}
-
-BOOL CRTFContentControl::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
-{
-	OnHelp();
 	return TRUE;
 }
 

@@ -92,9 +92,6 @@
     <ClInclude Include="RTFPreferencesDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="RTFContentMsg.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="res\RTFContentCtrl.rc2">

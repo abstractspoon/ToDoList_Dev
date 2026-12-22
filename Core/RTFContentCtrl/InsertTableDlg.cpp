@@ -3,7 +3,6 @@
 
 #include "stdafx.h"
 #include "RTFContentCtrl.h"
-#include "RTFContentMsg.h"
 #include "InsertTableDlg.h"
 
 #ifdef _DEBUG
@@ -78,12 +77,17 @@ BOOL CInsertTableDlg::OnInitDialog()
 	return TRUE;  
 }
 
-BOOL CInsertTableDlg::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
+BOOL CInsertTableDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
+	ASSERT(m_pParentWnd);
+
 	if (m_pParentWnd)
-		m_pParentWnd->SendMessage(WM_RTFC_DLGHELP, 0, IDD_INSERTTABLE_DIALOG);
-	else
-		ASSERT(0);
+	{
+		lpHelpInfo->hItemHandle = *this;
+		lpHelpInfo->iCtrlId = IDD_INSERTTABLE_DIALOG;
+
+		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)lpHelpInfo);
+	}
 
 	return TRUE;
 }

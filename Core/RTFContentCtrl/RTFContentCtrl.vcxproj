@@ -200,7 +200,6 @@ copy unicode_release\rtfcontentctrl.dll ..\todolist\unicode_release /y
     <ClInclude Include="RRECToolbar.h" />
     <ClInclude Include="RTFContentControl.h" />
     <ClInclude Include="RTFContentCtrl.h" />
-    <ClInclude Include="RTFContentMsg.h" />
     <ClInclude Include="RTFPreferencesDlg.h" />
     <ClInclude Include="RulerRichEdit.h" />
     <ClInclude Include="RulerRichEditCtrl.h" />
