@@ -3,6 +3,7 @@
 
 #include "stdafx.h"
 #include "resource.h"
+#include "WorkloadMsg.h"
 #include "EditAllocationsDlg.h"
 
 #include "..\Shared\Misc.h"
@@ -16,7 +17,7 @@ static char THIS_FILE[] = __FILE__;
 /////////////////////////////////////////////////////////////////////////////
 // CEditAllocationsDlg dialog
 
-CEditAllocationsDlg::CEditAllocationsDlg(const WORKLOADITEM& wi, const CStringArray& aAllocTo, LPCTSTR szAllocTo, CWnd* pParent /*=NULL*/)
+CEditAllocationsDlg::CEditAllocationsDlg(const WORKLOADITEM& wi, const CStringArray& aAllocTo, LPCTSTR szAllocTo, CWnd* pParent)
 	: 
 	CDialog(IDD_EDITALLOCATIONS_DIALOG, pParent),
 	m_lcAllocations(wi, aAllocTo),
@@ -35,6 +36,7 @@ void CEditAllocationsDlg::DoDataExchange(CDataExchange* pDX)
 }
 
 BEGIN_MESSAGE_MAP(CEditAllocationsDlg, CDialog)
+	ON_WM_HELPINFO()
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -67,4 +69,14 @@ BOOL CEditAllocationsDlg::OnInitDialog()
 const WORKLOADITEM& CEditAllocationsDlg::GetAllocations() const
 {
 	return m_lcAllocations.GetAllocations();
+}
+
+BOOL CEditAllocationsDlg::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
+{
+	if (m_pParentWnd)
+		m_pParentWnd->SendMessage(WM_WLC_DLGHELP, 0, IDD_EDITALLOCATIONS_DIALOG);
+	else
+		ASSERT(0);
+
+	return TRUE; // always
 }
