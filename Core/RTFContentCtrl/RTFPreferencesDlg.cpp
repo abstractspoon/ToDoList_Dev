@@ -2,8 +2,9 @@
 //
 
 #include "stdafx.h"
-#include "rtfcontentctrl.h"
-#include "rtfpreferencesdlg.h"
+#include "RTFContentCtrl.h"
+#include "RTFPreferencesDlg.h"
+#include "RTFContentMsg.h"
 
 #include "..\shared\EnBitmap.h"
 #include "..\shared\EnString.h"
@@ -174,10 +175,10 @@ int CRTFPreferencesDlg::DoModal(BOOL bUseMSWord)
 
 void CRTFPreferencesDlg::DoHelp()
 {
-	ASSERT(m_pParentWnd);
-	
 	if (m_pParentWnd)
-		m_pParentWnd->SendMessage(WM_RTF_PREFSHELP);
+		m_pParentWnd->SendMessage(WM_RTFC_DLGHELP, 0, IDD_PREFERENCES_DIALOG);
+	else
+		ASSERT(0);
 }
 
 void CRTFPreferencesDlg::SetFileLinkOption(RE_PASTE nLinkOption, BOOL bPrompt, BOOL bReduceImageColors) 

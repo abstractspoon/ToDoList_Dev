@@ -22,9 +22,6 @@
     <ClCompile Include="CreateFileLinkDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="EditWebLinkDlg.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="InsertTableDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -62,9 +59,6 @@
     <ClInclude Include="CreateFileLinkDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="EditWebLinkDlg.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="ids.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -96,6 +90,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="RTFPreferencesDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RTFContentMsg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

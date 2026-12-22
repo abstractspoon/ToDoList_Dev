@@ -2,7 +2,8 @@
 //
 
 #include "stdafx.h"
-#include "rtfcontentctrl.h"
+#include "RTFContentCtrl.h"
+#include "RTFContentMsg.h"
 #include "CreateFileLinkDlg.h"
 
 #include "..\shared\EnBitmap.h"
@@ -43,6 +44,7 @@ void CCreateFileLinkDlg::DoDataExchange(CDataExchange* pDX)
 }
 
 BEGIN_MESSAGE_MAP(CCreateFileLinkDlg, CDialog)
+	ON_WM_HELPINFO()
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -92,5 +94,15 @@ BOOL CCreateFileLinkDlg::OnInitDialog()
 
 	SetIcon(m_icon, FALSE);
 	
+	return TRUE;
+}
+
+BOOL CCreateFileLinkDlg::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
+{
+	if (m_pParentWnd)
+		m_pParentWnd->SendMessage(WM_RTFC_DLGHELP, 0, IDD_LINKTOFILE_DIALOG);
+	else
+		ASSERT(0);
+
 	return TRUE;
 }

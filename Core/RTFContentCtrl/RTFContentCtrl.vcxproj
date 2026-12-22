@@ -174,7 +174,6 @@ copy unicode_release\rtfcontentctrl.dll ..\todolist\unicode_release /y
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="CreateFileLinkDlg.cpp" />
-    <ClCompile Include="EditWebLinkDlg.cpp" />
     <ClCompile Include="InsertTableDlg.cpp" />
     <ClCompile Include="RRECRuler.cpp" />
     <ClCompile Include="RRECToolbar.cpp" />
@@ -194,7 +193,6 @@ copy unicode_release\rtfcontentctrl.dll ..\todolist\unicode_release /y
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CreateFileLinkDlg.h" />
-    <ClInclude Include="EditWebLinkDlg.h" />
     <ClInclude Include="ids.h" />
     <ClInclude Include="InsertTableDlg.h" />
     <ClInclude Include="Resource.h" />
@@ -202,6 +200,7 @@ copy unicode_release\rtfcontentctrl.dll ..\todolist\unicode_release /y
     <ClInclude Include="RRECToolbar.h" />
     <ClInclude Include="RTFContentControl.h" />
     <ClInclude Include="RTFContentCtrl.h" />
+    <ClInclude Include="RTFContentMsg.h" />
     <ClInclude Include="RTFPreferencesDlg.h" />
     <ClInclude Include="RulerRichEdit.h" />
     <ClInclude Include="RulerRichEditCtrl.h" />

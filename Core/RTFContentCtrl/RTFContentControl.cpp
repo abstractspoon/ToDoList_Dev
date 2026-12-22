@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "RTFContentCtrl.h"
 #include "RTFContentControl.h"
+#include "RTFContentMsg.h"
 #include "CreateFileLinkDlg.h"
 #include "RTFPreferencesDlg.h"
 
@@ -129,7 +130,7 @@ BEGIN_MESSAGE_MAP(CRTFContentControl, CRulerRichEditCtrl)
 	ON_WM_NCDESTROY()
 	ON_REGISTERED_MESSAGE(WM_UREN_CUSTOMURL, OnCustomUrl)
 	ON_REGISTERED_MESSAGE(WM_UREN_FAILEDURL, OnFailedUrl)
-	ON_REGISTERED_MESSAGE(WM_RTF_PREFSHELP, OnPrefsHelp)
+	ON_REGISTERED_MESSAGE(WM_RTFC_DLGHELP, OnDlgHelp)
 	ON_REGISTERED_MESSAGE(WM_REB_NOTIFYSELECTPOPUPLISTITEM, OnSelectPopupListItem)
 END_MESSAGE_MAP()
 
@@ -175,18 +176,32 @@ LRESULT CRTFContentControl::OnSelectPopupListItem(WPARAM wp, LPARAM lp)
 }
 
 
-LRESULT CRTFContentControl::OnPrefsHelp(WPARAM /*wp*/, LPARAM /*lp*/)
+LRESULT CRTFContentControl::OnDlgHelp(WPARAM /*wp*/, LPARAM lp)
 {
-	OnHelp();
+	CString sHelpID(GetTypeID());
+
+	switch (lp)
+	{
+	case IDD_PREFERENCES_DIALOG:
+		sHelpID += _T("_PREFS");
+		break;
+
+	case IDD_INSERTTABLE_DIALOG:
+		sHelpID += _T("_INSERTTABLE");
+		break;
+
+	case IDD_LINKTOFILE_DIALOG:
+		sHelpID += _T("_LINKTOFILE");
+		break;
+	}
+
+	GetParent()->SendMessage(WM_ICC_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
 	return 0L;
 }
 
 void CRTFContentControl::OnHelp()
 {
-	CString sHelpID(GetTypeID());
-	sHelpID += _T("_PREFS");
-	
-	GetParent()->SendMessage(WM_ICC_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
+	GetParent()->SendMessage(WM_ICC_DOHELP, 0, (LPARAM)GetTypeID());
 }
 
 BOOL CRTFContentControl::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)

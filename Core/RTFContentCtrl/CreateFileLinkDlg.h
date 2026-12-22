@@ -36,6 +36,7 @@ protected:
 	virtual BOOL OnInitDialog();
 
 protected:
+	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
 	DECLARE_MESSAGE_MAP()
 };
 

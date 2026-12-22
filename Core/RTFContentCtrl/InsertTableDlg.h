@@ -17,38 +17,28 @@ class CInsertTableDlg : public CDialog
 {
 // Construction
 public:
-	CInsertTableDlg(CWnd* pParent = NULL);   // standard constructor
+	CInsertTableDlg(CWnd* pParent = NULL);
 
 	int GetNumRows() const { return m_nNumRows; }
 	int GetNumColumns() const { return m_nNumCols; }
 	int GetColumnWidth() const { return m_nColWidth; }
 
 protected:
-// Dialog Data
-	//{{AFX_DATA(CInsertTableDlg)
-	enum { IDD = IDD_INSERTTABLE_DIALOG };
 	CComboBox m_cbColWidth;
 	CComboBox m_cbCols;
 	CComboBox m_cbRows;
 	CIcon m_icon;
-	//}}AFX_DATA
+
 	int		m_nNumRows;
 	int		m_nNumCols;
 	int		m_nColWidth;
 
-// Overrides
-	// ClassWizard generated virtual function overrides
-	//{{AFX_VIRTUAL(CInsertTableDlg)
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
 	virtual BOOL OnInitDialog();
-	//}}AFX_VIRTUAL
 
-// Implementation
 protected:
-	// Generated message map functions
-	//{{AFX_MSG(CInsertTableDlg)
-	//}}AFX_MSG
+	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
 	DECLARE_MESSAGE_MAP()
 };
 
