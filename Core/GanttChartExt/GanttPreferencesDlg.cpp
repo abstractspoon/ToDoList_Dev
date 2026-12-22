@@ -3,7 +3,6 @@
 
 #include "stdafx.h"
 #include "GanttPreferencesDlg.h"
-#include "GanttMsg.h"
 #include "Ganttstatic.h"
 
 #include "..\shared\dialoghelper.h"
@@ -260,6 +259,13 @@ void CGanttPreferencesDlg::DoHelp()
 	ASSERT(m_pParentWnd);
 	
 	if (m_pParentWnd)
-		m_pParentWnd->SendMessage(WM_GTLC_DLGHELP, 0, IDD_PREFERENCES_DIALOG);
+	{
+		HELPINFO hi = { sizeof(HELPINFO), 0 };
+
+		hi.hItemHandle = *this;
+		hi.iCtrlId = IDD_PREFERENCES_DIALOG;
+
+		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)&hi);
+	}
 }
 

@@ -17,6 +17,7 @@
 #include "..\shared\holdredraw.h"
 #include "..\shared\dlgunits.h"
 #include "..\shared\WorkingWeek.h"
+#include "..\shared\WinClasses.h"
 
 #include "..\3rdparty\T64Utils.h"
 #include "..\3rdparty\GdiPlus.h"
@@ -102,7 +103,6 @@ BEGIN_MESSAGE_MAP(CGanttChartWnd, CDialog)
 	ON_REGISTERED_MESSAGE(WM_GTLC_COMPLETIONCHANGE, OnGanttNotifyCompletionChange)
 	ON_REGISTERED_MESSAGE(WM_GTLC_NOTIFYSORT, OnGanttNotifySortChange)
 	ON_REGISTERED_MESSAGE(WM_GTLC_NOTIFYZOOM, OnGanttNotifyZoomChange)
-	ON_REGISTERED_MESSAGE(WM_GTLC_DLGHELP, OnGanttDlgHelp)
 	ON_REGISTERED_MESSAGE(WM_GTLC_GETTASKICON, OnGanttGetTaskIcon)
 	ON_REGISTERED_MESSAGE(WM_GTLC_EDITTASKICON, OnGanttEditTaskIcon)
 	ON_REGISTERED_MESSAGE(WM_GTLC_MOVETASK, OnGanttMoveTask)
@@ -127,30 +127,30 @@ void CGanttChartWnd::OnHelp()
 	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)GetTypeID());
 }
 
-BOOL CGanttChartWnd::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
-{
-	OnHelp();
-	return TRUE;
-}
-
-LRESULT CGanttChartWnd::OnGanttDlgHelp(WPARAM wp, LPARAM lp)
+BOOL CGanttChartWnd::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
 	CString sHelpID(GetTypeID());
 
-	switch (lp)
+	if (lpHelpInfo && CWinClasses::IsDialog((HWND)lpHelpInfo->hItemHandle))
 	{
-	case IDD_PREFERENCES_DIALOG:
-		sHelpID += _T("_PREFS");
-		break;
-
-	case IDD_DEPENDS_DIALOG:
-		switch (wp)
+		switch (lpHelpInfo->iCtrlId)
 		{
-		case GCDDM_ADD:		sHelpID += _T("_NEWDEPEND");	break;
-		case GCDDM_EDIT:	sHelpID += _T("_EDITDEPEND");	break;
-		case GCDDM_DELETE:	sHelpID += _T("_DELETEDEPEND"); break;
+		case IDD_PREFERENCES_DIALOG:
+			sHelpID += _T("_PREFS");
+			break;
+
+		case (IDD_DEPENDS_DIALOG + GCDDM_ADD):
+			sHelpID += _T("_NEWDEPEND");
+			break;
+
+		case (IDD_DEPENDS_DIALOG + GCDDM_EDIT):
+			sHelpID += _T("_EDITDEPEND");
+			break;
+
+		case (IDD_DEPENDS_DIALOG + GCDDM_DELETE):
+			sHelpID += _T("_DELETEDEPEND");
+			break;
 		}
-		break;
 	}
 	
 	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);

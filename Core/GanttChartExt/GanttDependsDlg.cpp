@@ -103,22 +103,23 @@ GCDD_MODE CGanttDependsDlg::GetMode() const
 	return GCDDM_NONE;
 }
 
-BOOL CGanttDependsDlg::Create(GCDD_MODE nMode, CWnd* pOwner)
+BOOL CGanttDependsDlg::Create(GCDD_MODE nMode, CWnd* pParent)
 {
 	// For DoDataExchange
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 	
 	// sanity check
-	ASSERT ((nMode == GCDDM_ADD) || 
+	ASSERT(pParent);
+	ASSERT((nMode == GCDDM_ADD) || 
 			(nMode == GCDDM_EDIT) || 
 			(nMode == GCDDM_DELETE));
 
 	// set mode here so we can handle it in WM_INITDIALOG
 	m_nMode = nMode;
 
-	if (CDialog::Create(IDD_DEPENDS_DIALOG, pOwner))
+	if (CDialog::Create(IDD_DEPENDS_DIALOG, pParent))
 	{
-		SetOwner(pOwner);
+		m_pParentWnd = pParent;
 		return TRUE;
 	}
 
@@ -136,8 +137,8 @@ void CGanttDependsDlg::OnDestroy()
 	if (!IsPickingCompleted())
 		Cancel(FALSE);
 
-	if (GetOwner())
-		GetOwner()->SendMessage(WM_GANTTDEPENDDLG_CLOSE, m_nMode, (LPARAM)GetSafeHwnd());
+	if (m_pParentWnd)
+		m_pParentWnd->SendMessage(WM_GANTTDEPENDDLG_CLOSE, m_nMode, (LPARAM)GetSafeHwnd());
 
 	m_nMode = GCDDM_NONE;
 	
@@ -369,14 +370,17 @@ BOOL CGanttDependsDlg::OnInitDialog()
 	return TRUE;
 }
 
-BOOL CGanttDependsDlg::OnHelpInfo(HELPINFO* /*pHelpInfo*/)
+BOOL CGanttDependsDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
-	CWnd* pOwner = GetOwner();
+	ASSERT(m_pParentWnd);
 
-	if (pOwner)
-		pOwner->SendMessage(WM_GTLC_DLGHELP, m_nMode, IDD_DEPENDS_DIALOG);
-	else
-		ASSERT(0);
+	if (m_pParentWnd)
+	{
+		lpHelpInfo->hItemHandle = *this;
+		lpHelpInfo->iCtrlId = (IDD_DEPENDS_DIALOG + m_nMode);
+
+		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)lpHelpInfo);
+	}
 
 	return TRUE;
 }

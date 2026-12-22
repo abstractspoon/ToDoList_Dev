@@ -29,7 +29,7 @@ public:
 	CGanttDependsDlg(CWnd* pParent = NULL);
 	virtual ~CGanttDependsDlg() {}
 
-	BOOL Create(GCDD_MODE nMode, CWnd* pOwner);
+	BOOL Create(GCDD_MODE nMode, CWnd* pParent);
 	GCDD_MODE GetMode() const;
 
 	// CGanttDependencyEditor interface
