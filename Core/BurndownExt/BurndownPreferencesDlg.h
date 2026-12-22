@@ -77,7 +77,7 @@ protected:
 
 protected:
 	virtual BOOL OnInitDialog();
-	virtual void DoHelp();
+	virtual void DoHelp() { SendHelpToParent(FALSE); }
 
 protected:
 	DECLARE_MESSAGE_MAP()

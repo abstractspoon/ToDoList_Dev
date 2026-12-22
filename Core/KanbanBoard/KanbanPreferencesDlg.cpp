@@ -564,21 +564,6 @@ BOOL CKanbanPreferencesDlg::OnInitDialog()
 	return TRUE;
 }
 
-void CKanbanPreferencesDlg::DoHelp()
-{
-	ASSERT(m_pParentWnd);
-
-	if (m_pParentWnd)
-	{
-		HELPINFO hi = { sizeof(HELPINFO), 0 };
-
-		hi.hItemHandle = *this;
-		hi.iCtrlId = IDD_PREFERENCES_DIALOG;
-
-		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)&hi);
-	}
-}
-
 int CKanbanPreferencesDlg::GetDisplayAttributes(CKanbanAttributeArray& aAttrib, TDC_ATTRIBUTE nExclude) const
 {
 	if (m_page.GetDisplayAttributes(aAttrib) && (nExclude != TDCA_NONE))

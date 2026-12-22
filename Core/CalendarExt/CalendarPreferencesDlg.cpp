@@ -309,18 +309,3 @@ BOOL CCalendarPreferencesDlg::OnInitDialog()
 
 	return TRUE;
 }
-
-void CCalendarPreferencesDlg::DoHelp()
-{
-	ASSERT(m_pParentWnd);
-
-	if (m_pParentWnd)
-	{
-		HELPINFO hi = { sizeof(HELPINFO), 0 };
-
-		hi.hItemHandle = *this;
-		hi.iCtrlId = IDD_PREFERENCES_DIALOG;
-
-		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)&hi);
-	}
-}

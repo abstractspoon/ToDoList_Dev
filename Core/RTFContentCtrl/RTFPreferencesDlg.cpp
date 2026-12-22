@@ -172,21 +172,6 @@ int CRTFPreferencesDlg::DoModal(BOOL bUseMSWord)
 	return CPreferencesDlgBase::DoModal();
 }
 
-void CRTFPreferencesDlg::DoHelp()
-{
-	ASSERT(m_pParentWnd);
-
-	if (m_pParentWnd)
-	{
-		HELPINFO hi = { sizeof(HELPINFO), 0 };
-
-		hi.hItemHandle = *this;
-		hi.iCtrlId = IDD_PREFERENCES_DIALOG;
-
-		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)&hi);
-	}
-}
-
 void CRTFPreferencesDlg::SetFileLinkOption(RE_PASTE nLinkOption, BOOL bPrompt, BOOL bReduceImageColors) 
 { 
 	m_page.SetFileLinkOption(nLinkOption, bPrompt, bReduceImageColors); 

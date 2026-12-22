@@ -110,21 +110,6 @@ BOOL CBurndownPreferencesDlg::OnInitDialog()
 	return TRUE;
 }
 
-void CBurndownPreferencesDlg::DoHelp()
-{
-	ASSERT(m_pParentWnd);
-	
-	if (m_pParentWnd)
-	{
-		HELPINFO hi = { sizeof(HELPINFO), 0 };
-
-		hi.hItemHandle = *this;
-		hi.iCtrlId = IDD_PREFERENCES_DIALOG;
-
-		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)&hi);
-	}
-}
-
 int CBurndownPreferencesDlg::DoModal(BURNDOWN_GRAPH nActiveGraph)
 {
 	m_page.SetActiveGraph(nActiveGraph);

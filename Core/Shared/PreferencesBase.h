@@ -152,6 +152,8 @@ protected:
 	int GetActiveIndex() const { return m_ppHost.GetActiveIndex(); }
 	CPreferencesPageBase* GetActivePage() { return (CPreferencesPageBase*)m_ppHost.GetActivePage(); }
 	int FindPage(CPreferencesPageBase* pPage) { return m_ppHost.FindPage(pPage); }
+	void SendHelpToParent(BOOL bActivePage = TRUE);
+	void SendWinHelp(BOOL bActivePage = TRUE);
 };
 
 #endif // !defined(AFX_PREFERENCESBASE_H__19D0237F_28DC_4B45_9762_DF9B4F7D8492__INCLUDED_)
