@@ -20,6 +20,7 @@
 #include "..\shared\holdredraw.h"
 #include "..\shared\dlgunits.h"
 #include "..\shared\WorkingWeek.h"
+#include "..\shared\WinClasses.h"
 
 #include "..\3rdparty\T64Utils.h"
 #include "..\3rdparty\dibdata.h"
@@ -122,7 +123,6 @@ BEGIN_MESSAGE_MAP(CWorkloadWnd, CDialog)
 	ON_REGISTERED_MESSAGE(WM_WLC_EDITTASKICON, OnWorkloadEditTaskIcon)
 	ON_REGISTERED_MESSAGE(WM_WLC_EDITTASKTITLE, OnWorkloadEditTaskTitle)
 	ON_REGISTERED_MESSAGE(WM_WLC_EDITTASKALLOCATIONS, OnWorkloadEditTaskAllocations)
-	ON_REGISTERED_MESSAGE(WM_WLC_DLGHELP, OnWorkloadDlgHelp)
 	ON_REGISTERED_MESSAGE(WM_WLC_GETTASKICON, OnWorkloadGetTaskIcon)
 	ON_REGISTERED_MESSAGE(WM_WLC_MOVETASK, OnWorkloadMoveTask)
 END_MESSAGE_MAP()
@@ -168,28 +168,25 @@ void CWorkloadWnd::OnNcDestroy()
 
 void CWorkloadWnd::OnHelp()
 {
-	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)GetTypeID());
+	OnHelpInfo(NULL);
 }
 
-BOOL CWorkloadWnd::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
-{
-	OnHelp();
-	return TRUE;
-}
-
-LRESULT CWorkloadWnd::OnWorkloadDlgHelp(WPARAM /*wp*/, LPARAM lp)
+BOOL CWorkloadWnd::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
 	CString sHelpID(GetTypeID());
 
-	switch (lp)
+	if (lpHelpInfo && CWinClasses::IsDialog((HWND)lpHelpInfo->hItemHandle))
 	{
-	case IDD_PREFERENCES_DIALOG:
-		sHelpID += _T("_PREFS");
-		break;
+		switch (lpHelpInfo->iCtrlId)
+		{
+		case IDD_PREFERENCES_DIALOG:
+			sHelpID += _T("_PREFS");
+			break;
 
-	case IDD_EDITALLOCATIONS_DIALOG:
-		sHelpID += _T("_EDITALLOC");
-		break;
+		case IDD_EDITALLOCATIONS_DIALOG:
+			sHelpID += _T("_EDITALLOC");
+			break;
+		}
 	}
 
 	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);

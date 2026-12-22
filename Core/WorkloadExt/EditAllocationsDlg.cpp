@@ -3,7 +3,6 @@
 
 #include "stdafx.h"
 #include "resource.h"
-#include "WorkloadMsg.h"
 #include "EditAllocationsDlg.h"
 
 #include "..\Shared\Misc.h"
@@ -71,12 +70,17 @@ const WORKLOADITEM& CEditAllocationsDlg::GetAllocations() const
 	return m_lcAllocations.GetAllocations();
 }
 
-BOOL CEditAllocationsDlg::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
+BOOL CEditAllocationsDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
-	if (m_pParentWnd)
-		m_pParentWnd->SendMessage(WM_WLC_DLGHELP, 0, IDD_EDITALLOCATIONS_DIALOG);
-	else
-		ASSERT(0);
+	ASSERT(m_pParentWnd);
 
-	return TRUE; // always
+	if (m_pParentWnd)
+	{
+		lpHelpInfo->hItemHandle = *this;
+		lpHelpInfo->iCtrlId = IDD_EDITALLOCATIONS_DIALOG;
+
+		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)lpHelpInfo);
+	}
+
+	return TRUE;
 }

@@ -129,7 +129,6 @@ protected:
 
 	afx_msg LRESULT OnWorkloadEditTaskIcon(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnWorkloadEditTaskTitle(WPARAM wp, LPARAM lp);
-	afx_msg LRESULT OnWorkloadDlgHelp(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnWorkloadGetTaskIcon(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnWorkloadMoveTask(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnWorkloadEditTaskAllocations(WPARAM wp, LPARAM lp);

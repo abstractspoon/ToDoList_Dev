@@ -4,7 +4,6 @@
 #include "stdafx.h"
 #include "resource.h"
 #include "WorkloadPreferencesDlg.h"
-#include "WorkloadMsg.h"
 #include "Workloadstatic.h"
 
 #include "..\shared\dialoghelper.h"
@@ -253,7 +252,14 @@ BOOL CWorkloadPreferencesDlg::OnInitDialog()
 void CWorkloadPreferencesDlg::DoHelp()
 {
 	ASSERT(m_pParentWnd);
-	
+
 	if (m_pParentWnd)
-		m_pParentWnd->SendMessage(WM_WLC_DLGHELP);
+	{
+		HELPINFO hi = { sizeof(HELPINFO), 0 };
+
+		hi.hItemHandle = *this;
+		hi.iCtrlId = IDD_PREFERENCES_DIALOG;
+
+		m_pParentWnd->SendMessage(WM_HELP, 0, (LPARAM)&hi);
+	}
 }
