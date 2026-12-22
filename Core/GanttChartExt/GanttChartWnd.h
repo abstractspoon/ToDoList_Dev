@@ -9,7 +9,7 @@
 
 #include "GanttCtrl.h"
 #include "GanttPreferencesDlg.h"
-#include "GanttCreateDependsDlg.h"
+#include "GanttDependsDlg.h"
 #include "GanttDateRangeSlider.h"
 #include "GanttDisplayComboBox.h"
 #include "GanttSnapComboBox.h"
@@ -72,7 +72,7 @@ protected:
 	CGanttCtrl m_ctrlGantt;
 	CGanttDisplayComboBox m_cbDisplayOptions;
 	CGanttPreferencesDlg m_dlgPrefs;
-	CGanttCreateDependsDlg m_dlgDepends;
+	CGanttDependsDlg m_dlgDepends;
 	CEnToolBar m_toolbar;
 	CToolbarHelper m_tbHelper;
 	CGanttDateRangeSlider m_sliderDateRange;
