@@ -103,6 +103,7 @@ public:
 	void DeleteAll();
 	void RemoveDeletedItems();
 	void SetModified(const CTDCAttributeMap& mapAttribIDs, BOOL bAllowResort);
+	DWORD GetHelpID() const;
 
 	BOOL SetGroupBy(TDC_COLUMN nGroupBy, BOOL bSortGroupsAscending = -1, BOOL bSortNoneGroupBelow = -1);
 	BOOL CanGroupBy(TDC_COLUMN nGroupBy, BOOL bCheckVisibility) const;
@@ -166,7 +167,6 @@ protected:
 	void SetTasksImageList(HIMAGELIST hil, BOOL bState, BOOL bOn = TRUE);
 	HWND Tasks() const { return m_lcTasks; }
 	GM_ITEMSTATE GetColumnItemState(int nItem) const;
-	DWORD GetHelpID() const;
 	BOOL DoSaveToImage(CBitmap& bmImage, COLORREF crDivider);
 	LPCTSTR GetDebugName() const { return _T("ListView"); }
 

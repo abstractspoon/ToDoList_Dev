@@ -760,11 +760,7 @@ void CToDoListApp::DoHelp(UINT nHelpID)
 	CString sHelpID;
 
 	// nHelpID may already be the address of a literal string
-	if (nHelpID == 0)
-	{
-		return; // Unknown request
-	}
-	else if (HIWORD(nHelpID))
+	if (HIWORD(nHelpID))
 	{
 		sHelpID = (LPCTSTR)nHelpID;
 	}
@@ -772,6 +768,7 @@ void CToDoListApp::DoHelp(UINT nHelpID)
 	{
 #define CASE(id) case id: sHelpID = #id; break;
 		
+		// Dialogs only to avoid conflicts with control IDs
 		switch (nHelpID)
 		{
 			CASE(IDD_ABOUT_DIALOG)               

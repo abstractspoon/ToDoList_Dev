@@ -108,7 +108,9 @@ const int INFOTIPOFFSET			= GraphicsMisc::ScaleByDPIFactor(16);
 
 /////////////////////////////////////////////////////////////////////////////
 
-const DWORD IDD_TODOCTRL_DIALOG = (DWORD)(LPCTSTR)_T("IDD_TODOCTRL_DIALOG");
+// Help IDs
+const DWORD IDD_TODOCTRL_DIALOG  = (DWORD)(LPCTSTR)_T("IDD_TODOCTRL_DIALOG");
+const DWORD IDC_PROJECTNAME_CTRL = (DWORD)(LPCTSTR)_T("IDC_PROJECTNAME_CTRL");
 
 /////////////////////////////////////////////////////////////////////////////
 
@@ -5303,11 +5305,17 @@ LRESULT CToDoCtrl::OnCommentsDoHelp(WPARAM /*wParam*/, LPARAM lParam)
 	return 0L;
 }
 
-BOOL CToDoCtrl::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
+BOOL CToDoCtrl::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
-	if (!m_ctrlComments.HasFocus())
-		AfxGetApp()->WinHelp(IDD_TODOCTRL_DIALOG);
+	switch (lpHelpInfo->iCtrlId)
+	{
+	case IDC_PROJECTNAME:
+		AfxGetApp()->WinHelp(IDC_PROJECTNAME_CTRL);
+		return TRUE;
+	}
 
+	// All else
+	AfxGetApp()->WinHelp(IDD_TODOCTRL_DIALOG);
 	return TRUE;
 }
 
