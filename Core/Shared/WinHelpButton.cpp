@@ -70,8 +70,8 @@ BOOL CWinHelpButton::GetAutoPosition(const CWnd* pParent, CRect& rPos)
 		return FALSE;
 	}
 
+	// Bottom-left
 	CDlgUnits dlu(pParent, TRUE);
-	
 	pParent->GetClientRect(rPos);
 	
 	rPos.DeflateRect(dlu.ToPixelsX(7), dlu.ToPixelsY(7));

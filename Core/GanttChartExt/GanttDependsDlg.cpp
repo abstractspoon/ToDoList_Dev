@@ -73,7 +73,8 @@ CGanttDependsDlg::CGanttDependsDlg(CWnd* pParent)
 	m_dwNewToTaskID(0),
 	m_nStage(GCDDS_PICKINGCANCELLED),
 	m_nMode(GCDDM_NONE),
-	m_icon(IDR_GANTTCHART)
+	m_icon(IDR_GANTTCHART),
+	m_btnHelp(0, FALSE)
 {
 	m_sCurStage = _T("");
 }
@@ -90,18 +91,10 @@ void CGanttDependsDlg::DoDataExchange(CDataExchange* pDX)
 BEGIN_MESSAGE_MAP(CGanttDependsDlg, CDialog)
 	ON_WM_DESTROY()
 	ON_WM_HELPINFO()
+	ON_CONTROL(BN_CLICKED, IDHELP, OnHelpBtnClick)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
-
-GCDD_MODE CGanttDependsDlg::GetMode() const
-{ 
-	if (GetSafeHwnd())
-		return m_nMode;
-	
-	// else
-	return GCDDM_NONE;
-}
 
 BOOL CGanttDependsDlg::Create(GCDD_MODE nMode, CWnd* pParent)
 {
@@ -128,6 +121,59 @@ BOOL CGanttDependsDlg::Create(GCDD_MODE nMode, CWnd* pParent)
 	m_nMode = GCDDM_NONE;
 
 	return FALSE;
+}
+
+BOOL CGanttDependsDlg::OnInitDialog() 
+{
+	CDialog::OnInitDialog();
+
+	CLocalizer::EnableTranslation(*GetDlgItem(IDC_CURRENTSTAGE), FALSE);
+
+	VERIFY(m_btnHelp.Create(IDHELP, this));
+		
+	// reset state
+	m_dwFromTaskID = m_dwCurToTaskID = m_dwNewToTaskID = 0;
+
+	// set initial stage and dialog title
+	CEnString sTitle;
+
+	switch (m_nMode)
+	{
+	case GCDDM_ADD:
+		m_nStage = GCDDS_PICKINGFROMTASK;
+		sTitle.LoadString(IDS_CREATEDEPEND_TITLE);
+		break;
+
+	case GCDDM_EDIT:
+		m_nStage = GCDDS_PICKINGFROMDEPEND;
+		sTitle.LoadString(IDS_EDITDEPEND_TITLE);
+		break;
+		
+	case GCDDM_DELETE:
+		m_nStage = GCDDS_PICKINGFROMDEPEND;
+		sTitle.LoadString(IDS_DELETEDEPEND_TITLE);
+		break;
+		
+	default:
+		ASSERT(0);
+	}
+
+	SetWindowText(sTitle);
+	SetIcon(m_icon, FALSE);
+	UpdatePrompt();
+
+	CDependsDlgHookMgr::Initialise(this);
+
+	return TRUE;
+}
+
+GCDD_MODE CGanttDependsDlg::GetMode() const
+{ 
+	if (GetSafeHwnd())
+		return m_nMode;
+	
+	// else
+	return GCDDM_NONE;
 }
 
 void CGanttDependsDlg::OnDestroy() 
@@ -328,48 +374,6 @@ BOOL CGanttDependsDlg::IsPicking() const
 			IsPickingFromDependency()); 
 }
 
-BOOL CGanttDependsDlg::OnInitDialog() 
-{
-	CDialog::OnInitDialog();
-
-	CLocalizer::EnableTranslation(*GetDlgItem(IDC_CURRENTSTAGE), FALSE);
-	
-	// reset state
-	m_dwFromTaskID = m_dwCurToTaskID = m_dwNewToTaskID = 0;
-
-	// set initial stage and dialog title
-	CEnString sTitle;
-
-	switch (m_nMode)
-	{
-	case GCDDM_ADD:
-		m_nStage = GCDDS_PICKINGFROMTASK;
-		sTitle.LoadString(IDS_CREATEDEPEND_TITLE);
-		break;
-
-	case GCDDM_EDIT:
-		m_nStage = GCDDS_PICKINGFROMDEPEND;
-		sTitle.LoadString(IDS_EDITDEPEND_TITLE);
-		break;
-		
-	case GCDDM_DELETE:
-		m_nStage = GCDDS_PICKINGFROMDEPEND;
-		sTitle.LoadString(IDS_DELETEDEPEND_TITLE);
-		break;
-		
-	default:
-		ASSERT(0);
-	}
-
-	SetWindowText(sTitle);
-	SetIcon(m_icon, FALSE);
-	UpdatePrompt();
-
-	CDependsDlgHookMgr::Initialise(this);
-
-	return TRUE;
-}
-
 BOOL CGanttDependsDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
 {
 	ASSERT(m_pParentWnd);
@@ -383,6 +387,18 @@ BOOL CGanttDependsDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
 	}
 
 	return TRUE;
+}
+
+void CGanttDependsDlg::OnHelpBtnClick()
+{
+	ASSERT(m_pParentWnd);
+
+	HELPINFO hi = { sizeof(HELPINFO), 0 };
+
+	hi.dwContextId = HELPINFO_WINDOW;
+	::GetCursorPos(&hi.MousePos);
+
+	OnHelpInfo(&hi);
 }
 
 void CGanttDependsDlg::UpdatePrompt()

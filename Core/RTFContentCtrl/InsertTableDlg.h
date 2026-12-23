@@ -9,6 +9,7 @@
 /////////////////////////////////////////////////////////////////////////////
 
 #include "..\shared\icon.h"
+#include "..\shared\WinHelpButton.h"
 
 /////////////////////////////////////////////////////////////////////////////
 // CInsertTableDlg dialog
@@ -28,6 +29,7 @@ protected:
 	CComboBox m_cbCols;
 	CComboBox m_cbRows;
 	CIcon m_icon;
+	CWinHelpButton m_btnHelp;
 
 	int		m_nNumRows;
 	int		m_nNumCols;
@@ -39,6 +41,7 @@ protected:
 
 protected:
 	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
+	afx_msg void OnHelpBtnClick();
 	DECLARE_MESSAGE_MAP()
 };
 

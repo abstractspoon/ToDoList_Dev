@@ -10,6 +10,7 @@
 
 #include "..\shared\RichEditHelper.h"
 #include "..\shared\icon.h"
+#include "..\shared\WinHelpButton.h"
 
 /////////////////////////////////////////////////////////////////////////////
 // CCreateFileLinkDlg dialog
@@ -30,6 +31,7 @@ protected:
 	int		m_nLinkOption;
 	CString m_sRefFile;
 	CIcon m_icon;
+	CWinHelpButton m_btnHelp;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
@@ -37,6 +39,7 @@ protected:
 
 protected:
 	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
+	afx_msg void OnHelpBtnClick();
 	DECLARE_MESSAGE_MAP()
 };
 

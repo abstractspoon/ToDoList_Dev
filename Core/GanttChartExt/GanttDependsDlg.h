@@ -10,6 +10,7 @@
 #include "GanttStruct.h"
 
 #include "..\shared\icon.h"
+#include "..\shared\WinHelpButton.h"
 
 /////////////////////////////////////////////////////////////////////////////
 
@@ -60,6 +61,7 @@ protected:
 	DWORD m_dwFromTaskID, m_dwCurToTaskID, m_dwNewToTaskID;
 	GCDD_MODE m_nMode;
 	CIcon m_icon;
+	CWinHelpButton m_btnHelp;
 
 	enum GCDD_STAGE
 	{
@@ -80,7 +82,7 @@ protected:
 protected:
 	afx_msg void OnDestroy();
 	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
-
+	afx_msg void OnHelpBtnClick();
 	DECLARE_MESSAGE_MAP()
 
 protected:
