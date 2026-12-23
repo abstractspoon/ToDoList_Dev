@@ -21,7 +21,8 @@ CInsertTableDlg::CInsertTableDlg(CWnd* pParent)
 	m_nNumRows(4), 
 	m_nNumCols(4), 
 	m_nColWidth(3),
-	m_icon(IDR_RTFCOMMENTS)
+	m_icon(IDR_RTFCOMMENTS),
+	m_btnHelp(0, FALSE)
 {
 }
 
@@ -64,6 +65,7 @@ void CInsertTableDlg::DoDataExchange(CDataExchange* pDX)
 
 BEGIN_MESSAGE_MAP(CInsertTableDlg, CDialog)
 	ON_WM_HELPINFO()
+	ON_CONTROL(BN_CLICKED, IDHELP, OnHelpBtnClick)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -72,8 +74,10 @@ BOOL CInsertTableDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 	
+	VERIFY(m_btnHelp.Create(IDHELP, this));
+
 	SetIcon(m_icon, FALSE);
-	
+
 	return TRUE;  
 }
 
@@ -90,4 +94,16 @@ BOOL CInsertTableDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
 	}
 
 	return TRUE;
+}
+
+void CInsertTableDlg::OnHelpBtnClick()
+{
+	ASSERT(m_pParentWnd);
+
+	HELPINFO hi = { sizeof(HELPINFO), 0 };
+
+	hi.dwContextId = HELPINFO_WINDOW;
+	::GetCursorPos(&hi.MousePos);
+
+	OnHelpInfo(&hi);
 }

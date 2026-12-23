@@ -28,7 +28,8 @@ CCreateFileLinkDlg::CCreateFileLinkDlg(LPCTSTR szRefFile, RE_PASTE nLinkOption, 
 	m_nLinkOption(nLinkOption), 
 	m_bMakeDefault(bDefault),
 	m_bReduceImageColors(bReduceColors),
-	m_icon(IDR_RTFCOMMENTS)
+	m_icon(IDR_RTFCOMMENTS),
+	m_btnHelp(0, FALSE)
 {
 	ASSERT(COSVersion() != OSV_LINUX);
 }
@@ -44,6 +45,7 @@ void CCreateFileLinkDlg::DoDataExchange(CDataExchange* pDX)
 
 BEGIN_MESSAGE_MAP(CCreateFileLinkDlg, CDialog)
 	ON_WM_HELPINFO()
+	ON_CONTROL(BN_CLICKED, IDHELP, OnHelpBtnClick)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -51,6 +53,8 @@ END_MESSAGE_MAP()
 BOOL CCreateFileLinkDlg::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+	
+	VERIFY(m_btnHelp.Create(IDHELP, this));
 
 	// Disable the 'display image file' if no ref file or ref file is not an image
 	if (CEnBitmap::GetFileType(m_sRefFile) == FT_UNKNOWN)
@@ -109,4 +113,16 @@ BOOL CCreateFileLinkDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
 	}
 
 	return TRUE;
+}
+
+void CCreateFileLinkDlg::OnHelpBtnClick()
+{
+	ASSERT(m_pParentWnd);
+
+	HELPINFO hi = { sizeof(HELPINFO), 0 };
+
+	hi.dwContextId = HELPINFO_WINDOW;
+	::GetCursorPos(&hi.MousePos);
+
+	OnHelpInfo(&hi);
 }
