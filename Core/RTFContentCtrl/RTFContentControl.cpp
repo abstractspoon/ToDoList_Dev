@@ -63,8 +63,6 @@ CRTFContentControl::CRTFContentControl(CRtfHtmlConverter& rtfHtml)
 {
 	// add custom protocol to comments field for linking to task IDs
 	m_rtf.AddProtocol(TDL_LINK, TRUE);
-
-	CWinHelpButton::SetDefaultTooltip(CEnString(ID_HELP));
 }
 
 CRTFContentControl::~CRTFContentControl()
