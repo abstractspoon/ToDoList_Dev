@@ -10,6 +10,7 @@
 #include "EditAllocationsListCtrl.h"
 
 #include "..\shared\Icon.h"
+#include "..\shared\WinHelpButton.h"
 
 /////////////////////////////////////////////////////////////////////////////
 
@@ -25,6 +26,7 @@ protected:
 	CString	m_sTaskTitle;
 	CString	m_sAllocTo;
 	CIcon m_icon;
+	CWinHelpButton m_btnHelp;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
@@ -32,6 +34,7 @@ protected:
 
 protected:
 	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
+	afx_msg void OnHelpBtnClick();
 	DECLARE_MESSAGE_MAP()
 };
 

@@ -20,7 +20,8 @@ CEditAllocationsDlg::CEditAllocationsDlg(const WORKLOADITEM& wi, const CStringAr
 	: 
 	CDialog(IDD_EDITALLOCATIONS_DIALOG, pParent),
 	m_lcAllocations(wi, aAllocTo),
-	m_icon(IDR_WORKLOAD)
+	m_icon(IDR_WORKLOAD),
+	m_btnHelp(0, FALSE)
 {
 	m_sTaskTitle = wi.sTitle;
 	m_sAllocTo = szAllocTo;
@@ -36,6 +37,7 @@ void CEditAllocationsDlg::DoDataExchange(CDataExchange* pDX)
 
 BEGIN_MESSAGE_MAP(CEditAllocationsDlg, CDialog)
 	ON_WM_HELPINFO()
+	ON_CONTROL(BN_CLICKED, IDHELP, OnHelpBtnClick)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -44,6 +46,8 @@ BOOL CEditAllocationsDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 	
+	VERIFY(m_btnHelp.Create(IDHELP, this));
+
 	if (!m_sAllocTo.IsEmpty())
 	{
 		int nAllocTo = m_lcAllocations.FindItemFromLabel(m_sAllocTo);
@@ -83,4 +87,16 @@ BOOL CEditAllocationsDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
 	}
 
 	return TRUE;
+}
+
+void CEditAllocationsDlg::OnHelpBtnClick()
+{
+	ASSERT(m_pParentWnd);
+
+	HELPINFO hi = { sizeof(HELPINFO), 0 };
+
+	hi.dwContextId = HELPINFO_WINDOW;
+	::GetCursorPos(&hi.MousePos);
+
+	OnHelpInfo(&hi);
 }
