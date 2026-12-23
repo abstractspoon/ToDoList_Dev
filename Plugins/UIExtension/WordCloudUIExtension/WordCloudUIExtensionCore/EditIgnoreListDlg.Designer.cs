@@ -31,6 +31,7 @@
 			this.IgnoredWords = new System.Windows.Forms.TextBox();
 			this.OK = new System.Windows.Forms.Button();
 			this.Cancel = new System.Windows.Forms.Button();
+			this.Help = new Abstractspoon.Tdl.PluginHelpers.HelpButton();
 			this.SuspendLayout();
 			// 
 			// IgnoredWords
@@ -62,12 +63,22 @@
 			this.Cancel.Text = "Cancel";
 			this.Cancel.UseVisualStyleBackColor = true;
 			// 
+			// Help
+			// 
+			this.Help.Location = new System.Drawing.Point(10, 229);
+			this.Help.Name = "Help";
+			this.Help.Size = new System.Drawing.Size(23, 23);
+			this.Help.TabIndex = 16;
+			this.Help.Text = "helpButton1";
+			this.Help.UseVisualStyleBackColor = true;
+			// 
 			// EditIgnoreListDlg
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.CancelButton = this.Cancel;
 			this.ClientSize = new System.Drawing.Size(284, 261);
+			this.Controls.Add(this.Help);
 			this.Controls.Add(this.Cancel);
 			this.Controls.Add(this.OK);
 			this.Controls.Add(this.IgnoredWords);
@@ -87,5 +98,6 @@
 		private System.Windows.Forms.TextBox IgnoredWords;
 		private System.Windows.Forms.Button OK;
 		private System.Windows.Forms.Button Cancel;
+		private Abstractspoon.Tdl.PluginHelpers.HelpButton Help;
 	}
 }

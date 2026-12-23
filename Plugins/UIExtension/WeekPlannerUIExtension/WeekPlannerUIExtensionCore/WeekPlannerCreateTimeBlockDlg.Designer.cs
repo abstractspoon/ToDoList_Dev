@@ -36,6 +36,7 @@
 			this.m_Error = new System.Windows.Forms.Label();
 			this.m_TaskId = new System.Windows.Forms.Label();
 			this.label1 = new System.Windows.Forms.Label();
+			this.Help = new Abstractspoon.Tdl.PluginHelpers.HelpButton();
 			this.m_Attributes = new WeekPlannerUIExtension.WeekPlannerTimeBlockAttributesPage();
 			this.SuspendLayout();
 			// 
@@ -87,10 +88,11 @@
 			this.m_TaskCombo.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Append;
 			this.m_TaskCombo.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
 			this.m_TaskCombo.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+			this.m_TaskCombo.Font = new System.Drawing.Font("Tahoma", 8.25F);
 			this.m_TaskCombo.FormattingEnabled = true;
 			this.m_TaskCombo.Location = new System.Drawing.Point(129, 9);
 			this.m_TaskCombo.Name = "m_TaskCombo";
-			this.m_TaskCombo.Size = new System.Drawing.Size(232, 21);
+			this.m_TaskCombo.Size = new System.Drawing.Size(232, 22);
 			this.m_TaskCombo.TabIndex = 0;
 			this.m_TaskCombo.SelectedValueChanged += new System.EventHandler(this.OnTaskComboSelChange);
 			// 
@@ -124,6 +126,15 @@
 			this.label1.TabIndex = 15;
 			this.label1.Text = "Task ID";
 			// 
+			// Help
+			// 
+			this.Help.Location = new System.Drawing.Point(7, 254);
+			this.Help.Name = "Help";
+			this.Help.Size = new System.Drawing.Size(23, 23);
+			this.Help.TabIndex = 17;
+			this.Help.Text = "helpButton1";
+			this.Help.UseVisualStyleBackColor = true;
+			// 
 			// m_Attributes
 			// 
 			this.m_Attributes.Location = new System.Drawing.Point(3, 57);
@@ -138,6 +149,7 @@
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.CancelButton = this.Cancel;
 			this.ClientSize = new System.Drawing.Size(373, 286);
+			this.Controls.Add(this.Help);
 			this.Controls.Add(this.label3);
 			this.Controls.Add(this.m_TaskCombo);
 			this.Controls.Add(this.label1);
@@ -170,5 +182,6 @@
 		private System.Windows.Forms.Label m_Error;
 		private System.Windows.Forms.Label m_TaskId;
 		private System.Windows.Forms.Label label1;
+		private Abstractspoon.Tdl.PluginHelpers.HelpButton Help;
 	}
 }

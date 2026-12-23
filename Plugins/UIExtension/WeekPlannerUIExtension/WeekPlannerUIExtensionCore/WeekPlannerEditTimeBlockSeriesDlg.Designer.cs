@@ -36,6 +36,7 @@
 			this.m_Error = new System.Windows.Forms.Label();
 			this.m_TaskId = new System.Windows.Forms.Label();
 			this.label1 = new System.Windows.Forms.Label();
+			this.Help = new Abstractspoon.Tdl.PluginHelpers.HelpButton();
 			this.m_Attributes = new WeekPlannerUIExtension.WeekPlannerTimeBlockAttributesPage();
 			this.SuspendLayout();
 			// 
@@ -118,6 +119,16 @@
 			this.label1.TabIndex = 20;
 			this.label1.Text = "Task ID";
 			// 
+			// Help
+			// 
+			this.Help.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.Help.Location = new System.Drawing.Point(6, 255);
+			this.Help.Name = "Help";
+			this.Help.Size = new System.Drawing.Size(23, 23);
+			this.Help.TabIndex = 22;
+			this.Help.Text = "helpButton1";
+			this.Help.UseVisualStyleBackColor = true;
+			// 
 			// m_Attributes
 			// 
 			this.m_Attributes.Location = new System.Drawing.Point(3, 57);
@@ -131,6 +142,7 @@
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(373, 287);
+			this.Controls.Add(this.Help);
 			this.Controls.Add(this.label3);
 			this.Controls.Add(this.m_TaskTitle);
 			this.Controls.Add(this.label1);
@@ -163,5 +175,6 @@
 		private System.Windows.Forms.Label m_Error;
 		private System.Windows.Forms.Label m_TaskId;
 		private System.Windows.Forms.Label label1;
+		private Abstractspoon.Tdl.PluginHelpers.HelpButton Help;
 	}
 }

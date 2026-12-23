@@ -47,21 +47,24 @@
 			// 
 			// m_TypeCombo
 			// 
+			this.m_TypeCombo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
 			this.m_TypeCombo.FormattingEnabled = true;
-			this.m_TypeCombo.Location = new System.Drawing.Point(111, 80);
+			this.m_TypeCombo.Location = new System.Drawing.Point(116, 80);
 			this.m_TypeCombo.Name = "m_TypeCombo";
 			this.m_TypeCombo.Size = new System.Drawing.Size(173, 21);
 			this.m_TypeCombo.TabIndex = 11;
 			// 
 			// m_TextBox
 			// 
-			this.m_TextBox.Location = new System.Drawing.Point(111, 56);
+			this.m_TextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+			this.m_TextBox.Location = new System.Drawing.Point(116, 56);
 			this.m_TextBox.Name = "m_TextBox";
 			this.m_TextBox.Size = new System.Drawing.Size(173, 20);
 			this.m_TextBox.TabIndex = 8;
 			// 
 			// m_ThicknessCombo
 			// 
+			this.m_ThicknessCombo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
 			this.m_ThicknessCombo.FormattingEnabled = true;
 			this.m_ThicknessCombo.Items.AddRange(new object[] {
             "1",
@@ -69,7 +72,7 @@
             "3",
             "4",
             "5"});
-			this.m_ThicknessCombo.Location = new System.Drawing.Point(111, 31);
+			this.m_ThicknessCombo.Location = new System.Drawing.Point(116, 31);
 			this.m_ThicknessCombo.Name = "m_ThicknessCombo";
 			this.m_ThicknessCombo.Size = new System.Drawing.Size(173, 21);
 			this.m_ThicknessCombo.TabIndex = 5;
@@ -116,9 +119,10 @@
 			// 
 			// m_ColorButton
 			// 
+			this.m_ColorButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
 			this.m_ColorButton.Color = System.Drawing.Color.Empty;
 			this.m_ColorButton.ForeColor = System.Drawing.SystemColors.ControlText;
-			this.m_ColorButton.Location = new System.Drawing.Point(209, 3);
+			this.m_ColorButton.Location = new System.Drawing.Point(214, 3);
 			this.m_ColorButton.Name = "m_ColorButton";
 			this.m_ColorButton.Size = new System.Drawing.Size(75, 23);
 			this.m_ColorButton.TabIndex = 2;
@@ -132,7 +136,7 @@
 			this.m_ColorCheckBox.Checked = true;
 			this.m_ColorCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.m_ColorCheckBox.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.m_ColorCheckBox.Location = new System.Drawing.Point(0, 8);
+			this.m_ColorCheckBox.Location = new System.Drawing.Point(3, 8);
 			this.m_ColorCheckBox.Margin = new System.Windows.Forms.Padding(2);
 			this.m_ColorCheckBox.Name = "m_ColorCheckBox";
 			this.m_ColorCheckBox.Size = new System.Drawing.Size(56, 17);
@@ -146,7 +150,7 @@
 			this.m_ThicknessCheckBox.Checked = true;
 			this.m_ThicknessCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.m_ThicknessCheckBox.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.m_ThicknessCheckBox.Location = new System.Drawing.Point(0, 32);
+			this.m_ThicknessCheckBox.Location = new System.Drawing.Point(3, 32);
 			this.m_ThicknessCheckBox.Margin = new System.Windows.Forms.Padding(2);
 			this.m_ThicknessCheckBox.Name = "m_ThicknessCheckBox";
 			this.m_ThicknessCheckBox.Size = new System.Drawing.Size(75, 17);
@@ -160,7 +164,7 @@
 			this.m_TextCheckBox.Checked = true;
 			this.m_TextCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.m_TextCheckBox.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.m_TextCheckBox.Location = new System.Drawing.Point(0, 57);
+			this.m_TextCheckBox.Location = new System.Drawing.Point(3, 57);
 			this.m_TextCheckBox.Margin = new System.Windows.Forms.Padding(2);
 			this.m_TextCheckBox.Name = "m_TextCheckBox";
 			this.m_TextCheckBox.Size = new System.Drawing.Size(52, 17);
@@ -174,7 +178,7 @@
 			this.m_TypeCheckBox.Checked = true;
 			this.m_TypeCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.m_TypeCheckBox.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.m_TypeCheckBox.Location = new System.Drawing.Point(0, 82);
+			this.m_TypeCheckBox.Location = new System.Drawing.Point(3, 82);
 			this.m_TypeCheckBox.Margin = new System.Windows.Forms.Padding(2);
 			this.m_TypeCheckBox.Name = "m_TypeCheckBox";
 			this.m_TypeCheckBox.Size = new System.Drawing.Size(50, 17);
@@ -188,7 +192,7 @@
 			this.m_ArrowsCheckBox.Checked = true;
 			this.m_ArrowsCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.m_ArrowsCheckBox.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.m_ArrowsCheckBox.Location = new System.Drawing.Point(0, 107);
+			this.m_ArrowsCheckBox.Location = new System.Drawing.Point(3, 107);
 			this.m_ArrowsCheckBox.Margin = new System.Windows.Forms.Padding(2);
 			this.m_ArrowsCheckBox.Name = "m_ArrowsCheckBox";
 			this.m_ArrowsCheckBox.Size = new System.Drawing.Size(58, 17);
@@ -208,9 +212,10 @@
 			// 
 			// m_ArrowsCombo
 			// 
+			this.m_ArrowsCombo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
 			this.m_ArrowsCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.m_ArrowsCombo.FormattingEnabled = true;
-			this.m_ArrowsCombo.Location = new System.Drawing.Point(111, 105);
+			this.m_ArrowsCombo.Location = new System.Drawing.Point(116, 105);
 			this.m_ArrowsCombo.Name = "m_ArrowsCombo";
 			this.m_ArrowsCombo.SelectedOption = EvidenceBoardUIExtension.UserLinkAttributes.EndArrows.None;
 			this.m_ArrowsCombo.Size = new System.Drawing.Size(173, 21);
@@ -236,7 +241,7 @@
 			this.Controls.Add(this.m_ArrowsCheckBox);
 			this.Controls.Add(this.m_ArrowsCombo);
 			this.Name = "EvidenceBoardLinkAttributesPage";
-			this.Size = new System.Drawing.Size(286, 130);
+			this.Size = new System.Drawing.Size(291, 130);
 			this.ResumeLayout(false);
 			this.PerformLayout();
 

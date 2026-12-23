@@ -34,8 +34,9 @@
 			this.label5 = new System.Windows.Forms.Label();
 			this.label1 = new System.Windows.Forms.Label();
 			this.m_TaskId = new System.Windows.Forms.Label();
-			this.m_TaskCombo = new Abstractspoon.Tdl.PluginHelpers.TaskComboBox();
 			this.m_Error = new System.Windows.Forms.Label();
+			this.Help = new Abstractspoon.Tdl.PluginHelpers.HelpButton();
+			this.m_TaskCombo = new Abstractspoon.Tdl.PluginHelpers.TaskComboBox();
 			this.m_Attributes = new LoggedTimeUIExtension.LoggedEntryAttributesPage();
 			this.SuspendLayout();
 			// 
@@ -101,25 +102,36 @@
 			this.m_TaskId.TabIndex = 14;
 			this.m_TaskId.Text = "label2";
 			// 
+			// m_Error
+			// 
+			this.m_Error.ForeColor = System.Drawing.Color.Red;
+			this.m_Error.Location = new System.Drawing.Point(32, 289);
+			this.m_Error.Name = "m_Error";
+			this.m_Error.Size = new System.Drawing.Size(145, 38);
+			this.m_Error.TabIndex = 13;
+			this.m_Error.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// Help
+			// 
+			this.Help.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.Help.Location = new System.Drawing.Point(7, 297);
+			this.Help.Name = "Help";
+			this.Help.Size = new System.Drawing.Size(23, 23);
+			this.Help.TabIndex = 15;
+			this.Help.Text = "helpButton1";
+			this.Help.UseVisualStyleBackColor = true;
+			// 
 			// m_TaskCombo
 			// 
 			this.m_TaskCombo.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Append;
 			this.m_TaskCombo.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
 			this.m_TaskCombo.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+			this.m_TaskCombo.Font = new System.Drawing.Font("Tahoma", 8.25F);
 			this.m_TaskCombo.FormattingEnabled = true;
 			this.m_TaskCombo.Location = new System.Drawing.Point(109, 9);
 			this.m_TaskCombo.Name = "m_TaskCombo";
-			this.m_TaskCombo.Size = new System.Drawing.Size(226, 21);
+			this.m_TaskCombo.Size = new System.Drawing.Size(226, 22);
 			this.m_TaskCombo.TabIndex = 0;
-			// 
-			// m_Error
-			// 
-			this.m_Error.ForeColor = System.Drawing.Color.Red;
-			this.m_Error.Location = new System.Drawing.Point(7, 289);
-			this.m_Error.Name = "m_Error";
-			this.m_Error.Size = new System.Drawing.Size(170, 38);
-			this.m_Error.TabIndex = 13;
-			this.m_Error.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// m_Attributes
 			// 
@@ -137,6 +149,7 @@
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.CancelButton = this.Cancel;
 			this.ClientSize = new System.Drawing.Size(344, 329);
+			this.Controls.Add(this.Help);
 			this.Controls.Add(this.m_TaskId);
 			this.Controls.Add(this.m_Error);
 			this.Controls.Add(this.label1);
@@ -169,5 +182,6 @@
 		private System.Windows.Forms.Label label1;
 		private System.Windows.Forms.Label m_TaskId;
 		private System.Windows.Forms.Label m_Error;
+		private Abstractspoon.Tdl.PluginHelpers.HelpButton Help;
 	}
 }
