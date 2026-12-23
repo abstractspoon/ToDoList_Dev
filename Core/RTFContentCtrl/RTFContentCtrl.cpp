@@ -53,7 +53,6 @@ BOOL CRTFContentCtrlApp::InitInstance()
 
 	// Set this before anything else
 	CWinHelpButton::SetDefaultIcon(LoadIcon(IDI_HELP_BUTTON));
-	CWinHelpButton::SetDefaultTooltip(CEnString(ID_HELP));
 
 	m_icon.Load(IDR_RTFCOMMENTS);
 	
