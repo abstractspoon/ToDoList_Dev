@@ -23,9 +23,15 @@ const int IconSize = 16;
 
 HelpButton::HelpButton()
 	:
-	m_hIcon(Win32::LoadHIcon(L"PluginHelpers.dll", IDI_HELP, IconSize, true))
+	m_hIcon(NULL),
+	m_Tooltip(nullptr)
 {
 	Size = Drawing::Size(ButtonSize, ButtonSize);
+
+	m_hIcon = Win32::LoadHIcon(L"PluginHelpers.dll", IDI_HELP, IconSize, true);
+
+	m_Tooltip = gcnew ToolTip();
+	m_Tooltip->SetToolTip(this, "Online Help");
 }
 
 void HelpButton::OnPaint(System::Windows::Forms::PaintEventArgs^ e)
@@ -44,4 +50,9 @@ void HelpButton::OnPaint(System::Windows::Forms::PaintEventArgs^ e)
 void HelpButton::OnClick(System::EventArgs^ e)
 {
 	Button::OnHelpRequested(gcnew HelpEventArgs(MousePosition));
+}
+
+void HelpButton::Translate(Translator^ trans)
+{
+	m_Tooltip->SetToolTip(this, trans->Translate("Online Help", Translator::Type::ToolTip));
 }
