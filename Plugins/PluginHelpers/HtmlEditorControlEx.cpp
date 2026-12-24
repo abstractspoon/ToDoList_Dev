@@ -9,6 +9,7 @@
 #include "PluginHelpers.h"
 #include "HtmlEditorControlEx.h"
 #include "UIExtension.h"
+#include "HelpButton.h"
 
 #include <shared\Clipboard.h>
 #include <shared\Misc.h>
@@ -154,12 +155,12 @@ void HtmlEditorControlEx::PreShowDialog(Form^ dialog, Icon^ icon)
 {
 	FormsUtil::SetFont(dialog, UIExtension::ControlFont());
 
-	// Add icon for identification
+	// Indentification icon
 	dialog->Icon = icon;
 	dialog->ShowIcon = (icon != nullptr);
 
-	// F1 Help
-	dialog->HelpRequested += gcnew HelpEventHandler(this, &HtmlEditorControlEx::OnHelpRequested);
+	// Help button
+	auto helpBtn = gcnew HelpButton(dialog->ClientRectangle, false, true); // Bottom/Left by default
 
 	// Per dialog customisations
 	if (ISTYPE(dialog, EnterHrefForm))
@@ -202,11 +203,18 @@ void HtmlEditorControlEx::PreShowDialog(Form^ dialog, Icon^ icon)
 
 		htmlDialog->SetTabPageBackColor(m_TabPageBackColor);
 		m_Trans->Translate(dialog);
+
+		helpBtn = gcnew HelpButton(dialog->ClientRectangle, true, false); // Top/Right
 	}
 	else // all others
 	{
 		m_Trans->Translate(dialog);
 	}
+
+	m_Trans->Translate(ASTYPE(helpBtn, ITranslatable));
+
+	dialog->Controls->Add(helpBtn);
+	dialog->HelpRequested += gcnew HelpEventHandler(this, &HtmlEditorControlEx::OnHelpRequested);
 	
 	Win32::ActivateApp(Handle);
 }
@@ -218,7 +226,7 @@ void HtmlEditorControlEx::OnHelpRequested(Object^ sender, Windows::Forms::HelpEv
 
 DialogResult HtmlEditorControlEx::PostShowDialog(Form^ dialog, DialogResult res)
 {
-	// F1 Help detached
+	// Detach F1 Help 
 	dialog->HelpRequested -= gcnew HelpEventHandler(this, &HtmlEditorControlEx::OnHelpRequested);
 
 	if (res == DialogResult::OK)
