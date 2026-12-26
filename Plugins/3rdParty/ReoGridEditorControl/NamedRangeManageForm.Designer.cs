@@ -58,7 +58,7 @@ namespace unvell.ReoGrid.Editor
 			// btnClose
 			// 
 			this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-			this.btnClose.Location = new System.Drawing.Point(354, 264);
+			this.btnClose.Location = new System.Drawing.Point(356, 261);
 			this.btnClose.Name = "btnClose";
 			this.btnClose.Size = new System.Drawing.Size(87, 26);
 			this.btnClose.TabIndex = 3;
@@ -68,7 +68,7 @@ namespace unvell.ReoGrid.Editor
 			// 
 			// btnDelete
 			// 
-			this.btnDelete.Location = new System.Drawing.Point(356, 71);
+			this.btnDelete.Location = new System.Drawing.Point(356, 74);
 			this.btnDelete.Name = "btnDelete";
 			this.btnDelete.Size = new System.Drawing.Size(87, 26);
 			this.btnDelete.TabIndex = 2;
@@ -78,7 +78,7 @@ namespace unvell.ReoGrid.Editor
 			// 
 			// btnEdit
 			// 
-			this.btnEdit.Location = new System.Drawing.Point(356, 39);
+			this.btnEdit.Location = new System.Drawing.Point(356, 42);
 			this.btnEdit.Name = "btnEdit";
 			this.btnEdit.Size = new System.Drawing.Size(87, 26);
 			this.btnEdit.TabIndex = 1;
@@ -88,7 +88,7 @@ namespace unvell.ReoGrid.Editor
 			// 
 			// btnNew
 			// 
-			this.btnNew.Location = new System.Drawing.Point(356, 7);
+			this.btnNew.Location = new System.Drawing.Point(356, 10);
 			this.btnNew.Name = "btnNew";
 			this.btnNew.Size = new System.Drawing.Size(87, 26);
 			this.btnNew.TabIndex = 0;
@@ -103,9 +103,9 @@ namespace unvell.ReoGrid.Editor
             this.colAddress});
 			this.lstRanges.FullRowSelect = true;
 			this.lstRanges.HideSelection = false;
-			this.lstRanges.Location = new System.Drawing.Point(7, 7);
+			this.lstRanges.Location = new System.Drawing.Point(10, 10);
 			this.lstRanges.Name = "lstRanges";
-			this.lstRanges.Size = new System.Drawing.Size(341, 283);
+			this.lstRanges.Size = new System.Drawing.Size(338, 277);
 			this.lstRanges.TabIndex = 2;
 			this.lstRanges.UseCompatibleStateImageBehavior = false;
 			this.lstRanges.View = System.Windows.Forms.View.Details;
@@ -125,7 +125,7 @@ namespace unvell.ReoGrid.Editor
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.CancelButton = this.btnClose;
-			this.ClientSize = new System.Drawing.Size(448, 297);
+			this.ClientSize = new System.Drawing.Size(452, 297);
 			this.Controls.Add(this.btnClose);
 			this.Controls.Add(this.btnNew);
 			this.Controls.Add(this.btnEdit);

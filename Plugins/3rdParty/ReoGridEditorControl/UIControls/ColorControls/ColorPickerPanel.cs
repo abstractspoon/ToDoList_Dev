@@ -124,6 +124,12 @@ namespace unvell.UIControls
 
 		private Panel panel;
 
+		public ColorPickerPanel() // for designer
+			:
+			this(System.Drawing.SystemColors.Control)
+		{
+		}
+
 		public ColorPickerPanel(Color backColor, bool scaleTabHeight = false)
 			: 
 			base()

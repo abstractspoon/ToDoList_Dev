@@ -1224,28 +1224,38 @@ namespace SpreadsheetContentControl
 		{
 			FormsUtil.SetFont(dialog, UIExtension.ControlFont());
 
-			// Add icon for identification
+			// Identification icon
 			dialog.Icon = SpreadsheetContentControl.Resource.Spreadsheet;
 			dialog.ShowIcon = true;
 
-			// F1 support
-			dialog.HelpRequested += (s, e) => HelpRequested?.Invoke(s, e);
-
 			// Per dialog customisations
-// 			if (dialog is ...))
-// 			{
-// 			}
-// 			else // all others
+			if (dialog is NamedRangeManageForm)
 			{
-				m_Trans.Translate(dialog);
+				//
+			}
+			else // all others
+			{
+				// Help button
+				var helpBtn = new HelpButton(dialog.ClientRectangle, false, true); // Bottom/Left by default
+
+				if (dialog is DropdownListCellItemsDialog)
+				{
+					helpBtn = new HelpButton(dialog.ClientRectangle, true, false); // Top/Right
+				}
+
+				dialog.Controls.Add(helpBtn);
+				dialog.HelpRequested += (s, e) => HelpRequested?.Invoke(s, e);
 			}
 
+			m_Trans.Translate(dialog);
 			Win32.ActivateApp(Handle);
 
 			var res = base.ShowDialog(dialog);
 
 			// Unhook F1 support
 			dialog.HelpRequested -= (s, e) => HelpRequested?.Invoke(s, e);
+
+			//Debug.Assert(HelpRequested.GetInvocationList().Length == 0);
 
 			return res;
 		}

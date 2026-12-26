@@ -33,14 +33,6 @@ namespace SpreadsheetContentControl
 			unvell.UIControls.ColorPickerPanel.SolidTab = trans.Translate("Solid", Translator.Type.Tab);
 
 			InitializeComponent();
-
-			m_EditorControl.ContentChanged += new System.EventHandler(OnContentChanged);
-            m_EditorControl.LostFocus += new System.EventHandler(OnGridControlLostFocus);
-			m_EditorControl.LinkNavigation += new EventHandler<TDLGridEditorControl.LinkEventArgs>(OnGridControlLinkNavigation);
-			m_EditorControl.HelpRequested += (s, e) => OnHelpRequested(s, e);
-
-			m_EditorControl.NeedLinkTooltip += new NeedLinkTooltipEventHandler(OnNeedLinkTooltip);
-			m_EditorControl.NeedAttributeValues += new NeedAttributeValuesEventHandler(OnNeedAttributeList);
 		}
 
 		// ITDLContentControl -------------------------------------------------
@@ -172,10 +164,7 @@ namespace SpreadsheetContentControl
         private void InitializeComponent()
         {
             this.SuspendLayout();
-            // 
-            // SpreadsheetContentControlCore
-            // 
-            //this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+
             this.ClientSize = new System.Drawing.Size(603, 716);
             this.Name = "SpreadsheetContentControlCore";
 
@@ -184,9 +173,16 @@ namespace SpreadsheetContentControl
 			m_EditorControl = new TDLGridEditorControl(m_Trans);
 			m_EditorControl.Bounds = this.ClientRectangle;
 			m_EditorControl.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            //m_EditorControl.BorderStyle = BorderStyle.FixedSingle;
 
-            this.Controls.Add(m_EditorControl);
+			m_EditorControl.ContentChanged += new System.EventHandler(OnContentChanged);
+			m_EditorControl.LostFocus += new System.EventHandler(OnGridControlLostFocus);
+			m_EditorControl.LinkNavigation += new EventHandler<TDLGridEditorControl.LinkEventArgs>(OnGridControlLinkNavigation);
+			m_EditorControl.HelpRequested += (s, e) => OnHelpRequested(s, e);
+
+			m_EditorControl.NeedLinkTooltip += new NeedLinkTooltipEventHandler(OnNeedLinkTooltip);
+			m_EditorControl.NeedAttributeValues += new NeedAttributeValuesEventHandler(OnNeedAttributeList);
+
+			this.Controls.Add(m_EditorControl);
 
             this.ResumeLayout(false);
             this.PerformLayout();

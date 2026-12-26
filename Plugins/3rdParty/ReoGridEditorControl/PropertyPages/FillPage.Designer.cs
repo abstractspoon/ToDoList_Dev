@@ -55,7 +55,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.grpPattern = new System.Windows.Forms.GroupBox();
 			this.patternStyleComboBox = new unvell.UIControls.FillPatternComboBox();
 			this.patternColorComboBox = new unvell.UIControls.ColorComboBox();
-			this.colorPanel = new unvell.UIControls.ColorPickerPanel(System.Drawing.SystemColors.Control);
+			this.colorPanel = new unvell.UIControls.ColorPickerPanel();
 			this.groupBox1 = new System.Windows.Forms.GroupBox();
 			this.grpSample.SuspendLayout();
 			this.grpPattern.SuspendLayout();
@@ -66,12 +66,12 @@ namespace unvell.ReoGrid.PropertyPages
 			// 
 			this.grpSample.Controls.Add(this.labSample);
 			this.grpSample.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.grpSample.Location = new System.Drawing.Point(13, 270);
+			this.grpSample.Location = new System.Drawing.Point(244, 14);
 			this.grpSample.Name = "grpSample";
-			this.grpSample.Size = new System.Drawing.Size(485, 68);
+			this.grpSample.Size = new System.Drawing.Size(196, 68);
 			this.grpSample.TabIndex = 1;
 			this.grpSample.TabStop = false;
-			this.grpSample.Text = "Sample";
+			this.grpSample.Text = "Preview";
 			// 
 			// labSample
 			// 
@@ -86,7 +86,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labPatternColor.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labPatternColor.Location = new System.Drawing.Point(14, 27);
 			this.labPatternColor.Name = "labPatternColor";
-			this.labPatternColor.Size = new System.Drawing.Size(31, 13);
+			this.labPatternColor.Size = new System.Drawing.Size(37, 13);
 			this.labPatternColor.TabIndex = 3;
 			this.labPatternColor.Text = "&Colour";
 			// 
@@ -107,7 +107,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.grpPattern.Controls.Add(this.labPatternColor);
 			this.grpPattern.Controls.Add(this.labPatternStyle);
 			this.grpPattern.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.grpPattern.Location = new System.Drawing.Point(241, 14);
+			this.grpPattern.Location = new System.Drawing.Point(244, 117);
 			this.grpPattern.Name = "grpPattern";
 			this.grpPattern.Size = new System.Drawing.Size(196, 140);
 			this.grpPattern.TabIndex = 6;
