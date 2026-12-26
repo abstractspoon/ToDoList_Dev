@@ -28,6 +28,7 @@ protected:
 	void TestFormatTaskLink();
 	void TestFormatTaskDependency();
 	void TestParseTaskLink();
+	void TestParseTaskDependency();
 };
 
 #endif // !defined(AFX_TODOCTRLTASKLINKTEST_H__21479206_861C_4C47_9837_75F9B9171F90__INCLUDED_)
