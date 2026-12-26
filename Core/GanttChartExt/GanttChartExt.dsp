@@ -23,6 +23,8 @@ CFG=GanttChartExt - Win32 Unicode Debug
 
 # Begin Project
 # PROP AllowPerConfigDependencies 0
+# PROP Scc_ProjName ""
+# PROP Scc_LocalPath ""
 CPP=cl.exe
 MTL=midl.exe
 RSC=rc.exe
@@ -115,15 +117,15 @@ SOURCE=.\GanttChartWnd.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\GanttCreateDependsDlg.cpp
-# End Source File
-# Begin Source File
-
 SOURCE=.\GanttCtrl.cpp
 # End Source File
 # Begin Source File
 
 SOURCE=.\GanttDateRangeSlider.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\GanttDependsDlg.cpp
 # End Source File
 # Begin Source File
 
@@ -164,15 +166,15 @@ SOURCE=.\GanttChartWnd.h
 # End Source File
 # Begin Source File
 
-SOURCE=.\GanttCreateDependsDlg.h
-# End Source File
-# Begin Source File
-
 SOURCE=.\GanttCtrl.h
 # End Source File
 # Begin Source File
 
 SOURCE=.\GanttDateRangeSlider.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\GanttDependsDlg.h
 # End Source File
 # Begin Source File
 
