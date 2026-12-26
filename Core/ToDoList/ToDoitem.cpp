@@ -699,9 +699,50 @@ BOOL TDCTASKLINK::Parse(const CString& sLink, BOOL bURL, const CString& sFolder,
 {
 	sFile = sLink;
 
-	// strip off protocol
-	if (!Misc::RemovePrefix(TDL_PROTOCOL, sFile) && bURL)
+	// Strip off protocol if present
+	BOOL bUNCPath = FALSE;
+
+	if (Misc::RemovePrefix(TDL_PROTOCOL, sFile))
+	{
+		bURL = TRUE;
+
+		// Note: Windows seems to have started rewriting external 
+		// task links with an extra leading foreward slash so we 
+		// must remove that, except when it's part of a UNC path.
+
+		// Count the number of leading slashes
+		int nNumSlash = 0, nPos = 0, nLen = sFile.GetLength();
+
+		while ((nPos < nLen) && (sFile[nPos++] == '/'))
+			nNumSlash++;
+
+		switch (nNumSlash)
+		{
+		case 0:
+			break; 
+
+		case 1: // end of triple slash
+			Misc::RemovePrefix(_T("/"), sFile);
+			break;
+
+		case 2: // UNC
+			bUNCPath = TRUE;
+			break;
+
+		case 3: // end of triple slash + UNC
+			Misc::RemovePrefix(_T("/"), sFile);
+			bUNCPath = TRUE;
+			break;
+
+		default:
+			ASSERT(0);
+			return FALSE;
+		}
+	}
+	else if (bURL)
+	{
 		return FALSE;
+	}
 
 	dwTaskID = 0;
 	CString sTaskID;
@@ -747,8 +788,29 @@ BOOL TDCTASKLINK::Parse(const CString& sLink, BOOL bURL, const CString& sFolder,
 	sFile.Replace(_T("/"), _T("\\"));
 
 	// Make full path
-	if (!sFile.IsEmpty() && !sFolder.IsEmpty())
-		FileMisc::MakeFullPath(sFile, sFolder);
+	if (!sFile.IsEmpty())
+	{
+		// Chrome removes any colon that is not a port number 
+		// (https://www.reddit.com/r/chrome/comments/1g6gn3x/issue_with_custom_protocol_url_since_chrome/)
+		// including the colon after the drive letter, so we must 
+		// restore it
+		if (bURL && !bUNCPath && (sFile.GetLength() > 1))
+		{
+			// But only if we are fairly certain it's a drive letter
+			if ((sFile[0] >= 'A') && (sFile[0] <= 'Z') && (sFile[1] == '\\'))
+			{
+				int nColon = sFile.Find(':');
+				ASSERT((nColon == -1) || (nColon == 1));
+
+				if (nColon != 1)
+					sFile.Insert(1, ':');
+			}
+		}
+
+		// Create absolute path
+		if (!sFolder.IsEmpty())
+			FileMisc::MakeFullPath(sFile, sFolder);
+	}
 
 	return (dwTaskID || !sFile.IsEmpty());
 }
