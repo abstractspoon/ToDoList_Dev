@@ -5,6 +5,7 @@
 #include "resource.h"
 #include "HelpButton.h"
 #include "Win32.h"
+#include "DPIScaling.h"
 
 #include <Shared\GraphicsMisc.h>
 
@@ -15,9 +16,6 @@ using namespace System::Windows::Forms;
 using namespace Abstractspoon::Tdl::PluginHelpers;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
-
-const int ButtonSize = 23;
-const int IconSize = 16;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -41,17 +39,19 @@ void HelpButton::InitializeComponent(Drawing::Rectangle parentClientRect, bool t
 {
 	SuspendLayout();
 
-	Size = Drawing::Size(ButtonSize, ButtonSize);
-	Anchor = ((top ? AnchorStyles::Top : AnchorStyles::Bottom) | (left ? AnchorStyles::Left : AnchorStyles::Right));
-
-	m_hIcon = Win32::LoadHIcon(L"PluginHelpers.dll", IDI_HELP, IconSize, true);
+	m_hIcon = Win32::LoadHIcon(L"PluginHelpers.dll", IDI_HELP, 16, true);
 
 	m_Tooltip = gcnew ToolTip();
 	m_Tooltip->SetToolTip(this, "Online Help");
 
 	if (!parentClientRect.IsEmpty)
 	{
-		parentClientRect.Inflate(-10, -10);
+		const int ButtonSize = DPIScaling::Scale(23);
+		const int Margin = DPIScaling::Scale(10);
+
+		Size = Drawing::Size(ButtonSize, ButtonSize);
+
+		parentClientRect.Inflate(-Margin, -Margin);
 		auto location = Drawing::Point(parentClientRect.Top, parentClientRect.Left);
 
 		if (!top)
@@ -62,6 +62,8 @@ void HelpButton::InitializeComponent(Drawing::Rectangle parentClientRect, bool t
 
 		Location = location;
 	}
+
+	Anchor = ((top ? AnchorStyles::Top : AnchorStyles::Bottom) | (left ? AnchorStyles::Left : AnchorStyles::Right));
 
 	ResumeLayout();
 }
