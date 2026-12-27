@@ -60,13 +60,11 @@ namespace unvell.ReoGrid.PropertyPages
 			this.numberDecimalPlaces = new System.Windows.Forms.NumericUpDown();
 			this.labNegativeNumbersNum = new System.Windows.Forms.Label();
 			this.numberPanel = new System.Windows.Forms.Panel();
-			this.numberNegativeStyleList = new unvell.UIControls.ColoredListBox();
 			this.chkNumberUseSeparator = new System.Windows.Forms.CheckBox();
 			this.currencyPanel = new System.Windows.Forms.Panel();
 			this.currencySymbolList = new System.Windows.Forms.ComboBox();
 			this.labSymbol = new System.Windows.Forms.Label();
 			this.labNegativeNumberCurrency = new System.Windows.Forms.Label();
-			this.currencyNegativeStyleList = new unvell.UIControls.ColoredListBox();
 			this.currencyDecimalPlaces = new System.Windows.Forms.NumericUpDown();
 			this.labDecimalPlacesCurrency = new System.Windows.Forms.Label();
 			this.datetimePanel = new System.Windows.Forms.Panel();
@@ -75,6 +73,8 @@ namespace unvell.ReoGrid.PropertyPages
 			this.percentPanel = new System.Windows.Forms.Panel();
 			this.percentDecimalPlaces = new System.Windows.Forms.NumericUpDown();
 			this.labDecimalPlacesPercent = new System.Windows.Forms.Label();
+			this.currencyNegativeStyleList = new unvell.UIControls.ColoredListBox();
+			this.numberNegativeStyleList = new unvell.UIControls.ColoredListBox();
 			this.grpSample.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.numberDecimalPlaces)).BeginInit();
 			this.numberPanel.SuspendLayout();
@@ -87,11 +87,14 @@ namespace unvell.ReoGrid.PropertyPages
 			// 
 			// formatList
 			// 
+			this.formatList.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
 			this.formatList.FormattingEnabled = true;
-			this.formatList.Location = new System.Drawing.Point(16, 35);
+			this.formatList.IntegralHeight = false;
+			this.formatList.Location = new System.Drawing.Point(16, 30);
 			this.formatList.Name = "formatList";
 			this.formatList.ScrollAlwaysVisible = true;
-			this.formatList.Size = new System.Drawing.Size(133, 277);
+			this.formatList.Size = new System.Drawing.Size(133, 672);
 			this.formatList.TabIndex = 3;
 			// 
 			// labCategory
@@ -100,7 +103,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labCategory.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labCategory.Location = new System.Drawing.Point(13, 13);
 			this.labCategory.Name = "labCategory";
-			this.labCategory.Size = new System.Drawing.Size(52, 13);
+			this.labCategory.Size = new System.Drawing.Size(49, 13);
 			this.labCategory.TabIndex = 2;
 			this.labCategory.Text = "Category";
 			// 
@@ -108,9 +111,9 @@ namespace unvell.ReoGrid.PropertyPages
 			// 
 			this.grpSample.Controls.Add(this.labSample);
 			this.grpSample.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.grpSample.Location = new System.Drawing.Point(165, 18);
+			this.grpSample.Location = new System.Drawing.Point(165, 13);
 			this.grpSample.Name = "grpSample";
-			this.grpSample.Size = new System.Drawing.Size(377, 50);
+			this.grpSample.Size = new System.Drawing.Size(317, 50);
 			this.grpSample.TabIndex = 4;
 			this.grpSample.TabStop = false;
 			this.grpSample.Text = "Preview";
@@ -118,9 +121,9 @@ namespace unvell.ReoGrid.PropertyPages
 			// labSample
 			// 
 			this.labSample.ForeColor = System.Drawing.SystemColors.WindowText;
-			this.labSample.Location = new System.Drawing.Point(15, 23);
+			this.labSample.Location = new System.Drawing.Point(11, 23);
 			this.labSample.Name = "labSample";
-			this.labSample.Size = new System.Drawing.Size(349, 20);
+			this.labSample.Size = new System.Drawing.Size(296, 20);
 			this.labSample.TabIndex = 0;
 			// 
 			// labType
@@ -129,7 +132,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labType.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labType.Location = new System.Drawing.Point(4, 29);
 			this.labType.Name = "labType";
-			this.labType.Size = new System.Drawing.Size(34, 13);
+			this.labType.Size = new System.Drawing.Size(31, 13);
 			this.labType.TabIndex = 2;
 			this.labType.Text = "&Type";
 			// 
@@ -148,7 +151,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labLocale.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labLocale.Location = new System.Drawing.Point(3, 189);
 			this.labLocale.Name = "labLocale";
-			this.labLocale.Size = new System.Drawing.Size(88, 13);
+			this.labLocale.Size = new System.Drawing.Size(85, 13);
 			this.labLocale.TabIndex = 2;
 			this.labLocale.Text = "&Locale (location)";
 			// 
@@ -167,7 +170,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labDecimalPlacesNum.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labDecimalPlacesNum.Location = new System.Drawing.Point(3, 5);
 			this.labDecimalPlacesNum.Name = "labDecimalPlacesNum";
-			this.labDecimalPlacesNum.Size = new System.Drawing.Size(83, 13);
+			this.labDecimalPlacesNum.Size = new System.Drawing.Size(79, 13);
 			this.labDecimalPlacesNum.TabIndex = 6;
 			this.labDecimalPlacesNum.Text = "&Decimal places";
 			// 
@@ -194,7 +197,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labNegativeNumbersNum.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labNegativeNumbersNum.Location = new System.Drawing.Point(3, 59);
 			this.labNegativeNumbersNum.Name = "labNegativeNumbersNum";
-			this.labNegativeNumbersNum.Size = new System.Drawing.Size(96, 13);
+			this.labNegativeNumbersNum.Size = new System.Drawing.Size(93, 13);
 			this.labNegativeNumbersNum.TabIndex = 6;
 			this.labNegativeNumbersNum.Text = "&Negative numbers";
 			// 
@@ -205,19 +208,10 @@ namespace unvell.ReoGrid.PropertyPages
 			this.numberPanel.Controls.Add(this.chkNumberUseSeparator);
 			this.numberPanel.Controls.Add(this.numberDecimalPlaces);
 			this.numberPanel.Controls.Add(this.labDecimalPlacesNum);
-			this.numberPanel.Location = new System.Drawing.Point(668, 3);
+			this.numberPanel.Location = new System.Drawing.Point(549, 13);
 			this.numberPanel.Name = "numberPanel";
 			this.numberPanel.Size = new System.Drawing.Size(393, 199);
 			this.numberPanel.TabIndex = 8;
-			// 
-			// numberNegativeStyleList
-			// 
-			this.numberNegativeStyleList.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-			this.numberNegativeStyleList.FormattingEnabled = true;
-			this.numberNegativeStyleList.Location = new System.Drawing.Point(6, 76);
-			this.numberNegativeStyleList.Name = "numberNegativeStyleList";
-			this.numberNegativeStyleList.Size = new System.Drawing.Size(377, 95);
-			this.numberNegativeStyleList.TabIndex = 9;
 			// 
 			// chkNumberUseSeparator
 			// 
@@ -227,7 +221,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.chkNumberUseSeparator.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.chkNumberUseSeparator.Location = new System.Drawing.Point(6, 33);
 			this.chkNumberUseSeparator.Name = "chkNumberUseSeparator";
-			this.chkNumberUseSeparator.Size = new System.Drawing.Size(133, 17);
+			this.chkNumberUseSeparator.Size = new System.Drawing.Size(126, 17);
 			this.chkNumberUseSeparator.TabIndex = 8;
 			this.chkNumberUseSeparator.Text = "&Use 1000s Separator";
 			this.chkNumberUseSeparator.UseVisualStyleBackColor = true;
@@ -240,7 +234,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.currencyPanel.Controls.Add(this.currencyNegativeStyleList);
 			this.currencyPanel.Controls.Add(this.currencyDecimalPlaces);
 			this.currencyPanel.Controls.Add(this.labDecimalPlacesCurrency);
-			this.currencyPanel.Location = new System.Drawing.Point(668, 209);
+			this.currencyPanel.Location = new System.Drawing.Point(549, 219);
 			this.currencyPanel.Name = "currencyPanel";
 			this.currencyPanel.Size = new System.Drawing.Size(393, 184);
 			this.currencyPanel.TabIndex = 8;
@@ -260,7 +254,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labSymbol.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labSymbol.Location = new System.Drawing.Point(3, 33);
 			this.labSymbol.Name = "labSymbol";
-			this.labSymbol.Size = new System.Drawing.Size(44, 13);
+			this.labSymbol.Size = new System.Drawing.Size(41, 13);
 			this.labSymbol.TabIndex = 10;
 			this.labSymbol.Text = "&Symbol";
 			// 
@@ -270,18 +264,9 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labNegativeNumberCurrency.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labNegativeNumberCurrency.Location = new System.Drawing.Point(3, 59);
 			this.labNegativeNumberCurrency.Name = "labNegativeNumberCurrency";
-			this.labNegativeNumberCurrency.Size = new System.Drawing.Size(96, 13);
+			this.labNegativeNumberCurrency.Size = new System.Drawing.Size(93, 13);
 			this.labNegativeNumberCurrency.TabIndex = 6;
 			this.labNegativeNumberCurrency.Text = "&Negative numbers";
-			// 
-			// currencyNegativeStyleList
-			// 
-			this.currencyNegativeStyleList.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-			this.currencyNegativeStyleList.FormattingEnabled = true;
-			this.currencyNegativeStyleList.Location = new System.Drawing.Point(6, 76);
-			this.currencyNegativeStyleList.Name = "currencyNegativeStyleList";
-			this.currencyNegativeStyleList.Size = new System.Drawing.Size(377, 95);
-			this.currencyNegativeStyleList.TabIndex = 9;
 			// 
 			// currencyDecimalPlaces
 			// 
@@ -306,7 +291,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labDecimalPlacesCurrency.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labDecimalPlacesCurrency.Location = new System.Drawing.Point(3, 5);
 			this.labDecimalPlacesCurrency.Name = "labDecimalPlacesCurrency";
-			this.labDecimalPlacesCurrency.Size = new System.Drawing.Size(83, 13);
+			this.labDecimalPlacesCurrency.Size = new System.Drawing.Size(79, 13);
 			this.labDecimalPlacesCurrency.TabIndex = 6;
 			this.labDecimalPlacesCurrency.Text = "&Decimal places";
 			// 
@@ -318,7 +303,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.datetimePanel.Controls.Add(this.labLocale);
 			this.datetimePanel.Controls.Add(this.datetimeLocationList);
 			this.datetimePanel.Controls.Add(this.labType);
-			this.datetimePanel.Location = new System.Drawing.Point(668, 400);
+			this.datetimePanel.Location = new System.Drawing.Point(549, 410);
 			this.datetimePanel.Name = "datetimePanel";
 			this.datetimePanel.Size = new System.Drawing.Size(393, 237);
 			this.datetimePanel.TabIndex = 8;
@@ -336,7 +321,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labDateTimePattern.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labDateTimePattern.Location = new System.Drawing.Point(4, 5);
 			this.labDateTimePattern.Name = "labDateTimePattern";
-			this.labDateTimePattern.Size = new System.Drawing.Size(44, 13);
+			this.labDateTimePattern.Size = new System.Drawing.Size(41, 13);
 			this.labDateTimePattern.TabIndex = 6;
 			this.labDateTimePattern.Text = "&Pattern";
 			// 
@@ -344,7 +329,7 @@ namespace unvell.ReoGrid.PropertyPages
 			// 
 			this.percentPanel.Controls.Add(this.percentDecimalPlaces);
 			this.percentPanel.Controls.Add(this.labDecimalPlacesPercent);
-			this.percentPanel.Location = new System.Drawing.Point(668, 644);
+			this.percentPanel.Location = new System.Drawing.Point(549, 653);
 			this.percentPanel.Name = "percentPanel";
 			this.percentPanel.Size = new System.Drawing.Size(393, 38);
 			this.percentPanel.TabIndex = 8;
@@ -367,9 +352,27 @@ namespace unvell.ReoGrid.PropertyPages
 			this.labDecimalPlacesPercent.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.labDecimalPlacesPercent.Location = new System.Drawing.Point(3, 5);
 			this.labDecimalPlacesPercent.Name = "labDecimalPlacesPercent";
-			this.labDecimalPlacesPercent.Size = new System.Drawing.Size(83, 13);
+			this.labDecimalPlacesPercent.Size = new System.Drawing.Size(79, 13);
 			this.labDecimalPlacesPercent.TabIndex = 6;
 			this.labDecimalPlacesPercent.Text = "&Decimal places";
+			// 
+			// currencyNegativeStyleList
+			// 
+			this.currencyNegativeStyleList.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+			this.currencyNegativeStyleList.FormattingEnabled = true;
+			this.currencyNegativeStyleList.Location = new System.Drawing.Point(6, 76);
+			this.currencyNegativeStyleList.Name = "currencyNegativeStyleList";
+			this.currencyNegativeStyleList.Size = new System.Drawing.Size(377, 95);
+			this.currencyNegativeStyleList.TabIndex = 9;
+			// 
+			// numberNegativeStyleList
+			// 
+			this.numberNegativeStyleList.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+			this.numberNegativeStyleList.FormattingEnabled = true;
+			this.numberNegativeStyleList.Location = new System.Drawing.Point(6, 76);
+			this.numberNegativeStyleList.Name = "numberNegativeStyleList";
+			this.numberNegativeStyleList.Size = new System.Drawing.Size(377, 95);
+			this.numberNegativeStyleList.TabIndex = 9;
 			// 
 			// FormatPage
 			// 
@@ -383,7 +386,7 @@ namespace unvell.ReoGrid.PropertyPages
 			this.Controls.Add(this.formatList);
 			this.Controls.Add(this.labCategory);
 			this.Name = "FormatPage";
-			this.Size = new System.Drawing.Size(1076, 707);
+			this.Size = new System.Drawing.Size(1076, 714);
 			this.grpSample.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)(this.numberDecimalPlaces)).EndInit();
 			this.numberPanel.ResumeLayout(false);

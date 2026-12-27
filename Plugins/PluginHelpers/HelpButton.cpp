@@ -23,9 +23,47 @@ const int IconSize = 16;
 
 HelpButton::HelpButton()
 	:
-	m_hIcon(Win32::LoadHIcon(L"PluginHelpers.dll", IDI_HELP, IconSize, true))
+	m_hIcon(NULL),
+	m_Tooltip(nullptr)
 {
+	InitializeComponent(Drawing::Rectangle::Empty, false, true);
+}
+
+HelpButton::HelpButton(Drawing::Rectangle parentClientRect, bool top, bool left)
+	:
+	m_hIcon(NULL),
+	m_Tooltip(nullptr)
+{
+	InitializeComponent(parentClientRect, top, left);
+}
+
+void HelpButton::InitializeComponent(Drawing::Rectangle parentClientRect, bool top, bool left)
+{
+	SuspendLayout();
+
 	Size = Drawing::Size(ButtonSize, ButtonSize);
+	Anchor = ((top ? AnchorStyles::Top : AnchorStyles::Bottom) | (left ? AnchorStyles::Left : AnchorStyles::Right));
+
+	m_hIcon = Win32::LoadHIcon(L"PluginHelpers.dll", IDI_HELP, IconSize, true);
+
+	m_Tooltip = gcnew ToolTip();
+	m_Tooltip->SetToolTip(this, "Online Help");
+
+	if (!parentClientRect.IsEmpty)
+	{
+		parentClientRect.Inflate(-10, -10);
+		auto location = Drawing::Point(parentClientRect.Top, parentClientRect.Left);
+
+		if (!top)
+			location.Y = (parentClientRect.Bottom - ButtonSize);
+
+		if (!left)
+			location.X = (parentClientRect.Right - ButtonSize);
+
+		Location = location;
+	}
+
+	ResumeLayout();
 }
 
 void HelpButton::OnPaint(System::Windows::Forms::PaintEventArgs^ e)
@@ -44,4 +82,9 @@ void HelpButton::OnPaint(System::Windows::Forms::PaintEventArgs^ e)
 void HelpButton::OnClick(System::EventArgs^ e)
 {
 	Button::OnHelpRequested(gcnew HelpEventArgs(MousePosition));
+}
+
+void HelpButton::Translate(Translator^ trans)
+{
+	m_Tooltip->SetToolTip(this, trans->Translate("Online Help", Translator::Type::ToolTip));
 }

@@ -61,10 +61,6 @@ namespace unvell.ReoGrid.Editor
 	{
 		#region Constructor
 
-		private NamedRangeManageForm nameManagerForm = null;
-
-		// -------------------------------------------------------------
-
 		// Access to major UI elements for derived classes
 
 		protected MenuStrip			MenuBar { get { return menuStrip1; } }
@@ -451,12 +447,8 @@ namespace unvell.ReoGrid.Editor
 
 			this.nameManagerToolStripMenuItem.Click += (s, e) =>
 			{
-				if (this.nameManagerForm == null || this.nameManagerForm.IsDisposed)
-				{
-					this.nameManagerForm = new NamedRangeManageForm(this.grid);
-				}
-
-				ShowDialog(this.nameManagerForm);
+				using (var form = new NamedRangeManageForm(this.grid))
+					ShowDialog(form);
 			};
 
 			tracePrecedentsToolStripMenuItem.Click += (s, e) => this.CurrentWorksheet.TraceCellPrecedents(this.CurrentWorksheet.FocusPos);

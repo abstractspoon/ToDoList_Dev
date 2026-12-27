@@ -167,7 +167,7 @@ namespace unvell.ReoGrid.Editor
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(219, 106);
+			this.ClientSize = new System.Drawing.Size(224, 109);
 			this.Controls.Add(this.btnCancel);
 			this.Controls.Add(this.btnOK);
 			this.Controls.Add(this.numCols);

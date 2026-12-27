@@ -56,10 +56,10 @@
 			// textBox1
 			// 
 			this.textBox1.AcceptsReturn = true;
-			this.textBox1.Location = new System.Drawing.Point(6, 7);
+			this.textBox1.Location = new System.Drawing.Point(10, 10);
 			this.textBox1.Multiline = true;
 			this.textBox1.Name = "textBox1";
-			this.textBox1.Size = new System.Drawing.Size(212, 238);
+			this.textBox1.Size = new System.Drawing.Size(206, 235);
 			this.textBox1.TabIndex = 0;
 			this.textBox1.WordWrap = false;
 			// 
@@ -67,7 +67,7 @@
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(305, 251);
+			this.ClientSize = new System.Drawing.Size(309, 256);
 			this.Controls.Add(this.textBox1);
 			this.Controls.Add(this.button2);
 			this.Controls.Add(this.button1);

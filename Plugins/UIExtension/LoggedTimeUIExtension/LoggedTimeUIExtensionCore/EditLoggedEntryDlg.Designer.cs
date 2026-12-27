@@ -37,6 +37,7 @@
 			this.label3 = new System.Windows.Forms.Label();
 			this.m_Error = new System.Windows.Forms.Label();
 			this.m_TaskTitle = new System.Windows.Forms.TextBox();
+			this.Help = new Abstractspoon.Tdl.PluginHelpers.HelpButton();
 			this.SuspendLayout();
 			// 
 			// label5
@@ -76,7 +77,7 @@
 			this.label.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.label.Location = new System.Drawing.Point(7, 12);
 			this.label.Name = "label";
-			this.label.Size = new System.Drawing.Size(29, 13);
+			this.label.Size = new System.Drawing.Size(31, 13);
 			this.label.TabIndex = 13;
 			this.label.Text = "&Task";
 			// 
@@ -104,7 +105,7 @@
 			this.label3.ForeColor = System.Drawing.SystemColors.WindowText;
 			this.label3.Location = new System.Drawing.Point(7, 39);
 			this.label3.Name = "label3";
-			this.label3.Size = new System.Drawing.Size(43, 13);
+			this.label3.Size = new System.Drawing.Size(45, 13);
 			this.label3.TabIndex = 20;
 			this.label3.Text = "Task ID";
 			// 
@@ -125,6 +126,16 @@
 			this.m_TaskTitle.Size = new System.Drawing.Size(225, 20);
 			this.m_TaskTitle.TabIndex = 23;
 			// 
+			// Help
+			// 
+			this.Help.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.Help.Location = new System.Drawing.Point(7, 298);
+			this.Help.Name = "Help";
+			this.Help.Size = new System.Drawing.Size(23, 23);
+			this.Help.TabIndex = 24;
+			this.Help.Text = "helpButton1";
+			this.Help.UseVisualStyleBackColor = true;
+			// 
 			// EditLoggedEntryDlg
 			// 
 			this.AcceptButton = this.OK;
@@ -132,6 +143,7 @@
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.CancelButton = this.Cancel;
 			this.ClientSize = new System.Drawing.Size(345, 330);
+			this.Controls.Add(this.Help);
 			this.Controls.Add(this.label);
 			this.Controls.Add(this.m_TaskTitle);
 			this.Controls.Add(this.label3);
@@ -164,5 +176,6 @@
 		private System.Windows.Forms.Label label3;
 		private System.Windows.Forms.Label m_Error;
 		private System.Windows.Forms.TextBox m_TaskTitle;
+		private Abstractspoon.Tdl.PluginHelpers.HelpButton Help;
 	}
 }
