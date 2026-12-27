@@ -6024,8 +6024,9 @@ BOOL CToDoListWnd::ImportFile(LPCTSTR szFilePath, BOOL bSilent)
 		return FALSE;
 
 	CTaskFile tasks;
+	DWORD dwFlags = (bSilent ? IIEF_SILENT : 0);
 
-	if (m_mgrImportExport.ImportTaskList(szFilePath, tasks, nImporter, bSilent) != IIER_SUCCESS)
+	if (m_mgrImportExport.ImportTaskList(szFilePath, tasks, nImporter, dwFlags) != IIER_SUCCESS)
 		return FALSE;
 
 	CFilteredToDoCtrl& tdc = GetToDoCtrl();
@@ -10328,7 +10329,10 @@ void CToDoListWnd::OnExport()
 		LogIntermediateTaskList(tasks);
 
 		// Do the export
-		IIMPORTEXPORT_RESULT nRes = m_mgrImportExport.ExportTaskList(tasks, sExportPath, nExporter, dwExportFlags);
+		IIMPORTEXPORT_RESULT nRes = m_mgrImportExport.ExportTaskList(tasks, 
+																	 sExportPath, 
+																	 nExporter, 
+																	 dwExportFlags);
 
 		HandleExportTasklistResult(nRes, sExportPath, bExportToClipboard, userPrefs.GetPreviewExport());
 	} 
@@ -10368,7 +10372,10 @@ void CToDoListWnd::OnExport()
 		Resize();
 
 		// Do the export
-		IIMPORTEXPORT_RESULT nRes = m_mgrImportExport.ExportTaskLists(taskFiles, sExportPath, nExporter, dwExportFlags);
+		IIMPORTEXPORT_RESULT nRes = m_mgrImportExport.ExportTaskLists(taskFiles, 
+																	  sExportPath, 
+																	  nExporter, 
+																	  dwExportFlags);
 
 		HandleExportTasklistResult(nRes, sExportPath, bExportToClipboard, userPrefs.GetPreviewExport());
 	}
@@ -10439,7 +10446,10 @@ void CToDoListWnd::OnExport()
 				LogIntermediateTaskList(tasks);
 
 				// Do the export
-				IIMPORTEXPORT_RESULT nRes = m_mgrImportExport.ExportTaskList(tasks, sFilePath, nExporter, dwExportFlags);
+				IIMPORTEXPORT_RESULT nRes = m_mgrImportExport.ExportTaskList(tasks, 
+																			 sFilePath, 
+																			 nExporter, 
+																			 dwExportFlags);
 
 				// Every export after the first one should be silent
 				dwExportFlags |= IIEF_SILENT;
@@ -13220,7 +13230,10 @@ void CToDoListWnd::DoSendTasks(BOOL bSelected)
 		// Export them
 		DWORD dwFlags = TDC::MapPrintToExportStyle(dialog.GetHtmlStyle());
 
-		if (m_mgrImportExport.ExportTaskList(tasks, sFilePath, nFormat, dwFlags) != IIER_SUCCESS)
+		if (m_mgrImportExport.ExportTaskList(tasks, 
+											 sFilePath, 
+											 nFormat, 
+											 dwFlags) != IIER_SUCCESS)
 		{
 			// Display error message
 			// TODO

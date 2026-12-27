@@ -28,7 +28,7 @@ CTaskListTdlImporter::~CTaskListTdlImporter()
 
 }
 
-IIMPORTEXPORT_RESULT CTaskListTdlImporter::Import(LPCTSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* /*pPrefs*/, LPCTSTR /*szKey*/)
+IIMPORTEXPORT_RESULT CTaskListTdlImporter::Import(LPCTSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* /*pPrefs*/, LPCTSTR /*szKey*/, HWND /*hwndNotify*/)
 {
 	if (pDestTaskFile == NULL)
 	{

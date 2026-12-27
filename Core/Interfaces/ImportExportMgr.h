@@ -50,9 +50,26 @@ public:
 	HICON GetExporterIcon(int nExporter) const;
 	BOOL ExporterSupportsHtmlComments(int nExporter) const;
 	
-	IIMPORTEXPORT_RESULT ImportTaskList(LPCTSTR szSrcFile, ITaskList* pDestTasks, int nByImporter, DWORD dwFlags, IPreferences* pPrefs) const;
-	IIMPORTEXPORT_RESULT ExportTaskList(const ITaskList* pSrcTasks, LPCTSTR szDestFile, int nByExporter, DWORD dwFlags, IPreferences* pPrefs) const;
-	IIMPORTEXPORT_RESULT ExportTaskLists(const IMultiTaskList* pSrcTasks, LPCTSTR szDestFile, int nByExporter, DWORD dwFlags, IPreferences* pPrefs) const;
+	IIMPORTEXPORT_RESULT ImportTaskList(LPCTSTR szSrcFile, 
+										ITaskList* pDestTasks, 
+										int nByImporter, 
+										DWORD dwFlags, 
+										IPreferences* pPrefs,
+										HWND hwndNotify) const;
+
+	IIMPORTEXPORT_RESULT ExportTaskList(const ITaskList* pSrcTasks, 
+										LPCTSTR szDestFile, 
+										int nByExporter, 
+										DWORD dwFlags, 
+										IPreferences* pPrefs,
+										HWND hwndNotify) const;
+
+	IIMPORTEXPORT_RESULT ExportTaskLists(const IMultiTaskList* pSrcTasks, 
+										 LPCTSTR szDestFile, 
+										 int nByExporter, 
+										 DWORD dwFlags, 
+										 IPreferences* pPrefs,
+										 HWND hwndNotify) const;
 	
 	int FindImporterByPath(LPCTSTR szFilePath) const;
 	int FindExporterByPath(LPCTSTR szFilePath) const;
