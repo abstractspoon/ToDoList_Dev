@@ -647,6 +647,7 @@ BEGIN_MESSAGE_MAP(CToDoListWnd, CFrameWnd)
 	ON_REGISTERED_MESSAGE(WM_FTD_SELECTALL, OnFindSelectAll)
 	ON_REGISTERED_MESSAGE(WM_FTD_SELECTRESULT, OnFindSelectResult)
 	ON_REGISTERED_MESSAGE(WM_FW_FOCUSCHANGE, OnFocusChange)
+	ON_REGISTERED_MESSAGE(WM_IIE_DOHELP, OnImpExpDoHelp)
 	ON_REGISTERED_MESSAGE(WM_ITT_POSTTRANSLATEMENU, OnPostTranslateMenu)
 	ON_REGISTERED_MESSAGE(WM_PGP_CLEARMRU, OnPreferencesClearMRU)
 	ON_REGISTERED_MESSAGE(WM_PGP_EDITLANGFILE, OnPreferencesEditLanguageFile)
@@ -943,6 +944,12 @@ BOOL CToDoListWnd::OnHelpInfo(HELPINFO* /*pHelpInfo*/)
 {
 	// always eat this because we handle the F1 ourselves
 	return FALSE;
+}
+
+LRESULT CToDoListWnd::OnImpExpDoHelp(WPARAM wp, LPARAM lp)
+{
+	AfxGetApp()->WinHelp(lp);
+	return 0L;
 }
 
 BOOL CToDoListWnd::OnCommand(WPARAM wParam, LPARAM lParam)

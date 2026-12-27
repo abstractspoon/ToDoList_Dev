@@ -30,15 +30,15 @@ public:
 	LPCTSTR GetFileExtension() const { return _T("txt"); }
 	LPCWSTR GetTypeID() const { return _T("69016DB3_5424_49DF_A877_962E83BC6E6B"); }
 
-	IIMPORTEXPORT_RESULT Export(const ITaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey);
-	IIMPORTEXPORT_RESULT Export(const IMultiTaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey);
+	IIMPORTEXPORT_RESULT Export(const ITaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify);
+	IIMPORTEXPORT_RESULT Export(const IMultiTaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify);
 
 protected:
 	CString INDENT;
 	BOOL WANTPROJECT;
 
 protected:
-	BOOL InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey);
+	BOOL InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify);
 	BOOL ExportTasklist(const ITaskList* pSrcTaskFile, CStdioFile& fileOut, int nDepth);
 	void ExportTask(const ITASKLISTBASE* pSrcTaskFile, HTASKITEM hTask,
 					CStdioFile& fileOut, int nDepth, BOOL bAndSiblings);
