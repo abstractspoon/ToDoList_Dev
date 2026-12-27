@@ -1231,7 +1231,7 @@ namespace SpreadsheetContentControl
 			// Per dialog customisations
 			if (dialog is NamedRangeManageForm)
 			{
-				//
+				// No room for help button
 			}
 			else // all others
 			{
@@ -1244,18 +1244,18 @@ namespace SpreadsheetContentControl
 				}
 
 				dialog.Controls.Add(helpBtn);
-				dialog.HelpRequested += (s, e) => HelpRequested?.Invoke(s, e);
 			}
 
 			m_Trans.Translate(dialog);
 			Win32.ActivateApp(Handle);
 
+			// F1 support
+			dialog.HelpRequested += (s, e) => HelpRequested?.Invoke(s, e);
+
 			var res = base.ShowDialog(dialog);
 
 			// Unhook F1 support
 			dialog.HelpRequested -= (s, e) => HelpRequested?.Invoke(s, e);
-
-			//Debug.Assert(HelpRequested.GetInvocationList().Length == 0);
 
 			return res;
 		}
