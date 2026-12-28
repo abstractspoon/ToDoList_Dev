@@ -23,6 +23,8 @@ CFG=RTFContentCtrl - Win32 Unicode Debug
 
 # Begin Project
 # PROP AllowPerConfigDependencies 0
+# PROP Scc_ProjName ""
+# PROP Scc_LocalPath ""
 CPP=cl.exe
 MTL=midl.exe
 RSC=rc.exe
@@ -109,10 +111,6 @@ SOURCE=.\CreateFileLinkDlg.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\EditWebLinkDlg.cpp
-# End Source File
-# Begin Source File
-
 SOURCE=.\InsertTableDlg.cpp
 # End Source File
 # Begin Source File
@@ -159,10 +157,6 @@ SOURCE=.\StdAfx.cpp
 # Begin Source File
 
 SOURCE=.\CreateFileLinkDlg.h
-# End Source File
-# Begin Source File
-
-SOURCE=.\EditWebLinkDlg.h
 # End Source File
 # Begin Source File
 
