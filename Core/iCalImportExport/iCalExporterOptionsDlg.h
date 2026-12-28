@@ -5,6 +5,9 @@
 
 #include "iCalExporter.h"
 
+#include "..\Shared\WinHelpButton.h"
+
+//////////////////////////////////////////////////////////////////////////
 // CiCalExporterOptionsDlg dialog
 
 class CiCalExporterOptionsDlg : public CDialog
@@ -12,17 +15,25 @@ class CiCalExporterOptionsDlg : public CDialog
 	DECLARE_DYNAMIC(CiCalExporterOptionsDlg)
 
 public:
-	CiCalExporterOptionsDlg(ICALEXPORTAS nExportFormat, CWnd* pParent = NULL);   // standard constructor
+	CiCalExporterOptionsDlg(ICALEXPORTAS nExportFormat, CWnd* pParent, LPCTSTR szHelpID);
 	virtual ~CiCalExporterOptionsDlg();
 
 	ICALEXPORTAS GetTaskExportFormat() const;
 
 protected:
 	int m_nExportFormat;
+	CString m_sHelpID;
+
+	CWinHelpButton m_btnHelp;
+	CIcon m_icon;
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+	virtual void DoDataExchange(CDataExchange* pDX);
+	virtual BOOL OnInitDialog();
 
+protected:
+	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
+	afx_msg void OnClickHelpBtn();
 	DECLARE_MESSAGE_MAP()
 };
 

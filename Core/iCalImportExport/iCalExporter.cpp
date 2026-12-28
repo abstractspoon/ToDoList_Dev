@@ -47,17 +47,17 @@ void CiCalExporter::WriteHeader(CStdioFileEx& fileOut)
 	WriteString(fileOut, _T("VERSION:2.0"));
 }
 
-IIMPORTEXPORT_RESULT CiCalExporter::Export(const ITaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+IIMPORTEXPORT_RESULT CiCalExporter::Export(const ITaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 
 	CITaskListArray aTasklists;
 	aTasklists.Add(GetITLInterface<ITASKLISTBASE>(pSrcTaskFile, IID_TASKLISTBASE));
 
-	return ExportTasklists(aTasklists, szDestFilePath, dwFlags, pPrefs, szKey);
+	return ExportTasklists(aTasklists, szDestFilePath, dwFlags, pPrefs, szKey, hwndNotify);
 }
 
-IIMPORTEXPORT_RESULT CiCalExporter::Export(const IMultiTaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+IIMPORTEXPORT_RESULT CiCalExporter::Export(const IMultiTaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 
@@ -66,13 +66,13 @@ IIMPORTEXPORT_RESULT CiCalExporter::Export(const IMultiTaskList* pSrcTaskFile, L
 	for (int nTaskList = 0; nTaskList < pSrcTaskFile->GetTaskListCount(); nTaskList++)
 		aTasklists.Add(GetITLInterface<ITASKLISTBASE>(pSrcTaskFile->GetTaskList(nTaskList), IID_TASKLISTBASE));
 
-	return ExportTasklists(aTasklists, szDestFilePath, dwFlags, pPrefs, szKey);
+	return ExportTasklists(aTasklists, szDestFilePath, dwFlags, pPrefs, szKey, hwndNotify);
 }
 
 IIMPORTEXPORT_RESULT CiCalExporter::ExportTasklists(const CITaskListArray& aTasklists, LPCTSTR szDestFilePath,
-									 DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+									 DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
-	if (!InitConsts(dwFlags, pPrefs, szKey))
+	if (!InitConsts(dwFlags, pPrefs, szKey, hwndNotify))
 		return IIER_CANCELLED;
 	
 	CStdioFileEx fileOut;
@@ -109,7 +109,7 @@ IIMPORTEXPORT_RESULT CiCalExporter::ExportTasklists(const CITaskListArray& aTask
 	return IIER_SUCCESS;
 }
 
-bool CiCalExporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+bool CiCalExporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
 	NODUEDATEISTODAYORSTART = pPrefs->GetProfileInt(_T("Preferences"), _T("NoDueDateIsDueToday"), FALSE);
 
@@ -122,7 +122,10 @@ bool CiCalExporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKe
 
 	if (!bSilent)
 	{
-		CiCalExporterOptionsDlg dlg(EXPORTFORMAT);
+		CString sHelpID = GetTypeID();
+		sHelpID += _T("_OPTIONS");
+
+		CiCalExporterOptionsDlg dlg(EXPORTFORMAT, CWnd::FromHandle(hwndNotify), sHelpID);
 
 		if (dlg.DoModal() != IDOK)
 			return false;

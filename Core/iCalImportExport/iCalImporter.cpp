@@ -6,9 +6,10 @@
 #include "iCalImportExport.h"
 #include "iCalImporter.h"
 
-#include "..\shared\misc.h"
-#include "..\shared\filemisc.h"
-#include "..\shared\datehelper.h"
+#include "..\Shared\Misc.h"
+#include "..\Shared\FileMisc.h"
+#include "..\Shared\DateHelper.h"
+#include "..\Shared\Localizer.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -119,14 +120,14 @@ CiCalImporter::~CiCalImporter()
 {
 }
 
-void CiCalImporter::SetLocalizer(ITransText* /*pTT*/)
+void CiCalImporter::SetLocalizer(ITransText* pTT)
 {
-	//CLocalizer::Initialize(pTT);
+	CLocalizer::Initialize(pTT);
 }
 
 #define CHECK_STATE(cur_state, new_state) {	if (nState == cur_state	nState = new_state;	else nState = ICIS_ERROR; }
 
-IIMPORTEXPORT_RESULT CiCalImporter::Import(LPCTSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD /*dwFlags*/, IPreferences* /*pPrefs*/, LPCTSTR /*szKey*/)
+IIMPORTEXPORT_RESULT CiCalImporter::Import(LPCTSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD /*dwFlags*/, IPreferences* /*pPrefs*/, LPCTSTR /*szKey*/, HWND /*hwndNotify*/)
 {
 	ITASKLISTBASE* pTasks = GetITLInterface<ITASKLISTBASE>(pDestTaskFile, IID_TASKLISTBASE);
 
