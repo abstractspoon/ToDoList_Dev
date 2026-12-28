@@ -35,7 +35,7 @@ void CTaskListOutlookImporter::SetLocalizer(ITransText* pTT)
 	CLocalizer::Initialize(pTT);
 }
 
-IIMPORTEXPORT_RESULT CTaskListOutlookImporter::Import(LPCTSTR /*szSrcFilePath*/, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+IIMPORTEXPORT_RESULT CTaskListOutlookImporter::Import(LPCTSTR /*szSrcFilePath*/, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND /*hwndNotify*/)
 {
 	BOOL bSilent = ((dwFlags & IIEF_SILENT) != 0);
 

@@ -18,6 +18,19 @@ static CPlainTextImportApp theApp;
 
 /////////////////////////////////////////////////////////////////////
 
+CPlainTextImportApp::CPlainTextImportApp() 
+{
+}
+
+BOOL CPlainTextImportApp::InitInstance()
+{
+	CWinHelpButton::SetDefaultIcon(LoadIcon(IDI_HELP_BUTTON));
+
+	return CWinApp::InitInstance();
+}
+
+/////////////////////////////////////////////////////////////////////
+
 DLL_DECLSPEC IImportTasklist* CreateImportInterface()
 {
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
@@ -36,3 +49,4 @@ DLL_DECLSPEC int GetInterfaceVersion()
 {
 	return IIMPORTEXPORT_VERSION;
 }
+

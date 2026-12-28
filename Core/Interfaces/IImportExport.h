@@ -22,7 +22,7 @@
 
 //////////////////////////////////////////////////////////////////////
 
-const UINT IIMPORTEXPORT_VERSION = 4;
+const UINT IIMPORTEXPORT_VERSION = 5;
 
 //////////////////////////////////////////////////////////////////////
 
@@ -62,18 +62,11 @@ static IImportTasklist* CreateImportInterface(LPCWSTR szDllPath)
 		{
 			try
 			{
-				if (IIMPORTEXPORT_VERSION == 0)
-				{
-					pInterface = pCreate();
-				}
-				else
-				{
-					// check version
-					PFNGETVERSION pVersion = (PFNGETVERSION)GetProcAddress(hDll, "GetInterfaceVersion");
+				// check version
+				PFNGETVERSION pVersion = (PFNGETVERSION)GetProcAddress(hDll, "GetInterfaceVersion");
 
-					if ((pVersion != NULL) && (pVersion() == IIMPORTEXPORT_VERSION))
-						pInterface = pCreate();
-				}
+				if ((pVersion != NULL) && (pVersion() == IIMPORTEXPORT_VERSION))
+					pInterface = pCreate();
 			}
 			catch (...)
 			{
@@ -100,18 +93,11 @@ static IExportTasklist* CreateExportInterface(LPCWSTR szDllPath)
 		{
 			try
 			{
-				if (IIMPORTEXPORT_VERSION == 0)
-				{
-					pInterface = pCreate();
-				}
-				else
-				{
-					// check version
-					PFNGETVERSION pVersion = (PFNGETVERSION)GetProcAddress(hDll, "GetInterfaceVersion");
+				// check version
+				PFNGETVERSION pVersion = (PFNGETVERSION)GetProcAddress(hDll, "GetInterfaceVersion");
 
-					if ((pVersion != NULL) && (pVersion() == IIMPORTEXPORT_VERSION))
-						pInterface = pCreate();
-				}
+				if ((pVersion != NULL) && (pVersion() == IIMPORTEXPORT_VERSION))
+					pInterface = pCreate();
 			}
 			catch (...)
 			{
@@ -170,6 +156,11 @@ enum // IIMPORTEXPORT_FLAGS
 
 //////////////////////////////////////////////////////////////////////
 
+// wParam = 0, lParam = identifying string (LPCTSTR)
+const UINT WM_IIE_DOHELP = ::RegisterWindowMessageW(L"WM_IIE_DOHELP");
+
+//////////////////////////////////////////////////////////////////////
+
 class IImportTasklist
 {
 public:
@@ -183,7 +174,12 @@ public:
 	virtual LPCWSTR GetFileExtension() const = 0;
 	virtual LPCWSTR GetTypeID() const = 0;
 
-	virtual IIMPORTEXPORT_RESULT Import(LPCWSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey) = 0;
+	virtual IIMPORTEXPORT_RESULT Import(LPCWSTR szSrcFilePath, 
+										ITaskList* pDestTaskFile, 
+										DWORD dwFlags, 
+										IPreferences* pPrefs, 
+										LPCWSTR szKey,
+										HWND hwndNotify) = 0;
 };
 
 //////////////////////////////////////////////////////////////////////
@@ -202,8 +198,19 @@ public:
 	virtual LPCWSTR GetFileExtension() const = 0;
 	virtual LPCWSTR GetTypeID() const = 0;
 
-	virtual IIMPORTEXPORT_RESULT Export(const ITaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey) = 0;
-	virtual IIMPORTEXPORT_RESULT Export(const IMultiTaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey) = 0;
+	virtual IIMPORTEXPORT_RESULT Export(const ITaskList* pSrcTaskFile, 
+										LPCWSTR szDestFilePath, 
+										DWORD dwFlags, 
+										IPreferences* pPrefs, 
+										LPCWSTR szKey,
+										HWND hwndNotify) = 0;
+
+	virtual IIMPORTEXPORT_RESULT Export(const IMultiTaskList* pSrcTaskFile, 
+										LPCWSTR szDestFilePath, 
+										DWORD dwFlags, 
+										IPreferences* pPrefs, 
+										LPCWSTR szKey,
+										HWND hwndNotify) = 0;
 };
 
 //////////////////////////////////////////////////////////////////////

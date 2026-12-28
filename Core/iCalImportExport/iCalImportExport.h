@@ -23,6 +23,8 @@ class CICalImportExportApp : public CWinApp
 {
 public:
 	CICalImportExportApp();
+
+	BOOL InitInstance();
 };
 
 

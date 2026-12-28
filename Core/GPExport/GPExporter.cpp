@@ -65,17 +65,17 @@ LPCTSTR CGPExporter::GetFileExtension() const
 	return GP_FILEEXT;
 }
 
-IIMPORTEXPORT_RESULT CGPExporter::Export(const ITaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+IIMPORTEXPORT_RESULT CGPExporter::Export(const ITaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 
 	CITaskListArray aTasklists;
 	aTasklists.Add(GetITLInterface<ITASKLISTBASE>(pSrcTaskFile, IID_TASKLISTBASE));
 
-	return ExportTasklists(aTasklists, szDestFilePath, dwFlags, pPrefs, szKey);
+	return ExportTasklists(aTasklists, szDestFilePath, dwFlags, pPrefs, szKey, hwndNotify);
 }
 
-IIMPORTEXPORT_RESULT CGPExporter::Export(const IMultiTaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+IIMPORTEXPORT_RESULT CGPExporter::Export(const IMultiTaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 
@@ -84,13 +84,13 @@ IIMPORTEXPORT_RESULT CGPExporter::Export(const IMultiTaskList* pSrcTaskFile, LPC
 	for (int nTaskList = 0; nTaskList < pSrcTaskFile->GetTaskListCount(); nTaskList++)
 		aTasklists.Add(GetITLInterface<ITASKLISTBASE>(pSrcTaskFile->GetTaskList(nTaskList), IID_TASKLISTBASE));
 
-	return ExportTasklists(aTasklists, szDestFilePath, dwFlags, pPrefs, szKey);
+	return ExportTasklists(aTasklists, szDestFilePath, dwFlags, pPrefs, szKey, hwndNotify);
 }
 
 IIMPORTEXPORT_RESULT CGPExporter::ExportTasklists(const CITaskListArray& aTasklists, LPCTSTR szDestFilePath, 
-												  DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+												  DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
-	if (!InitConsts(aTasklists[0], dwFlags, pPrefs, szKey))
+	if (!InitConsts(aTasklists[0], dwFlags, pPrefs, szKey, hwndNotify))
 		return IIER_CANCELLED;
 
 	BOOL bMulti = (aTasklists.GetSize() > 1), bSomeFailed = FALSE;
@@ -614,7 +614,7 @@ void CGPExporter::GetTaskDates(const ITASKLISTBASE* pSrcTaskFile, HTASKITEM hTas
 	}
 }
 
-bool CGPExporter::InitConsts(const ITASKLISTBASE* pTaskFile, DWORD /*dwFlags*/, const IPreferences* pPrefs, LPCTSTR /*szKey*/)
+bool CGPExporter::InitConsts(const ITASKLISTBASE* pTaskFile, DWORD /*dwFlags*/, const IPreferences* pPrefs, LPCTSTR /*szKey*/, HWND /*hwndNotify*/)
 {
 	MILESTONETAG = CEnString(_T("MileStone")); // default
 

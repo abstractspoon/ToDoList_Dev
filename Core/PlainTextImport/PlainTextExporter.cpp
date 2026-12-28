@@ -5,14 +5,15 @@
 #include "stdafx.h"
 #include "PlainTextImport.h"
 #include "PlainTextExporter.h"
-#include "optionsdlg.h"
+#include "OptionsDlg.h"
 
-#include "..\shared\Misc.h"
+#include "..\Shared\Misc.h"
+#include "..\Shared\Localizer.h"
 
 #include "..\Interfaces\IPreferences.h"
 #include "..\Interfaces\ITranstext.h"
 
-#include "..\3rdParty\stdiofileex.h"
+#include "..\3rdParty\StdioFileEx.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -20,8 +21,6 @@ static char THIS_FILE[]=__FILE__;
 #define new DEBUG_NEW
 #endif
 
-//////////////////////////////////////////////////////////////////////
-// Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
 const CString ENDL(_T("\r\n"));
@@ -35,12 +34,12 @@ CPlainTextExporter::~CPlainTextExporter()
 
 }
 
-void CPlainTextExporter::SetLocalizer(ITransText* /*pTT*/)
+void CPlainTextExporter::SetLocalizer(ITransText* pTT)
 {
-	//CLocalizer::Initialize(pTT);
+	CLocalizer::Initialize(pTT);
 }
 
-BOOL CPlainTextExporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+BOOL CPlainTextExporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 
@@ -65,7 +64,7 @@ BOOL CPlainTextExporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR
 
 	if (!bSilent)
 	{
-		COptionsDlg dlg(FALSE, WANTPROJECT, INDENT);
+		COptionsDlg dlg(FALSE, WANTPROJECT, INDENT, CWnd::FromHandle(hwndNotify), GetTypeID());
 
 		if (dlg.DoModal() != IDOK)
 			return FALSE;
@@ -80,9 +79,9 @@ BOOL CPlainTextExporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR
 	return TRUE;
 }
 
-IIMPORTEXPORT_RESULT CPlainTextExporter::Export(const ITaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+IIMPORTEXPORT_RESULT CPlainTextExporter::Export(const ITaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
-	if (!InitConsts(dwFlags, pPrefs, szKey))
+	if (!InitConsts(dwFlags, pPrefs, szKey, hwndNotify))
 		return IIER_CANCELLED;
 
 	CStdioFileEx fileOut;
@@ -96,9 +95,9 @@ IIMPORTEXPORT_RESULT CPlainTextExporter::Export(const ITaskList* pSrcTaskFile, L
 	return IIER_SUCCESS;
 }
 
-IIMPORTEXPORT_RESULT CPlainTextExporter::Export(const IMultiTaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+IIMPORTEXPORT_RESULT CPlainTextExporter::Export(const IMultiTaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
-	if (!InitConsts(dwFlags, pPrefs, szKey))
+	if (!InitConsts(dwFlags, pPrefs, szKey, hwndNotify))
 		return IIER_CANCELLED;
 
 	CStdioFileEx fileOut;

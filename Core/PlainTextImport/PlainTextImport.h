@@ -14,6 +14,8 @@
 
 #include "resource.h"		// main symbols
 
+#include "..\Shared\WinHelpButton.h"
+
 /////////////////////////////////////////////////////////////////////////////
 // CPlainTextImportApp
 // See PlainTextImport.cpp for the implementation of this class
@@ -22,7 +24,9 @@
 class CPlainTextImportApp : public CWinApp
 {
 public:
-	CPlainTextImportApp() {}
+	CPlainTextImportApp();
+
+	virtual BOOL InitInstance();
 };
 
 

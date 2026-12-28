@@ -169,7 +169,7 @@ IIMPORTEXPORT_RESULT CTDCImportExportMgr::ExportTaskList(const CTaskFile& tasksS
 	if (pPrefs == NULL)
 		pPrefs = prefs;
 	
-	return CImportExportMgr::ExportTaskList(&tasksSrc, szDestFile, nByExporter, dwFlags, pPrefs);
+	return CImportExportMgr::ExportTaskList(&tasksSrc, szDestFile, nByExporter, dwFlags, pPrefs, *AfxGetMainWnd());
 }
 
 IIMPORTEXPORT_RESULT CTDCImportExportMgr::ExportTaskLists(const CMultiTaskFile& tasksSrc, LPCTSTR szDestFile, int nByExporter, DWORD dwFlags, IPreferences* pPrefs) const
@@ -179,14 +179,14 @@ IIMPORTEXPORT_RESULT CTDCImportExportMgr::ExportTaskLists(const CMultiTaskFile& 
 	if (pPrefs == NULL)
 		pPrefs = prefs;
 	
-	return CImportExportMgr::ExportTaskLists(&tasksSrc, szDestFile, nByExporter, dwFlags, pPrefs);
+	return CImportExportMgr::ExportTaskLists(&tasksSrc, szDestFile, nByExporter, dwFlags, pPrefs, *AfxGetMainWnd());
 }
 
 IIMPORTEXPORT_RESULT CTDCImportExportMgr::ImportTaskList(LPCTSTR szSrcFile, CTaskFile& tasksDest, int nByImporter, DWORD dwFlags) const
 {
 	CPreferences prefs;
 
-	return CImportExportMgr::ImportTaskList(szSrcFile, &tasksDest, nByImporter, dwFlags, prefs);
+	return CImportExportMgr::ImportTaskList(szSrcFile, &tasksDest, nByImporter, dwFlags, prefs, *AfxGetMainWnd());
 }
 
 IIMPORTEXPORT_RESULT CTDCImportExportMgr::ExportTaskList(const CTaskFile& tasksSrc, LPCTSTR szDestFile, LPCTSTR szTypeID, DWORD dwFlags, IPreferences* pPrefs) const

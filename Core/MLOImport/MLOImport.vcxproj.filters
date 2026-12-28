@@ -34,9 +34,6 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="MLOImporter.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
     <ClInclude Include="MLOExporter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -50,6 +47,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StdAfx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MLOImporter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

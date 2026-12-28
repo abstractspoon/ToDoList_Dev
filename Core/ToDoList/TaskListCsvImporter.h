@@ -36,7 +36,7 @@ public:
 	LPCTSTR GetTypeID() const { return CSVIMPORT_TYPEID; }
 	HICON GetIcon() const { return NULL; }
 
-	IIMPORTEXPORT_RESULT Import(LPCTSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey);
+	IIMPORTEXPORT_RESULT Import(LPCTSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify);
 
 protected:
 	CString DELIM;

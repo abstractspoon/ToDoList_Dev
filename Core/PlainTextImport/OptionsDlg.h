@@ -8,6 +8,7 @@
 //
 
 #include "..\Shared\Icon.h"
+#include "..\Shared\WinHelpButton.h"
 
 /////////////////////////////////////////////////////////////////////////////
 // COptionsDlg dialog
@@ -15,7 +16,7 @@
 class COptionsDlg : public CDialog
 {
 public:
-	COptionsDlg(BOOL bImport, BOOL bIncludeProject, LPCTSTR szIndent, CWnd* pParent = NULL);
+	COptionsDlg(BOOL bImport, BOOL bIncludeProject, LPCTSTR szIndent, CWnd* pParent, LPCTSTR szHelpID);
 
 	CString GetIndent() const { return m_sIndent; }
 	BOOL GetWantProject() const { return m_bIncludeProject; }
@@ -28,15 +29,19 @@ protected:
 	CString m_sTitle, m_sProjectLabel;
 	CString m_sIndent;
 	CString	m_sLabel;
+	CString m_sHelpID;
 
 	CComboBox m_cbIndent;
 	CIcon m_icon;
+	CWinHelpButton m_btnHelp;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+	virtual BOOL OnInitDialog();
 
 protected:
-	virtual BOOL OnInitDialog();
+	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
+	afx_msg void OnClickHelpBtn();
 	DECLARE_MESSAGE_MAP()
 };
 

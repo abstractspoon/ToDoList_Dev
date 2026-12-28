@@ -4,20 +4,19 @@
 
 #include "stdafx.h"
 #include "PlainTextImporter.h"
-#include "optionsdlg.h"
+#include "OptionsDlg.h"
 
-#include "..\shared\misc.h"
+#include "..\Shared\Misc.h"
+#include "..\Shared\Localizer.h"
 
 #include "..\Interfaces\ITasklist.h"
 #include "..\Interfaces\IPreferences.h"
 
-#include "..\3rdParty\stdiofileex.h"
+#include "..\3rdParty\StdioFileEx.h"
 
 #include <time.h>
 #include <unknwn.h>
 
-//////////////////////////////////////////////////////////////////////
-// Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
 CPlainTextImporter::CPlainTextImporter()
@@ -30,12 +29,12 @@ CPlainTextImporter::~CPlainTextImporter()
 
 }
 
-void CPlainTextImporter::SetLocalizer(ITransText* /*pTT*/)
+void CPlainTextImporter::SetLocalizer(ITransText* pTT)
 {
-	//CLocalizer::Initialize(pTT);
+	CLocalizer::Initialize(pTT);
 }
 
-bool CPlainTextImporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+bool CPlainTextImporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 
@@ -49,7 +48,7 @@ bool CPlainTextImporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR
 
 	if (!bSilent)
 	{
-		COptionsDlg dlg(TRUE, WANTPROJECT, INDENT);
+		COptionsDlg dlg(TRUE, WANTPROJECT, INDENT, CWnd::FromHandle(hwndNotify), GetTypeID());
 
 		if (dlg.DoModal() != IDOK)
 			return false;
@@ -64,7 +63,7 @@ bool CPlainTextImporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR
 	return true;
 }
 
-IIMPORTEXPORT_RESULT CPlainTextImporter::Import(LPCTSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey)
+IIMPORTEXPORT_RESULT CPlainTextImporter::Import(LPCTSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)
 {
 	ITaskList8* pTasks = GetITLInterface<ITaskList8>(pDestTaskFile, IID_TASKLIST8);
 	
@@ -74,7 +73,7 @@ IIMPORTEXPORT_RESULT CPlainTextImporter::Import(LPCTSTR szSrcFilePath, ITaskList
 		return IIER_BADINTERFACE;
 	}
 	
-	if (!InitConsts(dwFlags, pPrefs, szKey))
+	if (!InitConsts(dwFlags, pPrefs, szKey, hwndNotify))
 		return IIER_CANCELLED;
 
 	CStdioFileEx file;

@@ -36,8 +36,8 @@ public:
 	LPCTSTR GetFileExtension() const;
 	LPCWSTR GetTypeID() const { return _T("BD28EDEE-0F1F-4AC9-B083-9A033E473181"); }
 
-	IIMPORTEXPORT_RESULT Export(const ITaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey);
-	IIMPORTEXPORT_RESULT Export(const IMultiTaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey);
+	IIMPORTEXPORT_RESULT Export(const ITaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify);
+	IIMPORTEXPORT_RESULT Export(const IMultiTaskList* pSrcTaskFile, LPCTSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify);
 
 protected:
 	CIcon m_icon;
@@ -50,7 +50,7 @@ protected:
 protected:
 	typedef CArray<const ITASKLISTBASE*, const ITASKLISTBASE*> CITaskListArray;
 	IIMPORTEXPORT_RESULT ExportTasklists(const CITaskListArray& aTasklists, LPCTSTR szDestFilePath, 
-										 DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey);
+										 DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify);
 
 	bool ExportTask(const ITASKLISTBASE* pSrcTaskFile, HTASKITEM hTask, CXmlItem* pXIDestParent, CXmlItem* pXIAllocations, BOOL bAndSiblings);
 	void BuildResourceMap(const ITASKLISTBASE* pSrcTaskFile, HTASKITEM hTask, CXmlItem* pDestPrj, BOOL bAndSiblings);
@@ -58,7 +58,7 @@ protected:
 	void SetupDisplay(CXmlItem* pDestPrj);
 	void SetupCalendar(CXmlItem* pDestPrj);
 	void ExportDependencies(const ITASKLISTBASE* pSrcTaskFile, HTASKITEM hTask, CXmlItem* pDestPrj, BOOL bAndSiblings);
-	bool InitConsts(const ITASKLISTBASE* pTaskFile, DWORD dwFlags, const IPreferences* pPrefs, LPCTSTR szKey);
+	bool InitConsts(const ITASKLISTBASE* pTaskFile, DWORD dwFlags, const IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify);
 
 	CXmlItem* CreateTaskNode(LPCTSTR szTitle, int nGPID, CXmlItem* pXIDestParent);
 
