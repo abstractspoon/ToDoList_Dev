@@ -28,9 +28,16 @@ using namespace Abstractspoon::Tdl::PluginHelpers;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-// This is the constructor of a class that has been exported.
-// see ExporterBridge.h for the class definition
-CTodoTxtImpExpBridge::CTodoTxtImpExpBridge()
+const LPCWSTR TODOTXTEXPORTER_GUID = L"B18C3861-08F5-4B5B-B1E3-8D17012AE17E";
+const LPCWSTR TODOTXTIMPORTER_GUID = L"E18EBEBB-4F06-476B-B3C9-069A6B25D521";
+
+const LPCWSTR TODOTXTIMPEXP_MENUTXT = L"todo.txt";
+const LPCWSTR TODOTXTIMPEXP_FILTER = L"todo.txt Files (*.txt)|*.txt||";
+const LPCWSTR TODOTXTIMPEXP_FILEEXT = L"txt";
+
+////////////////////////////////////////////////////////////////////////////////////////////////
+
+CTodoTxtExporterBridge::CTodoTxtExporterBridge()
 	:
 	m_hIcon(NULL),
 	m_pTT(nullptr)
@@ -38,46 +45,44 @@ CTodoTxtImpExpBridge::CTodoTxtImpExpBridge()
 	m_hIcon = Win32::LoadHIcon(L"TodoTxtImpExpBridge.dll", IDI_TODOTXT, 16, true);
 }
 
-void CTodoTxtImpExpBridge::Release()
-{
-	delete this;
-}
-
-void CTodoTxtImpExpBridge::SetLocalizer(ITransText* pTT)
+void CTodoTxtExporterBridge::SetLocalizer(ITransText* pTT)
 {
 	if (m_pTT == nullptr)
 		m_pTT = pTT;
 }
 
-HICON CTodoTxtImpExpBridge::GetIcon() const
+HICON CTodoTxtExporterBridge::GetIcon() const
 {
 	return m_hIcon;
 }
 
-LPCWSTR CTodoTxtImpExpBridge::GetMenuText() const
+LPCWSTR CTodoTxtExporterBridge::GetMenuText() const
 {
-	return L"todo.txt";
+	return TODOTXTIMPEXP_MENUTXT;
 }
 
-LPCWSTR CTodoTxtImpExpBridge::GetFileFilter() const
+LPCWSTR CTodoTxtExporterBridge::GetFileFilter() const
 {
-	return L"todo.txt Files (*.txt)|*.txt||";
+	return TODOTXTIMPEXP_FILTER;
 }
 
-LPCWSTR CTodoTxtImpExpBridge::GetFileExtension() const
+LPCWSTR CTodoTxtExporterBridge::GetFileExtension() const
 {
-	return L"txt";
+	return TODOTXTIMPEXP_FILEEXT;
 }
 
-LPCWSTR CTodoTxtImpExpBridge::GetTypeID() const
+LPCWSTR CTodoTxtExporterBridge::GetTypeID() const
 {
-	return L"E18EBEBB-4F06-476B-B3C9-069A6B25D521";
+	return TODOTXTEXPORTER_GUID;
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////
+void CTodoTxtExporterBridge::Release()
+{
+	delete this;
+}
 
 // IExportTasklist
-IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Export(const ITaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
+IIMPORTEXPORT_RESULT CTodoTxtExporterBridge::Export(const ITaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
 {
 	auto prefs = gcnew Preferences(pPrefs);
 	auto key = gcnew String(szKey);
@@ -100,14 +105,60 @@ IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Export(const ITaskList* pSrcTaskFile,
 	return IIER_OTHER;
 }
 
-IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Export(const IMultiTaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
+IIMPORTEXPORT_RESULT CTodoTxtExporterBridge::Export(const IMultiTaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
 {
 	// TODO
 	return IIER_OTHER;
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////
+
+CTodoTxtImporterBridge::CTodoTxtImporterBridge()
+	:
+	m_hIcon(NULL),
+	m_pTT(nullptr)
+{
+	m_hIcon = Win32::LoadHIcon(L"TodoTxtImpExpBridge.dll", IDI_TODOTXT, 16, true);
+}
+
+void CTodoTxtImporterBridge::SetLocalizer(ITransText* pTT)
+{
+	if (m_pTT == nullptr)
+		m_pTT = pTT;
+}
+
+HICON CTodoTxtImporterBridge::GetIcon() const
+{
+	return m_hIcon;
+}
+
+LPCWSTR CTodoTxtImporterBridge::GetMenuText() const
+{
+	return TODOTXTIMPEXP_MENUTXT;
+}
+
+LPCWSTR CTodoTxtImporterBridge::GetFileFilter() const
+{
+	return TODOTXTIMPEXP_FILTER;
+}
+
+LPCWSTR CTodoTxtImporterBridge::GetFileExtension() const
+{
+	return TODOTXTIMPEXP_FILEEXT;
+}
+
+LPCWSTR CTodoTxtImporterBridge::GetTypeID() const
+{
+	return TODOTXTIMPORTER_GUID;
+}
+
+void CTodoTxtImporterBridge::Release()
+{
+	delete this;
+}
+
 // IImportTasklist
-IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Import(LPCWSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
+IIMPORTEXPORT_RESULT CTodoTxtImporterBridge::Import(LPCWSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
 {
 	auto prefs = gcnew Preferences(pPrefs);
 	auto key = gcnew String(szKey);
