@@ -87,9 +87,10 @@
 #include "..\3rdparty\ShellIcons.h"
 #include "..\3rdparty\XNamedColors.h"
 
-#include "..\Interfaces\spellcheckdlg.h"
-#include "..\Interfaces\uiextensionhelper.h"
+#include "..\Interfaces\SpellCheckDlg.h"
+#include "..\Interfaces\UIExtensionHelper.h"
 #include "..\Interfaces\TasklistSchemaDef.h"
+#include "..\interfaces\IHelp.h"
 
 #include <shlwapi.h>
 #include <windowsx.h>
@@ -647,7 +648,7 @@ BEGIN_MESSAGE_MAP(CToDoListWnd, CFrameWnd)
 	ON_REGISTERED_MESSAGE(WM_FTD_SELECTALL, OnFindSelectAll)
 	ON_REGISTERED_MESSAGE(WM_FTD_SELECTRESULT, OnFindSelectResult)
 	ON_REGISTERED_MESSAGE(WM_FW_FOCUSCHANGE, OnFocusChange)
-	ON_REGISTERED_MESSAGE(WM_IIE_DOHELP, OnImpExpDoHelp)
+	ON_REGISTERED_MESSAGE(WM_IH_DOHELP, OnDoHelp)
 	ON_REGISTERED_MESSAGE(WM_ITT_POSTTRANSLATEMENU, OnPostTranslateMenu)
 	ON_REGISTERED_MESSAGE(WM_PGP_CLEARMRU, OnPreferencesClearMRU)
 	ON_REGISTERED_MESSAGE(WM_PGP_EDITLANGFILE, OnPreferencesEditLanguageFile)
@@ -946,7 +947,7 @@ BOOL CToDoListWnd::OnHelpInfo(HELPINFO* /*pHelpInfo*/)
 	return FALSE;
 }
 
-LRESULT CToDoListWnd::OnImpExpDoHelp(WPARAM wp, LPARAM lp)
+LRESULT CToDoListWnd::OnDoHelp(WPARAM wp, LPARAM lp)
 {
 	AfxGetApp()->WinHelp(lp);
 	return 0L;

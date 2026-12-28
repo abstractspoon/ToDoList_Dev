@@ -19,6 +19,7 @@
 #include "..\interfaces\icontentcontrol.h"
 #include "..\Interfaces\Preferences.h"
 #include "..\Interfaces\IUIExtension.h"
+#include "..\Interfaces\IHelp.h"
 
 #include "..\3rdparty\XNamedColors.h"
 
@@ -81,11 +82,10 @@ BEGIN_MESSAGE_MAP(CTDLCommentsCtrl, CRuntimeDlg)
 	ON_WM_SETFOCUS()
 	ON_WM_HELPINFO()
 	ON_CBN_SELENDOK(IDC_COMBO, OnSelchangeCommentsformat)
+	ON_REGISTERED_MESSAGE(WM_IH_DOHELP, OnCommentsDoHelp)
 	ON_REGISTERED_MESSAGE(WM_ICC_CONTENTCHANGE, OnCommentsChange)
 	ON_REGISTERED_MESSAGE(WM_ICC_KILLFOCUS, OnCommentsKillFocus)
 	ON_REGISTERED_MESSAGE(WM_ICC_WANTSPELLCHECK, OnCommentsWantSpellCheck)
-	ON_REGISTERED_MESSAGE(WM_ICC_DOHELP, OnCommentsDoHelp)
-	ON_REGISTERED_MESSAGE(WM_IUI_DOHELP, OnCommentsDoHelp)
 	ON_REGISTERED_MESSAGE(WM_ICC_GETCLIPBOARD, OnCommentsGetClipboard)
 	ON_REGISTERED_MESSAGE(WM_ICC_HASCLIPBOARD, OnCommentsHasClipboard)
 	ON_REGISTERED_MESSAGE(WM_ICC_TASKLINK, OnCommentsTaskLink)
@@ -416,7 +416,7 @@ BOOL CTDLCommentsCtrl::OnHelpInfo(HELPINFO* lpHelpInfo)
 LRESULT CTDLCommentsCtrl::OnCommentsDoHelp(WPARAM wParam, LPARAM lParam)
 {
 	// Forward to parent
-	return GetParent()->SendMessage(WM_ICC_DOHELP, wParam, lParam);
+	return GetParent()->SendMessage(WM_IH_DOHELP, wParam, lParam);
 }
 
 LRESULT CTDLCommentsCtrl::OnCommentsKillFocus(WPARAM wParam, LPARAM lParam)

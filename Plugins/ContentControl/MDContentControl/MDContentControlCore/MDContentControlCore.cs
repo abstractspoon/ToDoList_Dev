@@ -146,7 +146,7 @@ namespace MDContentControl
 
 		protected void OnHelpRequested(object sender, HelpEventArgs e)
 		{
-			var parent = new UIExtension.ParentNotify(m_HwndParent);
+			var parent = new ContentControlWnd.ParentNotify(m_HwndParent);
 			parent.NotifyDoHelp(m_TypeId);
 
 			e.Handled = true; // Always

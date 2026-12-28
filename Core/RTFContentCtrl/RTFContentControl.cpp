@@ -33,6 +33,7 @@
 #include "..\Interfaces\uitheme.h"
 #include "..\Interfaces\itasklist.h"
 #include "..\Interfaces\TasklistSchemaDef.h"
+#include "..\Interfaces\IHelp.h"
 
 #include <afxpriv.h>
 
@@ -199,7 +200,7 @@ BOOL CRTFContentControl::OnHelpInfo(HELPINFO* lpHelpInfo)
 		}
 	}
 
-	GetParent()->SendMessage(WM_ICC_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
+	GetParent()->SendMessage(WM_IH_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
 	return TRUE;
 }
 

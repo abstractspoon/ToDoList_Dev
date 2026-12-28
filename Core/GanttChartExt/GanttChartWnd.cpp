@@ -24,6 +24,7 @@
 #include "..\3rdparty\XNamedColors.h"
 
 #include "..\Interfaces\ipreferences.h"
+#include "..\Interfaces\IHelp.h"
 
 #include <afxpriv.h>
 
@@ -124,7 +125,7 @@ void CGanttChartWnd::OnNcDestroy()
 
 void CGanttChartWnd::OnHelp()
 {
-	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)GetTypeID());
+	GetParent()->SendMessage(WM_IH_DOHELP, 0, (LPARAM)GetTypeID());
 }
 
 BOOL CGanttChartWnd::OnHelpInfo(HELPINFO* lpHelpInfo)
@@ -153,7 +154,7 @@ BOOL CGanttChartWnd::OnHelpInfo(HELPINFO* lpHelpInfo)
 		}
 	}
 	
-	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
+	GetParent()->SendMessage(WM_IH_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
 	return 0L;
 }
 

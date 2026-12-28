@@ -30,6 +30,7 @@
 #include "..\Interfaces\ITaskList.h"
 #include "..\Interfaces\richeditspellcheck.h"
 #include "..\Interfaces\TasklistSchemaDef.h"
+#include "..\Interfaces\IHelp.h"
 
 /////////////////////////////////////////////////////////////////////////////
 
@@ -426,7 +427,7 @@ bool CTDLSimpleTextContentCtrl::FindReplaceAll(LPCTSTR szFind, LPCTSTR szReplace
 
 BOOL CTDLSimpleTextContentCtrl::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
 {
-	GetParent()->SendMessage(WM_ICC_DOHELP, 0, SIMPLETEXT_COMMENTS);
+	GetParent()->SendMessage(WM_IH_DOHELP, 0, SIMPLETEXT_COMMENTS);
 	return TRUE;
 }
 

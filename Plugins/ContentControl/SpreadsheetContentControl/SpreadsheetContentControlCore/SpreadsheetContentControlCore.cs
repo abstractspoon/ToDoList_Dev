@@ -3,6 +3,7 @@ using System;
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+
 using Abstractspoon.Tdl.PluginHelpers;
 
 
@@ -120,7 +121,7 @@ namespace SpreadsheetContentControl
 
 		protected void OnHelpRequested(object sender, HelpEventArgs e)
 		{
-			var parent = new UIExtension.ParentNotify(m_HwndParent);
+			var parent = new ContentControlWnd.ParentNotify(m_HwndParent);
 
 			if (sender is unvell.ReoGrid.Editor.HeaderPropertyDialog)
 			{
