@@ -63,8 +63,9 @@
 #include "..\3rdparty\XNamedColors.h"
 
 #include "..\Interfaces\Preferences.h"
-#include "..\interfaces\spellcheckdlg.h"
+#include "..\interfaces\SpellCheckDlg.h"
 #include "..\interfaces\IContentControl.h"
+#include "..\interfaces\IHelp.h"
 #include "..\Interfaces\TasklistSchemaDef.h"
 
 #include <Windowsx.h>
@@ -351,10 +352,11 @@ BEGIN_MESSAGE_MAP(CToDoCtrl, CRuntimeDlg)
 	ON_MESSAGE(WM_TDC_RECREATERECURRINGTASK, OnRecreateRecurringTask)
 	ON_MESSAGE(WM_TDC_FIXUPPOSTDROPSELECTION, OnFixupPostDropSelection)
 
+	ON_REGISTERED_MESSAGE(WM_IH_DOHELP, OnDoHelp)
+
 	ON_REGISTERED_MESSAGE(WM_ICC_CONTENTCHANGE, OnCommentsChange)
 	ON_REGISTERED_MESSAGE(WM_ICC_KILLFOCUS, OnCommentsKillFocus)
 	ON_REGISTERED_MESSAGE(WM_ICC_WANTSPELLCHECK, OnCommentsWantSpellCheck)
-	ON_REGISTERED_MESSAGE(WM_ICC_DOHELP, OnCommentsDoHelp)
 	ON_REGISTERED_MESSAGE(WM_ICC_HASCLIPBOARD, OnTDCHasClipboard)
 	ON_REGISTERED_MESSAGE(WM_ICC_GETCLIPBOARD, OnTDCGetClipboard)
 	ON_REGISTERED_MESSAGE(WM_ICC_TASKLINK, OnTDCDoTaskLink)
@@ -5299,7 +5301,7 @@ LRESULT CToDoCtrl::OnCommentsKillFocus(WPARAM /*wParam*/, LPARAM /*lParam*/)
 	return 0L;
 }
 
-LRESULT CToDoCtrl::OnCommentsDoHelp(WPARAM /*wParam*/, LPARAM lParam)
+LRESULT CToDoCtrl::OnDoHelp(WPARAM /*wParam*/, LPARAM lParam)
 {
 	AfxGetApp()->WinHelp(lParam);
 	return 0L;

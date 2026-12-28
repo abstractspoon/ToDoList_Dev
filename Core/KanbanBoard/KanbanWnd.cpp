@@ -23,8 +23,9 @@
 #include "..\3rdparty\GdiPlus.h"
 #include "..\3rdparty\XNamedColors.h"
 
-#include "..\Interfaces\ipreferences.h"
-#include "..\Interfaces\IUIExtension.h"
+#include "..\Interfaces\IPreferences.h"
+//#include "..\Interfaces\IUIExtension.h"
+#include "..\Interfaces\IHelp.h"
 
 #include <afxpriv.h>
 
@@ -130,7 +131,7 @@ BOOL CKanbanWnd::OnHelpInfo(HELPINFO* lpHelpInfo)
 		}
 	}
 
-	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
+	GetParent()->SendMessage(WM_IH_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
 	return 0L;
 }
 

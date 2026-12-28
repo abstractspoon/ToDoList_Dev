@@ -5,7 +5,7 @@
 #include "PlainTextImport.h"
 #include "OptionsDlg.h"
 
-#include "..\Interfaces\IImportExport.h"
+#include "..\Interfaces\IHelp.h"
 
 #include "..\shared\enstring.h"
 #include "..\shared\dialoghelper.h"
@@ -95,7 +95,7 @@ BOOL COptionsDlg::OnInitDialog()
 BOOL COptionsDlg::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
 {
 	if (m_pParentWnd)
-		::SendMessage(*m_pParentWnd, WM_IIE_DOHELP, 0, (LPARAM)(LPCTSTR)m_sHelpID);
+		::SendMessage(*m_pParentWnd, WM_IH_DOHELP, 0, (LPARAM)(LPCTSTR)m_sHelpID);
 
 	return TRUE; // always
 }

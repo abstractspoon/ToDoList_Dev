@@ -20,6 +20,7 @@
 
 #include "..\Interfaces\UITheme.h"
 #include "..\Interfaces\IPreferences.h"
+#include "..\interfaces\IHelp.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -210,7 +211,7 @@ BOOL CCalendarWnd::OnHelpInfo(HELPINFO* lpHelpInfo)
 		}
 	}
 
-	GetParent()->SendMessage(WM_IUI_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
+	GetParent()->SendMessage(WM_IH_DOHELP, 0, (LPARAM)(LPCTSTR)sHelpID);
 	return 0L;
 }
 

@@ -615,7 +615,7 @@ protected:
 	afx_msg LRESULT OnFindSelectAll(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnFindSelectResult(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnFocusChange(WPARAM wp, LPARAM lp);
-	afx_msg LRESULT OnImpExpDoHelp(WPARAM wp, LPARAM lp);
+	afx_msg LRESULT OnDoHelp(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnModifyKeyboardShortcuts(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnNotifyReminderModified(WPARAM wp, LPARAM lp);
 	afx_msg LRESULT OnPostTranslateMenu(WPARAM wp, LPARAM lp);

@@ -156,11 +156,6 @@ enum // IIMPORTEXPORT_FLAGS
 
 //////////////////////////////////////////////////////////////////////
 
-// wParam = 0, lParam = identifying string (LPCTSTR)
-const UINT WM_IIE_DOHELP = ::RegisterWindowMessageW(L"WM_IIE_DOHELP");
-
-//////////////////////////////////////////////////////////////////////
-
 class IImportTasklist
 {
 public:

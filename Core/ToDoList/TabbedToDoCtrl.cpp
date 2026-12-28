@@ -36,6 +36,7 @@
 #include "..\Interfaces\uiextensionmgr.h"
 #include "..\Interfaces\iuiextension.h"
 #include "..\Interfaces\Preferences.h"
+#include "..\Interfaces\IHelp.h"
 
 #include <math.h>
 
@@ -188,7 +189,6 @@ BEGIN_MESSAGE_MAP(CTabbedToDoCtrl, CToDoCtrl)
 	ON_REGISTERED_MESSAGE(WM_IUI_MOVESELECTEDTASK, OnUIExtMoveSelectedTask)
 	ON_REGISTERED_MESSAGE(WM_IUI_SELECTTASK, OnUIExtSelectTask)
 	ON_REGISTERED_MESSAGE(WM_IUI_SORTCHANGE, OnUIExtSortChange)
-	ON_REGISTERED_MESSAGE(WM_IUI_DOHELP, OnUIExtDoHelp)
 	ON_REGISTERED_MESSAGE(WM_IUI_GETTASKICON, OnUIExtGetTaskIcon)
 	ON_REGISTERED_MESSAGE(WM_IUI_GETNEXTTASKOCCURRENCES, OnUIExtGetNextTaskOcurrences)
 	ON_REGISTERED_MESSAGE(WM_IUI_SHOWFILELINK, OnUIExtShowFileLink)
@@ -1623,42 +1623,6 @@ LRESULT CTabbedToDoCtrl::OnUIExtSortChange(WPARAM wParam, LPARAM lParam)
 				pVData->sort.single.bAscending = wParam;
 			}
 		}
-		break;
-	}
-
-	return 0L;
-}
-
-LRESULT CTabbedToDoCtrl::OnUIExtDoHelp(WPARAM /*wParam*/, LPARAM lParam)
-{
-	FTC_VIEW nView = GetActiveTaskView();
-	
-	switch (nView)
-	{
-	case FTCV_TASKTREE:
-	case FTCV_UNSET:
-	case FTCV_TASKLIST:
-	default:
-		ASSERT(0);
-		break;
-		
-	case FTCV_UIEXTENSION1:
-	case FTCV_UIEXTENSION2:
-	case FTCV_UIEXTENSION3:
-	case FTCV_UIEXTENSION4:
-	case FTCV_UIEXTENSION5:
-	case FTCV_UIEXTENSION6:
-	case FTCV_UIEXTENSION7:
-	case FTCV_UIEXTENSION8:
-	case FTCV_UIEXTENSION9:
-	case FTCV_UIEXTENSION10:
-	case FTCV_UIEXTENSION11:
-	case FTCV_UIEXTENSION12:
-	case FTCV_UIEXTENSION13:
-	case FTCV_UIEXTENSION14:
-	case FTCV_UIEXTENSION15:
-	case FTCV_UIEXTENSION16:
-		AfxGetApp()->WinHelp(lParam);
 		break;
 	}
 
