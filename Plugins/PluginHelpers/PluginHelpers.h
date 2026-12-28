@@ -22,7 +22,19 @@ namespace Abstractspoon
 #define		ISTYPE(obj, objtype) (ASTYPE(obj, objtype) != nullptr)
 
 			// ----------------------------------------------------------------------------
+			
+			public ref class ParentNotify
+			{
+			public:
+				ParentNotify(IntPtr hwndParent);
 
+				bool NotifyDoHelp(String^ helpId);
+
+			private:
+				HWND m_HwndParent;
+			};
+
+			// ----------------------------------------------------------------------------
 			// converts String to LPCWSTR, and frees memory on exit
 			// DO NOT USE TO RETURN STRINGS
 
