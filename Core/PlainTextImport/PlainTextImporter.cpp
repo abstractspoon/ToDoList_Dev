@@ -48,10 +48,7 @@ bool CPlainTextImporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR
 
 	if (!bSilent)
 	{
-		CString sHelpID = (GetTypeID());
-		sHelpID += _T("_OPTIONS");
-
-		COptionsDlg dlg(TRUE, WANTPROJECT, INDENT, CWnd::FromHandle(hwndNotify), sHelpID);
+		COptionsDlg dlg(TRUE, WANTPROJECT, INDENT, CWnd::FromHandle(hwndNotify), GetTypeID());
 
 		if (dlg.DoModal() != IDOK)
 			return false;

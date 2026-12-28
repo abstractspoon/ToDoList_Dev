@@ -64,10 +64,7 @@ BOOL CPlainTextExporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR
 
 	if (!bSilent)
 	{
-		CString sHelpID = (GetTypeID());
-		sHelpID += _T("_OPTIONS");
-
-		COptionsDlg dlg(FALSE, WANTPROJECT, INDENT, CWnd::FromHandle(hwndNotify), sHelpID);
+		COptionsDlg dlg(FALSE, WANTPROJECT, INDENT, CWnd::FromHandle(hwndNotify), GetTypeID());
 
 		if (dlg.DoModal() != IDOK)
 			return FALSE;

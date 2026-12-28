@@ -122,10 +122,7 @@ bool CiCalExporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKe
 
 	if (!bSilent)
 	{
-		CString sHelpID = GetTypeID();
-		sHelpID += _T("_OPTIONS");
-
-		CiCalExporterOptionsDlg dlg(EXPORTFORMAT, CWnd::FromHandle(hwndNotify), sHelpID);
+		CiCalExporterOptionsDlg dlg(EXPORTFORMAT, CWnd::FromHandle(hwndNotify), GetTypeID());
 
 		if (dlg.DoModal() != IDOK)
 			return false;
