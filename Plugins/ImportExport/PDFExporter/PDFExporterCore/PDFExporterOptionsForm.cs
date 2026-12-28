@@ -24,7 +24,9 @@ namespace PDFExporter
 			InitializeComponent();
 
 			FormsUtil.SetFont(this, UIExtension.ControlFont());
+
 			m_Trans = trans;
+			m_Trans.Translate(this);
 
 			BuildFontCombo(fonts);
 			UpdateOKButton();
