@@ -36,7 +36,6 @@
 #include "..\Interfaces\uiextensionmgr.h"
 #include "..\Interfaces\iuiextension.h"
 #include "..\Interfaces\Preferences.h"
-#include "..\Interfaces\IHelp.h"
 
 #include <math.h>
 

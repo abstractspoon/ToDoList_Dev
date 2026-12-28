@@ -60,7 +60,7 @@ ICALEXPORTAS CiCalExporterOptionsDlg::GetTaskExportFormat() const
 BOOL CiCalExporterOptionsDlg::OnHelpInfo(HELPINFO* /*lpHelpInfo*/)
 {
 	if (m_pParentWnd)
-		::SendMessage(*m_pParentWnd, WM_IH_DOHELP, 0, (LPARAM)(LPCTSTR)m_sHelpID);
+		m_pParentWnd->SendMessage(WM_IH_DOHELP, 0, (LPARAM)(LPCTSTR)m_sHelpID);
 
 	return TRUE; // always
 }

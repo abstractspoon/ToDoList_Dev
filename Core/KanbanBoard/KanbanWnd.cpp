@@ -24,7 +24,6 @@
 #include "..\3rdparty\XNamedColors.h"
 
 #include "..\Interfaces\IPreferences.h"
-//#include "..\Interfaces\IUIExtension.h"
 #include "..\Interfaces\IHelp.h"
 
 #include <afxpriv.h>
