@@ -68,9 +68,11 @@ namespace PDFExporter
 	{
 		private Translator m_Trans;
 		private String m_TypeId;
-        private String m_TempFolder;
-        private bool m_WantComments = false, m_WantPosition = false;
+		private IntPtr m_HwndNotify;
 
+        private String m_TempFolder;
+        private bool m_WantComments = false;
+		private bool m_WantPosition = false;
 		private FontMappings m_FontMappings;
 		private string m_BaseFontName;
 		private float m_BaseFontSize;
@@ -79,10 +81,11 @@ namespace PDFExporter
 
 		// --------------------------------------------------------------------------------------
 
-		public PDFExporterCore(String typeId, Translator trans)
+		public PDFExporterCore(String typeId, Translator trans, IntPtr hwndNotify)
 		{
 			m_TypeId = typeId;
 			m_Trans = trans;
+			m_HwndNotify = hwndNotify;
 			m_TempFolder = (Path.GetTempPath() + typeId);
 
 			m_FontMappings = new FontMappings();
@@ -115,8 +118,17 @@ namespace PDFExporter
 				WatermarkImagePath = prefs.GetProfileString(sKey, "WatermarkImagePath", "")
 			};
 
-			if (!silent && (optionsDlg.ShowDialog() == DialogResult.Cancel))
-				return false;
+			if (!silent)
+			{
+				optionsDlg.HelpRequested += (s, e) => OnHelpRequested(s, e);
+				
+				var res = optionsDlg.ShowDialog();
+
+				optionsDlg.HelpRequested -= (s, e) => OnHelpRequested(s, e);
+
+				if (res == DialogResult.Cancel)
+					return false;
+			}
 
 			// Clear the installed font setting if it's the same 
 			// as the default so changes to the default will be picked up
@@ -146,6 +158,14 @@ namespace PDFExporter
 				m_WatermarkImagePath = "";
 
             return true;
+		}
+
+		private void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new ParentNotify(m_HwndNotify);
+			parent.NotifyDoHelp(m_TypeId);
+
+			e.Handled = true; // always
 		}
 
 		private static bool RemoveAttributeFromList(Task.Attribute attribId, List<TaskAttributeItem> attribList)
