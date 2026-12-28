@@ -77,15 +77,21 @@ LPCWSTR CTodoTxtImpExpBridge::GetTypeID() const
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
 // IExportTasklist
-IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Export(const ITaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey)
+IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Export(const ITaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
 {
-	auto exporter = gcnew TodoTxtExporter(gcnew Translator(m_pTT));
+	auto prefs = gcnew Preferences(pPrefs);
+	auto key = gcnew String(szKey);
+	auto srcTasks = gcnew TaskList(pSrcTaskFile);
+	auto trans = gcnew Translator(m_pTT);
+	auto typeID = gcnew String(GetTypeID());
+	auto destPath = gcnew String(szDestFilePath);
+	auto notify = static_cast<IntPtr>(hwndNotify);
+	bool silent = ((dwFlags & IIEF_SILENT) != 0);
 
-	if (exporter->Export(gcnew TaskList(pSrcTaskFile),
-						 gcnew String(szDestFilePath),
-						 ((dwFlags & IIEF_SILENT) != 0),
-						 gcnew Preferences(pPrefs),
-						 gcnew String(szKey)))
+	// do the export
+	auto exporter = gcnew TodoTxtExporter(typeID, trans, notify);
+	
+	if (exporter->Export(srcTasks, destPath, silent, prefs, key))
 	{
 		return IIER_SUCCESS;
 	}
@@ -94,22 +100,28 @@ IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Export(const ITaskList* pSrcTaskFile,
 	return IIER_OTHER;
 }
 
-IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Export(const IMultiTaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey)
+IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Export(const IMultiTaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
 {
 	// TODO
 	return IIER_OTHER;
 }
 
 // IImportTasklist
-IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Import(LPCWSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey)
+IIMPORTEXPORT_RESULT CTodoTxtImpExpBridge::Import(LPCWSTR szSrcFilePath, ITaskList* pDestTaskFile, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
 {
-	auto importer = gcnew TodoTxtImporter(gcnew Translator(m_pTT));
-	
-	if (importer->Import(gcnew String(szSrcFilePath),
-						 gcnew TaskList(pDestTaskFile),
-						 ((dwFlags & IIEF_SILENT) != 0),
-						 gcnew Preferences(pPrefs),
-						 gcnew String(szKey)))
+	auto prefs = gcnew Preferences(pPrefs);
+	auto key = gcnew String(szKey);
+	auto destTasks = gcnew TaskList(pDestTaskFile);
+	auto trans = gcnew Translator(m_pTT);
+	auto typeID = gcnew String(GetTypeID());
+	auto srcPath = gcnew String(szSrcFilePath);
+	auto notify = static_cast<IntPtr>(hwndNotify);
+	bool silent = ((dwFlags & IIEF_SILENT) != 0);
+
+	// do the import
+	auto importer = gcnew TodoTxtImporter(typeID, trans, notify);
+
+	if (importer->Import(srcPath, destTasks, silent, prefs, key))
 	{
 		return IIER_SUCCESS;
 	}

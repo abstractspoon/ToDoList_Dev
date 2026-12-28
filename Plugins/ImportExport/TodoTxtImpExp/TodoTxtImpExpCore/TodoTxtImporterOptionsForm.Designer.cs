@@ -34,6 +34,7 @@
 			this.label2 = new System.Windows.Forms.Label();
 			this.m_ProjectsAttribCombo = new TodoTxtImpExp.TodoTxtImporterAttributeComboBox();
 			this.m_ContextsAttribCombo = new TodoTxtImpExp.TodoTxtImporterAttributeComboBox();
+			this.btnHelp = new Abstractspoon.Tdl.PluginHelpers.HelpButton();
 			this.SuspendLayout();
 			// 
 			// btnOK
@@ -100,12 +101,22 @@
 			this.m_ContextsAttribCombo.Size = new System.Drawing.Size(158, 21);
 			this.m_ContextsAttribCombo.TabIndex = 3;
 			// 
+			// btnHelp
+			// 
+			this.btnHelp.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.btnHelp.Location = new System.Drawing.Point(12, 86);
+			this.btnHelp.Name = "btnHelp";
+			this.btnHelp.Size = new System.Drawing.Size(24, 23);
+			this.btnHelp.TabIndex = 7;
+			this.btnHelp.UseVisualStyleBackColor = true;
+			// 
 			// TodoTxtImporterOptionsForm
 			// 
 			this.AcceptButton = this.btnOK;
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(334, 121);
+			this.Controls.Add(this.btnHelp);
 			this.Controls.Add(this.label2);
 			this.Controls.Add(this.m_ProjectsAttribCombo);
 			this.Controls.Add(this.label3);
@@ -131,5 +142,6 @@
 		private System.Windows.Forms.Button btnCancel;
 		private System.Windows.Forms.Label label3;
 		private System.Windows.Forms.Label label2;
+		private Abstractspoon.Tdl.PluginHelpers.HelpButton btnHelp;
 	}
 }
