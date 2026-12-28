@@ -5,14 +5,15 @@
 #include "stdafx.h"
 #include "PlainTextImport.h"
 #include "PlainTextExporter.h"
-#include "optionsdlg.h"
+#include "OptionsDlg.h"
 
-#include "..\shared\Misc.h"
+#include "..\Shared\Misc.h"
+#include "..\Shared\Localizer.h"
 
 #include "..\Interfaces\IPreferences.h"
 #include "..\Interfaces\ITranstext.h"
 
-#include "..\3rdParty\stdiofileex.h"
+#include "..\3rdParty\StdioFileEx.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -20,8 +21,6 @@ static char THIS_FILE[]=__FILE__;
 #define new DEBUG_NEW
 #endif
 
-//////////////////////////////////////////////////////////////////////
-// Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
 const CString ENDL(_T("\r\n"));
@@ -35,9 +34,9 @@ CPlainTextExporter::~CPlainTextExporter()
 
 }
 
-void CPlainTextExporter::SetLocalizer(ITransText* /*pTT*/)
+void CPlainTextExporter::SetLocalizer(ITransText* pTT)
 {
-	//CLocalizer::Initialize(pTT);
+	CLocalizer::Initialize(pTT);
 }
 
 BOOL CPlainTextExporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)

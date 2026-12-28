@@ -4,20 +4,19 @@
 
 #include "stdafx.h"
 #include "PlainTextImporter.h"
-#include "optionsdlg.h"
+#include "OptionsDlg.h"
 
-#include "..\shared\misc.h"
+#include "..\Shared\Misc.h"
+#include "..\Shared\Localizer.h"
 
 #include "..\Interfaces\ITasklist.h"
 #include "..\Interfaces\IPreferences.h"
 
-#include "..\3rdParty\stdiofileex.h"
+#include "..\3rdParty\StdioFileEx.h"
 
 #include <time.h>
 #include <unknwn.h>
 
-//////////////////////////////////////////////////////////////////////
-// Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
 CPlainTextImporter::CPlainTextImporter()
@@ -30,9 +29,9 @@ CPlainTextImporter::~CPlainTextImporter()
 
 }
 
-void CPlainTextImporter::SetLocalizer(ITransText* /*pTT*/)
+void CPlainTextImporter::SetLocalizer(ITransText* pTT)
 {
-	//CLocalizer::Initialize(pTT);
+	CLocalizer::Initialize(pTT);
 }
 
 bool CPlainTextImporter::InitConsts(DWORD dwFlags, IPreferences* pPrefs, LPCTSTR szKey, HWND hwndNotify)

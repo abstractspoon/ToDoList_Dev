@@ -8,6 +8,7 @@
 //
 
 #include "..\Shared\Icon.h"
+#include "..\Shared\WinHelpButton.h"
 
 /////////////////////////////////////////////////////////////////////////////
 // COptionsDlg dialog
@@ -32,6 +33,7 @@ protected:
 
 	CComboBox m_cbIndent;
 	CIcon m_icon;
+	CWinHelpButton m_btnHelp;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
@@ -39,6 +41,7 @@ protected:
 
 protected:
 	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
+	afx_msg void OnClickHelpBtn();
 	DECLARE_MESSAGE_MAP()
 };
 
