@@ -15,19 +15,29 @@ namespace TodoTxtImpExp
     public class TodoTxtExporter
     {
 		private Translator m_Trans;
+		private IntPtr m_HwndNotify;
+		private string m_TypeId;
 
         // ----------------------------------------------------------
 
-		public TodoTxtExporter(Translator trans)
+		public TodoTxtExporter(string typeId, Translator trans, IntPtr hwndNotify)
         {
             m_Trans = trans;
+			m_HwndNotify = hwndNotify;
+			m_TypeId = typeId;
         }
 
         public bool Export(TaskList srcTasks, string destFilePath, bool silent, Preferences prefs, string prefKey)
         {
 			var options = new TodoTxtExporterOptionsForm(srcTasks, m_Trans);
 
-			if (options.ShowDialog(prefs, prefKey) != DialogResult.OK)
+			options.HelpRequested += (s, e) => OnHelpRequested(s, e);
+
+			var res = options.ShowDialog(prefs, prefKey);
+
+			options.HelpRequested -= (s, e) => OnHelpRequested(s, e);
+			
+			if (res != DialogResult.OK)
 				return false;
 
 			// Process the tasks
@@ -53,6 +63,14 @@ namespace TodoTxtImpExp
 
             return true;
         }
+
+		private void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new ParentNotify(m_HwndNotify);
+			parent.NotifyDoHelp(m_TypeId);
+
+			e.Handled = true; // always
+		}
 
         protected bool ExportTask(Task srcTask, ToDoLib.TaskList destTasks, TodoTxtExporterOptionsForm options)
         {

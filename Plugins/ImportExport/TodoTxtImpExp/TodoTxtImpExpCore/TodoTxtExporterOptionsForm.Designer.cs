@@ -33,6 +33,7 @@
 			this.btnCancel = new System.Windows.Forms.Button();
 			this.label3 = new System.Windows.Forms.Label();
 			this.label2 = new System.Windows.Forms.Label();
+			this.btnHelp = new Abstractspoon.Tdl.PluginHelpers.HelpButton();
 			this.m_ProjectsAttribCombo = new TodoTxtImpExp.TodoTxtAttributeComboBox(this.components);
 			this.m_ContextsAttribCombo = new TodoTxtImpExp.TodoTxtAttributeComboBox(this.components);
 			this.SuspendLayout();
@@ -79,6 +80,15 @@
 			this.label2.TabIndex = 0;
 			this.label2.Text = "Export \'Projects\' from ";
 			// 
+			// btnHelp
+			// 
+			this.btnHelp.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.btnHelp.Location = new System.Drawing.Point(12, 86);
+			this.btnHelp.Name = "btnHelp";
+			this.btnHelp.Size = new System.Drawing.Size(24, 23);
+			this.btnHelp.TabIndex = 6;
+			this.btnHelp.UseVisualStyleBackColor = true;
+			// 
 			// m_ProjectsAttribCombo
 			// 
 			this.m_ProjectsAttribCombo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -107,6 +117,7 @@
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(334, 121);
+			this.Controls.Add(this.btnHelp);
 			this.Controls.Add(this.label2);
 			this.Controls.Add(this.m_ProjectsAttribCombo);
 			this.Controls.Add(this.label3);
@@ -132,5 +143,6 @@
 		private System.Windows.Forms.Button btnCancel;
 		private System.Windows.Forms.Label label3;
 		private System.Windows.Forms.Label label2;
+		private Abstractspoon.Tdl.PluginHelpers.HelpButton btnHelp;
 	}
 }

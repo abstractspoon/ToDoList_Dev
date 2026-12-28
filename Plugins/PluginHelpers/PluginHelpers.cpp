@@ -8,6 +8,7 @@
 #include <Shared\Misc.h>
 
 #include <Interfaces\IEnums.h>
+#include <Interfaces\IHelp.h>
 
 #include <3rdParty\OSVersion.h>
 
@@ -39,6 +40,24 @@ public:
 };
 
 static ModuleInitialiser* _init = new ModuleInitialiser();
+
+////////////////////////////////////////////////////////////////////////////////////////////////
+
+ParentNotify::ParentNotify(IntPtr hwndParent)
+	:
+	m_HwndParent(Win32::GetHwnd(hwndParent))
+{
+
+}
+
+bool ParentNotify::NotifyDoHelp(String^ helpId)
+{
+
+	::SendMessage(m_HwndParent, WM_IH_DOHELP, 0, (LPARAM)(LPCWSTR)MS(helpId));
+	return true;
+
+}
+
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 

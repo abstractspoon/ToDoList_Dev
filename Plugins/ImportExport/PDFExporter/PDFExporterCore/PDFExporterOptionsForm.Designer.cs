@@ -43,6 +43,7 @@
 			this.groupBox3 = new System.Windows.Forms.GroupBox();
 			this.radioApplyFontToAll = new System.Windows.Forms.RadioButton();
 			this.radioApplyFontAsReq = new System.Windows.Forms.RadioButton();
+			this.btnHelp = new Abstractspoon.Tdl.PluginHelpers.HelpButton();
 			this.groupBox1.SuspendLayout();
 			this.groupBox2.SuspendLayout();
 			this.groupBox3.SuspendLayout();
@@ -232,6 +233,15 @@
 			this.radioApplyFontAsReq.Text = "Only apply font to unformatted content";
 			this.radioApplyFontAsReq.UseVisualStyleBackColor = true;
 			// 
+			// btnHelp
+			// 
+			this.btnHelp.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.btnHelp.Location = new System.Drawing.Point(12, 308);
+			this.btnHelp.Name = "btnHelp";
+			this.btnHelp.Size = new System.Drawing.Size(24, 23);
+			this.btnHelp.TabIndex = 7;
+			this.btnHelp.UseVisualStyleBackColor = true;
+			// 
 			// PDFExporterOptionsForm
 			// 
 			this.AcceptButton = this.btnOK;
@@ -239,6 +249,7 @@
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.CancelButton = this.btnCancel;
 			this.ClientSize = new System.Drawing.Size(444, 343);
+			this.Controls.Add(this.btnHelp);
 			this.Controls.Add(this.groupBox1);
 			this.Controls.Add(this.groupBox3);
 			this.Controls.Add(this.groupBox2);
@@ -277,5 +288,6 @@
 		private System.Windows.Forms.RadioButton radioApplyFontToAll;
 		private System.Windows.Forms.RadioButton radioOtherFont;
 		private System.Windows.Forms.RadioButton radioInstalledFont;
+		private Abstractspoon.Tdl.PluginHelpers.HelpButton btnHelp;
 	}
 }

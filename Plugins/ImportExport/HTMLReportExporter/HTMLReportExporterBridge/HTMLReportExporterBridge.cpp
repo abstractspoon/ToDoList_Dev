@@ -89,7 +89,7 @@ LPCWSTR CHTMLReportExporterBridge::GetTypeID() const
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-IIMPORTEXPORT_RESULT CHTMLReportExporterBridge::Export(const ITaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey)
+IIMPORTEXPORT_RESULT CHTMLReportExporterBridge::Export(const ITaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
 {
 	// call into out sibling C# module to do the actual work
 	auto prefs = gcnew Preferences(pPrefs);
@@ -98,20 +98,21 @@ IIMPORTEXPORT_RESULT CHTMLReportExporterBridge::Export(const ITaskList* pSrcTask
 	auto trans = gcnew Translator(m_pTT);
 	auto typeID = gcnew String(HTMLREPORTER_GUID);
 	auto destPath = gcnew String(szDestFilePath);
+	auto notify = static_cast<IntPtr>(hwndNotify);
 
-	auto exporter = gcnew HTMLReportExporterCore(typeID, trans);
-	
+	bool silent = ((dwFlags & IIEF_SILENT) != 0);
+	bool printing = ((dwFlags & IIEF_PRINTING) != 0);
+
 	// do the export
-	bool bSilent = ((dwFlags & IIEF_SILENT) != 0);
-	bool bPrinting = ((dwFlags & IIEF_PRINTING) != 0);
+	auto exporter = gcnew HTMLReportExporterCore(typeID, trans, notify);
 
-	if (exporter->Export(srcTasks, destPath, bSilent, bPrinting, prefs, key))
+	if (exporter->Export(srcTasks, destPath, silent, printing, prefs, key))
 		return IIER_SUCCESS;
 
 	return IIER_OTHER;
 }
 
-IIMPORTEXPORT_RESULT CHTMLReportExporterBridge::Export(const IMultiTaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey)
+IIMPORTEXPORT_RESULT CHTMLReportExporterBridge::Export(const IMultiTaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
 {
 	// call into out sibling C# module to do the actual work
 	auto prefs = gcnew Preferences(pPrefs);
@@ -120,14 +121,15 @@ IIMPORTEXPORT_RESULT CHTMLReportExporterBridge::Export(const IMultiTaskList* pSr
 	auto trans = gcnew Translator(m_pTT);
 	auto typeID = gcnew String(HTMLREPORTER_GUID);
 	auto destPath = gcnew String(szDestFilePath);
+	auto notify = static_cast<IntPtr>(hwndNotify);
 
-	auto exporter = gcnew HTMLReportExporterCore(typeID, trans);
+	bool silent = ((dwFlags & IIEF_SILENT) != 0);
+	bool printing = ((dwFlags & IIEF_PRINTING) != 0);
 
 	// do the export
-	bool bSilent = ((dwFlags & IIEF_SILENT) != 0);
-	bool bPrinting = ((dwFlags & IIEF_PRINTING) != 0);
+	auto exporter = gcnew HTMLReportExporterCore(typeID, trans, notify);
 
-	if (exporter->Export(srcTasks, destPath, bSilent, bPrinting, prefs, key))
+	if (exporter->Export(srcTasks, destPath, silent, printing, prefs, key))
 		return IIER_SUCCESS;
 
 	return IIER_OTHER;

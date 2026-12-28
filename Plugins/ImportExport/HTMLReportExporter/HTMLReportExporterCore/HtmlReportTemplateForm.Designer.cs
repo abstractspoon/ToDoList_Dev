@@ -34,6 +34,7 @@
 			this.Content = new System.Windows.Forms.Panel();
 			this.BtnOK = new System.Windows.Forms.Button();
 			this.BtnCancel = new System.Windows.Forms.Button();
+			this.BtnHelp = new Abstractspoon.Tdl.PluginHelpers.HelpButton();
 			this.splitContainer = new System.Windows.Forms.SplitContainer();
 			this.Toolbar = new IIControls.ToolStripEx();
 			this.toolStripNewReport = new System.Windows.Forms.ToolStripButton();
@@ -96,6 +97,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
 			this.Content.Controls.Add(this.BtnOK);
 			this.Content.Controls.Add(this.BtnCancel);
+			this.Content.Controls.Add(this.BtnHelp);
 			this.Content.Controls.Add(this.splitContainer);
 			this.Content.Location = new System.Drawing.Point(0, 0);
 			this.Content.Name = "Content";
@@ -124,6 +126,15 @@
 			this.BtnCancel.TabIndex = 3;
 			this.BtnCancel.Text = "Cancel";
 			this.BtnCancel.UseVisualStyleBackColor = true;
+			// 
+			// btnHelp
+			// 
+			this.BtnHelp.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.BtnHelp.Location = new System.Drawing.Point(12, 479);
+			this.BtnHelp.Name = "btnHelp";
+			this.BtnHelp.Size = new System.Drawing.Size(24, 23);
+			this.BtnHelp.TabIndex = 7;
+			this.BtnHelp.UseVisualStyleBackColor = true;
 			// 
 			// splitContainer
 			// 
@@ -298,10 +309,10 @@
 			this.tabControl.Controls.Add(this.titlePage);
 			this.tabControl.Controls.Add(this.taskPage);
 			this.tabControl.Controls.Add(this.footerPage);
-			this.tabControl.Location = new System.Drawing.Point(6, 29);
+			this.tabControl.Location = new System.Drawing.Point(9, 29);
 			this.tabControl.Name = "tabControl";
 			this.tabControl.SelectedIndex = 0;
-			this.tabControl.Size = new System.Drawing.Size(409, 436);
+			this.tabControl.Size = new System.Drawing.Size(406, 436);
 			this.tabControl.TabIndex = 2;
 			// 
 			// headerPage
@@ -718,6 +729,7 @@
 		private System.Windows.Forms.Panel Content;
 		private System.Windows.Forms.Button BtnOK;
 		private System.Windows.Forms.Button BtnCancel;
+		private Abstractspoon.Tdl.PluginHelpers.HelpButton BtnHelp;
 		private System.Windows.Forms.WebBrowser browserPreview;
 		private System.Windows.Forms.Panel panel1;
 		private System.Windows.Forms.SplitContainer splitContainer;

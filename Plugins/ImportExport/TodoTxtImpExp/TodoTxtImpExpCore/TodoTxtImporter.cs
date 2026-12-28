@@ -19,19 +19,29 @@ namespace TodoTxtImpExp
     public class TodoTxtImporter
     {
 		private Translator m_Trans;
+		private IntPtr m_HwndNotify;
+		private string m_TypeId;
 
         // ----------------------------------------------------------
 
-		public TodoTxtImporter(Translator trans)
-        {
-            m_Trans = trans;
-        }
+		public TodoTxtImporter(string typeId, Translator trans, IntPtr hwndNotify)
+		{
+			m_Trans = trans;
+			m_HwndNotify = hwndNotify;
+			m_TypeId = typeId;
+		}
 
 		public bool Import(string srcFilePath, TaskList destTaskFile, bool silent, Preferences prefs, string prefKey)
         {
 			var options = new TodoTxtImporterOptionsForm(destTaskFile, m_Trans);
 
-			if (options.ShowDialog(prefs, prefKey) != DialogResult.OK)
+			options.HelpRequested += (s, e) => OnHelpRequested(s, e);
+
+			var res = options.ShowDialog(prefs, prefKey);
+
+			options.HelpRequested -= (s, e) => OnHelpRequested(s, e);
+
+			if (res != DialogResult.OK)
 				return false;
 			
 			try
@@ -59,6 +69,14 @@ namespace TodoTxtImpExp
 
 			return true;
         }
+
+		private void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new ParentNotify(m_HwndNotify);
+			parent.NotifyDoHelp(m_TypeId);
+
+			e.Handled = true; // always
+		}
 
 		private PriorityMapping CreatePriorityMapping(ToDoLib.TaskList srcTasks)
 		{

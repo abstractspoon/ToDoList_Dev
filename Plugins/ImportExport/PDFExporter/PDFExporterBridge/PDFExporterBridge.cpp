@@ -78,7 +78,7 @@ LPCWSTR CPDFExporterBridge::GetTypeID() const
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-IIMPORTEXPORT_RESULT CPDFExporterBridge::Export(const ITaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey)
+IIMPORTEXPORT_RESULT CPDFExporterBridge::Export(const ITaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
 {
 	// call into out sibling C# module to do the actual work
 	auto prefs = gcnew Preferences(pPrefs);
@@ -87,19 +87,19 @@ IIMPORTEXPORT_RESULT CPDFExporterBridge::Export(const ITaskList* pSrcTaskFile, L
 	auto trans = gcnew Translator(m_pTT);
 	auto typeID = gcnew String(PDFEXPORTER_GUID);
 	auto destPath = gcnew String(szDestFilePath);
+	auto notify = static_cast<IntPtr>(hwndNotify);
+	bool silent = ((dwFlags & IIEF_SILENT) != 0);
 
-	auto exporter = gcnew PDFExporterCore(typeID, trans);
-	
 	// do the export
-	bool bSilent = ((dwFlags & IIEF_SILENT) != 0);
-
-	if (exporter->Export(srcTasks, destPath, bSilent, prefs, key))
+	auto exporter = gcnew PDFExporterCore(typeID, trans, notify);
+	
+	if (exporter->Export(srcTasks, destPath, silent, prefs, key))
 		return IIER_SUCCESS;
 
 	return IIER_OTHER;
 }
 
-IIMPORTEXPORT_RESULT CPDFExporterBridge::Export(const IMultiTaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey)
+IIMPORTEXPORT_RESULT CPDFExporterBridge::Export(const IMultiTaskList* pSrcTaskFile, LPCWSTR szDestFilePath, DWORD dwFlags, IPreferences* pPrefs, LPCWSTR szKey, HWND hwndNotify)
 {
 	// call into out sibling C# module to do the actual work
 	auto prefs = gcnew Preferences(pPrefs);
@@ -108,13 +108,13 @@ IIMPORTEXPORT_RESULT CPDFExporterBridge::Export(const IMultiTaskList* pSrcTaskFi
 	auto trans = gcnew Translator(m_pTT);
 	auto typeID = gcnew String(PDFEXPORTER_GUID);
 	auto destPath = gcnew String(szDestFilePath);
-
-	auto exporter = gcnew PDFExporterCore(typeID, trans);
+	auto notify = static_cast<IntPtr>(hwndNotify);
+	bool silent = ((dwFlags & IIEF_SILENT) != 0);
 
 	// do the export
-	bool bSilent = ((dwFlags & IIEF_SILENT) != 0);
+	auto exporter = gcnew PDFExporterCore(typeID, trans, notify);
 
-	if (exporter->Export(srcTasks, destPath, bSilent, prefs, key))
+	if (exporter->Export(srcTasks, destPath, silent, prefs, key))
 		return IIER_SUCCESS;
 
 	return IIER_OTHER;
