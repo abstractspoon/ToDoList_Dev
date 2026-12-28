@@ -10,6 +10,7 @@
 
 #include <Interfaces\UITheme.h>
 #include <Interfaces\IContentControl.h>
+#include <Interfaces\IHelp.h>
 
 #include <Shared\FileMisc.h>
 
@@ -128,28 +129,17 @@ String^ ContentControlWnd::ParentNotify::ValidateLink(String^ sLink)
 	return sLink;
 }
 
-bool ContentControlWnd::ParentNotify::HasClipboard()
+bool ContentControlWnd::ParentNotify::QueryHasClipboard()
 {
 	return NotifySimple(WM_ICC_HASCLIPBOARD);
 }
 
-/*
-bool ContentControlWnd::ParentNotify::GetClipboard()
+bool ContentControlWnd::ParentNotify::NotifyDoHelp(String^ sHelpKey)
 {
 	if (!IsWindow(m_hwndParent))
 		return false;
 
-	::SendMessage(m_hwndParent, WM_ICC_GETCLIPBOARD, 0, (LPARAM)GetFrom());
-	return true;
-}
-*/
-
-bool ContentControlWnd::ParentNotify::DoHelp(String^ sHelpKey)
-{
-	if (!IsWindow(m_hwndParent))
-		return false;
-
-	::SendMessage(m_hwndParent, WM_ICC_DOHELP, 0, (LPARAM)(LPCWSTR)MS(sHelpKey));
+	::SendMessage(m_hwndParent, WM_IH_DOHELP, 0, (LPARAM)(LPCWSTR)MS(sHelpKey));
 	return true;
 }
 

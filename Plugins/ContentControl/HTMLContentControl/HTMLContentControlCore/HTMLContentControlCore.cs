@@ -286,7 +286,7 @@ namespace HTMLContentControl
 
 		private void OnHelpRequested(object sender, HelpEventArgs e)
 		{
-			var parent = new UIExtension.ParentNotify(m_HwndParent);
+			var parent = new ContentControlWnd.ParentNotify(m_HwndParent);
 
 			if (sender is HTMLPreferencesDlg)
 			{

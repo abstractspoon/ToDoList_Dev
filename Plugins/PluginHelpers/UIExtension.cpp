@@ -11,6 +11,7 @@
 #include <Interfaces\UITheme.h>
 #include <Interfaces\IUIExtension.h>
 #include <Interfaces\ITasklist.h>
+#include <Interfaces\IHelp.h>
 
 #include <Shared\GraphicsMisc.h>
 #include <Shared\Misc.h>
@@ -839,7 +840,7 @@ bool UIExtension::ParentNotify::NotifyEditIcon()
 
 bool UIExtension::ParentNotify::NotifyDoHelp(String^ helpID)
 {
-	return (FALSE != ::SendMessage(m_hwndParent, WM_IUI_DOHELP, 0, (LPARAM)(LPCWSTR)MS(helpID)));
+	return (FALSE != ::SendMessage(m_hwndParent, WM_IH_DOHELP, 0, (LPARAM)(LPCWSTR)MS(helpID)));
 }
 
 bool UIExtension::ParentNotify::NotifyTasklistMetaData(String^ metaData)

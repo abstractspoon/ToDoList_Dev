@@ -64,9 +64,8 @@ namespace Abstractspoon
 					String^ GetLinkTooltip(String^ sLink);
 					List<String^>^ GetAttributeValues(Task::Attribute attrib);
 
-					//bool GetClipboard();
-					bool HasClipboard();
-					bool DoHelp(String^ sHelpKey);
+					bool QueryHasClipboard();
+					bool NotifyDoHelp(String^ sHelpKey);
 
 				private:
 					HWND m_hwndParent;
