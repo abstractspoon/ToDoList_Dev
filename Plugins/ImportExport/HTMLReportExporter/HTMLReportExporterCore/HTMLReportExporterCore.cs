@@ -15,15 +15,17 @@ namespace HTMLReportExporter
 
 		private Translator m_Trans;
 		private String m_TypeId;
+		private IntPtr m_HwndNotify;
 
 		private HtmlReportTemplate m_Template;
 
 		// --------------------------------------------------------------------------------------
 
-		public HTMLReportExporterCore(String typeId, Translator trans)
+		public HTMLReportExporterCore(String typeId, Translator trans, IntPtr hwndNotify)
 		{
 			m_TypeId = typeId;
 			m_Trans = trans;
+			m_HwndNotify = hwndNotify;
 		}
 
 		protected bool InitConsts(TaskList tasks, 
@@ -52,14 +54,32 @@ namespace HTMLReportExporter
 															   prefs, 
 															   sKey))
 				{
-					if (!silent && (dialog.ShowDialog() != DialogResult.OK))
-						return false;
+					if (!silent)
+					{
+						dialog.HelpRequested += (s, e) => OnHelpRequested(s, e);
+
+						var res = dialog.ShowDialog();
+						
+						dialog.HelpRequested -= (s, e) => OnHelpRequested(s, e);
+						
+						if (res != DialogResult.OK)
+							return false;
+					}
 
 					m_Template = dialog.ReportTemplate;
 				}
 			}
 
 			return m_Template.HasContents();
+		}
+
+
+		private void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var parent = new ParentNotify(m_HwndNotify);
+			parent.NotifyDoHelp(m_TypeId);
+
+			e.Handled = true; // always
 		}
 
 		public bool Export(TaskList srcTasks, string sDestFilePath, bool silent, bool printing, Preferences prefs, string sKey)

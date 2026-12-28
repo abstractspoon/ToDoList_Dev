@@ -676,7 +676,7 @@ namespace HTMLReportExporter
 
 		private void OnHelp(object sender, EventArgs e)
 		{
-			// TODO
+			base.OnHelpRequested(new HelpEventArgs(MousePosition));
 		}
 
 		private bool CheckSaveTemplate(bool mustHaveContents, bool newFileName)
