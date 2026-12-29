@@ -6,13 +6,16 @@
 #include "resource.h"
 #include "FtpTasklistStorage.h"
 
-#include "..\shared\RemoteFile.h"
-#include "..\shared\misc.h"
-#include "..\shared\filemisc.h"
-#include "..\shared\enstring.h"
-#include "..\shared\localizer.h"
-#include "..\shared\ServerDlg.h"
-#include "..\shared\MessageBox.h"
+#include "..\Shared\RemoteFile.h"
+#include "..\Shared\Misc.h"
+#include "..\Shared\FileMisc.h"
+#include "..\Shared\EnString.h"
+#include "..\Shared\Localizer.h"
+#include "..\Shared\ServerDlg.h"
+#include "..\Shared\MessageBox.h"
+#include "..\Shared\WinHelpButton.h"
+
+#include "..\Interfaces\IHelp.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -20,10 +23,17 @@ static char THIS_FILE[]=__FILE__;
 #define new DEBUG_NEW
 #endif
 
-/////////////////////////////////////////////////////////////////////////////
-// CKanbanBoardApp
+//////////////////////////////////////////////////////////////////////
 
+const LPCTSTR FTPSERVER_NAME = _T("Ftp Server");
+const LPCTSTR FTPSERVER_GUID = _T("14908CE5_AA9F_4AFC_B72E_3F2BDD0993F0");
+
+/////////////////////////////////////////////////////////////////////////////
+
+// The one and only instance
 static CFtpTasklistStorageApp theApp;
+
+//////////////////////////////////////////////////////////////////////
 
 DLL_DECLSPEC ITasklistStorage* CreateTasklistStorageInterface()
 {
@@ -40,8 +50,7 @@ DLL_DECLSPEC int GetInterfaceVersion()
 }
 
 //////////////////////////////////////////////////////////////////////
-// Construction/Destruction
-//////////////////////////////////////////////////////////////////////
+// CKanbanBoardApp
 
 CFtpTasklistStorageApp::CFtpTasklistStorageApp()
 {
@@ -51,10 +60,50 @@ CFtpTasklistStorageApp::~CFtpTasklistStorageApp()
 {
 }
 
-bool CFtpTasklistStorageApp::RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskList* /*pDestTaskFile*/, 
-										   IPreferences* pPrefs, LPCTSTR szKey, bool bPrompt)
+LPCTSTR CFtpTasklistStorageApp::GetMenuText() const 
+{ 
+	return FTPSERVER_NAME; 
+}
+
+HICON CFtpTasklistStorageApp::GetIcon() const 
+{ 
+	return m_icon; 
+}
+
+LPCTSTR CFtpTasklistStorageApp::GetTypeID() const 
+{ 
+	return FTPSERVER_GUID; 
+}
+
+BOOL CFtpTasklistStorageApp::InitInstance()
 {
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
+
+	// Set these before anything else
+	CWinHelpButton::SetDefaultIcon(LoadIcon(IDI_HELP_BUTTON));
+
+	CMessageBox::SetAppName(GetMenuText());
+
+	m_icon.Load(IDR_FTPSTORAGE);
+
+	return CWinApp::InitInstance();
+}
+
+void CFtpTasklistStorageApp::WinHelp(DWORD dwData, UINT /*nCmd*/)
+{
+	ASSERT(m_pMainWnd && dwData);
+
+	if (m_pMainWnd)
+		m_pMainWnd->SendMessage(WM_IH_DOHELP, 0, dwData);
+}
+
+bool CFtpTasklistStorageApp::RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskList* /*pDestTaskFile*/, 
+										   IPreferences* pPrefs, LPCTSTR szKey, bool bPrompt, HWND hwndNotify)
+{
+	AFX_MANAGE_STATE(AfxGetStaticModuleState());
+
+	// Set main window handle for the duration of this function only
+	m_pMainWnd = CWnd::FromHandle(hwndNotify);
 
 	CString sLocalPath(pFInfo->szLocalFileName);
 
@@ -62,8 +111,8 @@ bool CFtpTasklistStorageApp::RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskLis
 		sLocalPath = FileMisc::GetTempFolder();
 
 	// split the tasklist ID into it constituent parts
-	CRemoteFile rf(GetMenuText());
-	rf.SetIcon(m_icon);
+	CRemoteFile rf(FTPSERVER_NAME, (DWORD)FTPSERVER_GUID);
+	rf.SetDlgIcon(m_icon);
 
 	CStringArray aIDParts;
 	CString sRemotePath;
@@ -85,7 +134,12 @@ bool CFtpTasklistStorageApp::RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskLis
 	if (bPrompt)
 		dwOptions |= RMO_PROMPTFORFILE;
 
-	switch (rf.GetFile(sRemotePath, sLocalPath, pPrefs, szKey, dwOptions, CEnString(IDS_TDLFILEFILTER), CEnString(IDS_DOWNLOADDIALOG_TITLE)))
+	RMERR nRes = rf.GetFile(sRemotePath, sLocalPath, pPrefs, szKey, dwOptions, CEnString(IDS_TDLFILEFILTER), CEnString(IDS_DOWNLOADDIALOG_TITLE));
+
+	// Revert main window handle
+	m_pMainWnd = NULL;
+
+	switch (nRes)
 	{
 	case RMERR_SUCCESS:
 		{
@@ -109,9 +163,12 @@ bool CFtpTasklistStorageApp::RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskLis
 }
 
 bool CFtpTasklistStorageApp::StoreTasklist(ITS_TASKLISTINFO* pFInfo, const ITaskList* /*pSrcTaskFile*/, 
-										IPreferences* pPrefs, LPCTSTR szKey, bool bPrompt)
+										IPreferences* pPrefs, LPCTSTR szKey, bool bPrompt, HWND hwndNotify)
 {
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
+
+	// Set main window handle for the duration of this function only
+	m_pMainWnd = CWnd::FromHandle(hwndNotify);
 
 	CString sLocalPath = pFInfo->szLocalFileName;
 
@@ -119,8 +176,8 @@ bool CFtpTasklistStorageApp::StoreTasklist(ITS_TASKLISTINFO* pFInfo, const ITask
 	if (sLocalPath.IsEmpty())
 		sLocalPath = FileMisc::GetTempFilePath(_T("rmf"));
 
-	CRemoteFile rf;
-	rf.SetIcon(m_icon);
+	CRemoteFile rf(FTPSERVER_NAME, (DWORD)FTPSERVER_GUID);
+	rf.SetDlgIcon(m_icon);
 
 	DWORD dwOptions = RMO_NOCANCELPROGRESS;
 
@@ -151,7 +208,12 @@ bool CFtpTasklistStorageApp::StoreTasklist(ITS_TASKLISTINFO* pFInfo, const ITask
 		sRemotePath = FileMisc::GetFileNameFromPath(pFInfo->szLocalFileName);
 	}
 
-	switch (rf.SetFile(sLocalPath, sRemotePath, pPrefs, szKey, dwOptions, CEnString(IDS_TDLFILEFILTER), CEnString(IDS_UPLOADDIALOG_TITLE)))
+	RMERR nRes = rf.SetFile(sLocalPath, sRemotePath, pPrefs, szKey, dwOptions, CEnString(IDS_TDLFILEFILTER), CEnString(IDS_UPLOADDIALOG_TITLE));
+
+	// Revert main window handle
+	m_pMainWnd = NULL;
+
+	switch (nRes)
 	{
 	case RMERR_SUCCESS:
 		{
@@ -200,18 +262,4 @@ void CFtpTasklistStorageApp::Release()
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 
 	// Statically allocated -> do nothing
-}
-
-BOOL CFtpTasklistStorageApp::InitInstance()
-{
-	AFX_MANAGE_STATE(AfxGetStaticModuleState());
-
-	// Set this before anything else
-//	CWinHelpButton::SetDefaultIcon(LoadIcon(IDI_HELP_BUTTON));
-
-	CMessageBox::SetAppName(GetMenuText());
-
-	m_icon.Load(IDR_FTPSTORAGE);
-
-	return CWinApp::InitInstance();
 }

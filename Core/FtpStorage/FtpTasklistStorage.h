@@ -30,19 +30,21 @@ public:
 	void SetLocalizer(ITransText* pTT);
 
 	// caller must copy result only
-	LPCTSTR GetMenuText() const { return _T("Ftp Server"); }
-	HICON GetIcon() const { return m_icon; }
-	LPCTSTR GetTypeID() const { return _T("14908CE5_AA9F_4AFC_B72E_3F2BDD0993F0"); }
+	LPCTSTR GetMenuText() const;
+	HICON GetIcon() const;
+	LPCTSTR GetTypeID() const;
 
-	bool RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskList* pDestTaskFile, IPreferences* pPrefs, LPCTSTR szKey, bool bPrompt);
-	bool StoreTasklist(ITS_TASKLISTINFO* pFInfo, const ITaskList* pSrcTaskFile, IPreferences* pPrefs, LPCTSTR szKey, bool bPrompt);
+	bool RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskList* pDestTaskFile, IPreferences* pPrefs, LPCTSTR szKey, bool bPrompt, HWND hwndNotify);
+	bool StoreTasklist(ITS_TASKLISTINFO* pFInfo, const ITaskList* pSrcTaskFile, IPreferences* pPrefs, LPCTSTR szKey, bool bPrompt, HWND hwndNotify);
 
 protected:
 	CIcon m_icon;
 	CString m_sCachedPassword;
 
 protected:
-	BOOL InitInstance();
+	virtual BOOL InitInstance();
+	virtual void WinHelp(DWORD dwData, UINT nCmd = HELP_CONTEXT);
+
 	static void CopyInfo(const CString& sLocalPath, const CString& sRemotePath, const CRemoteFile& rmFrom, ITS_TASKLISTINFO* pToFInfo);
 };
 

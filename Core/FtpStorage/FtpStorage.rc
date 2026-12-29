@@ -142,6 +142,7 @@ END
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
 IDR_FTPSTORAGE          ICON    DISCARDABLE     "res\\ftpstora.ico"
+IDI_HELP_BUTTON         ICON    DISCARDABLE     "res\\help_button.ico"
 #endif    // English (Australia) resources
 /////////////////////////////////////////////////////////////////////////////
 
