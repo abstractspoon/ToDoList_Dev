@@ -57,8 +57,8 @@ public:
 	CString GetStorageTypeID(int nStorage) const;
 	HICON GetStorageIcon(int nStorage) const;
 	
-	BOOL RetrieveTasklist(TSM_TASKLISTINFO* pFInfo, ITaskList* pDestTaskFile, int nByStorage, IPreferences* pPrefs, BOOL bPrompt);
-	BOOL StoreTasklist(TSM_TASKLISTINFO* pFInfo, const ITaskList* pSrcTaskFile, int nByStorage, IPreferences* pPrefs, BOOL bPrompt);
+	BOOL RetrieveTasklist(TSM_TASKLISTINFO* pFInfo, ITaskList* pDestTaskFile, int nByStorage, IPreferences* pPrefs, BOOL bPrompt, HWND hwndNotify);
+	BOOL StoreTasklist(TSM_TASKLISTINFO* pFInfo, const ITaskList* pSrcTaskFile, int nByStorage, IPreferences* pPrefs, BOOL bPrompt, HWND hwndNotify);
 
 	int FindStorage(LPCTSTR szTypeID) const;
 	
