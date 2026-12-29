@@ -88,9 +88,9 @@ protected:
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual void OnOK();
+	virtual void PostCreate();
 	virtual BOOL OnInitDialog();
 	virtual CString OverrideItemText(UINT nIDItem) { return GetItemText(nIDItem, NULL); }
-	virtual void PostCreate();
 
 protected:
 	afx_msg void OnChangeServer();

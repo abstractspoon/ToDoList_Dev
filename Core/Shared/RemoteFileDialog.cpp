@@ -76,7 +76,12 @@ FILERESULT::FILERESULT(LPCTSTR szFilePath, DWORD size)
 
 /////////////////////////////////////////////////////////////////////////////
 
-CRemoteFileDialog::CRemoteFileDialog(CFtpConnection* pConnection, LPCTSTR szServer, LPCTSTR szFilters, LPCTSTR szInitialFolder, HICON hIcon)
+CRemoteFileDialog::CRemoteFileDialog(CFtpConnection* pConnection, 
+									 LPCTSTR szServer, 
+									 LPCTSTR szFilters, 
+									 LPCTSTR szInitialFolder, 
+									 HICON hIcon,
+									 UINT nHelpID)
 	: 
 	m_pConnection(pConnection),
 	m_sServer(szServer),
@@ -89,7 +94,8 @@ CRemoteFileDialog::CRemoteFileDialog(CFtpConnection* pConnection, LPCTSTR szServ
 	m_dwOptions(0),
 	m_bFilling(FALSE),
 	m_pPrefs(NULL),
-	m_hIcon(hIcon)
+	m_hIcon(hIcon),
+	m_nHelpID(nHelpID)
 {
 	ASSERT(m_pConnection);
 
@@ -148,6 +154,7 @@ BEGIN_MESSAGE_MAP(CRemoteFileDialog, CRuntimeDlg)
 	ON_NOTIFY(LVN_ITEMCHANGED, IDC_FILELIST, OnItemchangedFilelist)
 	ON_WM_SIZE()
 	ON_WM_GETMINMAXINFO()
+	ON_WM_HELPINFO()
 	ON_NOTIFY(TBN_DROPDOWN, AFX_IDW_TOOLBAR, OnToolbarDropDown)
 	ON_NOTIFY_EX(TTN_NEEDTEXT, 0, OnToolbarNeedText)
 	ON_COMMAND(IDCHANGESERVER, OnChangeServer)
@@ -322,6 +329,14 @@ int CRemoteFileDialog::DoModal(IPreferences* pPrefs, LPCTSTR szKey, DWORD dwOpti
 	m_dwOptions = dwOptions;
 
 	return CRuntimeDlg::DoModal(sCaption, RTD_DEFSTYLE | WS_THICKFRAME | WS_CLIPCHILDREN); 
+}
+
+BOOL CRemoteFileDialog::OnHelpInfo(HELPINFO* lpHelpInfo)
+{
+	if (m_nHelpID)
+		AfxGetApp()->WinHelp(m_nHelpID);
+
+	return TRUE; // always
 }
 
 void CRemoteFileDialog::OnSelchangeFiletypes() 

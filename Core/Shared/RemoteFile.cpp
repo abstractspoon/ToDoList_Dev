@@ -408,7 +408,7 @@ RMERR CRemoteFile::GetRemoteUploadPaths(CFileResultArray& aRemoteFiles,
 		// if multiple files are being uploaded then display folder dialog
 		if (nNumLocal > 1)
 		{
-			CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, NULL, m_hDlgIcon);
+			CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, NULL, m_hDlgIcon, m_nHelpID);
 
 			switch (dialog.DoModal(m_pPrefs, m_sPrefKey, RFD_UPLOAD | RFD_FOLDERSELECT, sRemoteDir, szDlgCaption))
 			{
@@ -444,7 +444,7 @@ RMERR CRemoteFile::GetRemoteUploadPaths(CFileResultArray& aRemoteFiles,
 		else // nNumLocal == 1
 		{
 			// show file dialog
-			CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, sRemoteDir, m_hDlgIcon);
+			CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, sRemoteDir, m_hDlgIcon, m_nHelpID);
 
 			// base remote name on local name
 			CString sFilename, sExt;
@@ -648,7 +648,6 @@ RMERR CRemoteFile::GetRemoteDownloadPaths(CFileResultArray& aRemoteFiles,
 		}
 
 		// browse for file(s)
-		CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, sRemoteDir, m_hDlgIcon);
 		DWORD dwRFDOptions = RFD_DOWNLOAD | RFD_FILEMUSTEXIST;
 
 		if (dwOptions & RMO_MULTISELECT)
@@ -656,6 +655,8 @@ RMERR CRemoteFile::GetRemoteDownloadPaths(CFileResultArray& aRemoteFiles,
 
 		if (dwOptions & RMO_NONAVIGATE)
 			dwRFDOptions &= RFD_NONAVIGATE;
+
+		CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, sRemoteDir, m_hDlgIcon, m_nHelpID);
 
 		switch (dialog.DoModal(m_pPrefs, m_sPrefKey, dwRFDOptions, sRemoteFilename, szDlgCaption))
 		{
