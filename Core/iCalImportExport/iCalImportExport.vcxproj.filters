@@ -65,4 +65,9 @@
     </None>
     <None Include="iCalImportExport.dsp" />
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\help_button.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
 </Project>

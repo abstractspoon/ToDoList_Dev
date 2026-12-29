@@ -23,6 +23,8 @@ CFG=FtpStorage - Win32 Unicode Debug
 
 # Begin Project
 # PROP AllowPerConfigDependencies 0
+# PROP Scc_ProjName ""
+# PROP Scc_LocalPath ""
 CPP=cl.exe
 MTL=midl.exe
 RSC=rc.exe
@@ -143,6 +145,10 @@ SOURCE=.\res\ftpstora.ico
 # Begin Source File
 
 SOURCE=.\res\FtpStorage.rc2
+# End Source File
+# Begin Source File
+
+SOURCE=.\res\help_button.ico
 # End Source File
 # End Group
 # Begin Source File
