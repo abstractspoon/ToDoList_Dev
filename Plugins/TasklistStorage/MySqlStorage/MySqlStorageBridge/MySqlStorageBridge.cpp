@@ -66,7 +66,7 @@ LPCWSTR CMySqlStorageBridge::GetTypeID() const
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-bool CMySqlStorageBridge::RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskList* pDestTaskFile, IPreferences* pPrefs, LPCWSTR szKey, bool bPrompt)
+bool CMySqlStorageBridge::RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskList* pDestTaskFile, IPreferences* pPrefs, LPCWSTR szKey, bool bPrompt, HWND hwndNotify)
 {
 	if (pFInfo->szPassword[0] == 0)
 		lstrcpy(pFInfo->szPassword, szCachedPassword);
@@ -74,11 +74,13 @@ bool CMySqlStorageBridge::RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskList* 
 	auto tasklistId = gcnew String(pFInfo->szTasklistID);
 	auto password = gcnew String(pFInfo->szPassword);
 	auto destPath = Path::GetTempFileName();
-
 	auto prefs = gcnew Preferences(pPrefs);
 	auto key = gcnew String(szKey);
 	auto trans = gcnew Translator(m_pTT);
-	auto mysql = gcnew MySqlStorageCore(trans);
+	auto typeId = gcnew String(GetTypeID());
+	auto notify = static_cast<IntPtr>(hwndNotify);
+		
+	auto mysql = gcnew MySqlStorageCore(typeId, trans, notify);
 	
 	auto info = mysql->RetrieveTasklist(tasklistId,
 										password,
@@ -98,7 +100,7 @@ bool CMySqlStorageBridge::RetrieveTasklist(ITS_TASKLISTINFO* pFInfo, ITaskList* 
 	return true;
 }
 
-bool CMySqlStorageBridge::StoreTasklist(ITS_TASKLISTINFO* pFInfo, const ITaskList* pSrcTaskFile, IPreferences* pPrefs, LPCWSTR szKey, bool bPrompt)
+bool CMySqlStorageBridge::StoreTasklist(ITS_TASKLISTINFO* pFInfo, const ITaskList* pSrcTaskFile, IPreferences* pPrefs, LPCWSTR szKey, bool bPrompt, HWND hwndNotify)
 {
 	if (pFInfo->szPassword[0] == 0)
 		lstrcpy(pFInfo->szPassword, szCachedPassword);
@@ -107,12 +109,14 @@ bool CMySqlStorageBridge::StoreTasklist(ITS_TASKLISTINFO* pFInfo, const ITaskLis
 	auto tasklistName = gcnew String(pFInfo->szTasklistName);
 	auto password = gcnew String(pFInfo->szPassword);
 	auto srcPath = gcnew String(pFInfo->szLocalFileName);
-
 	auto srcTasks = gcnew TaskList(pSrcTaskFile);
 	auto prefs = gcnew Preferences(pPrefs);
 	auto key = gcnew String(szKey);
 	auto trans = gcnew Translator(m_pTT);
-	auto mysql = gcnew MySqlStorageCore(trans);
+	auto typeId = gcnew String(GetTypeID());
+	auto notify = static_cast<IntPtr>(hwndNotify);
+
+	auto mysql = gcnew MySqlStorageCore(typeId, trans, notify);
 
 	auto info = mysql->StoreTasklist(tasklistId,
 									 tasklistName,

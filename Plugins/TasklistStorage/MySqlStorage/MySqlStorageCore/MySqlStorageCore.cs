@@ -14,12 +14,16 @@ namespace MySqlStorage
     public class MySqlStorageCore
     {
         private Translator m_Trans;
+		private string m_TypeId;
+		private IntPtr m_HwndNotify;
 
 		// ------------------------------------------------------------------
 
-		public MySqlStorageCore(Translator trans)
+		public MySqlStorageCore(string typeId, Translator trans, IntPtr hwndNotify)
         {
+			m_TypeId = typeId;
             m_Trans = trans;
+			m_HwndNotify = hwndNotify;
 
 			// Once only translation
 			ColumnInfo.PrimaryKey = trans.Translate(ColumnInfo.PrimaryKey, Translator.Type.Text);
@@ -41,8 +45,13 @@ namespace MySqlStorage
 					{
 						// Prompt for tasklist 
 						var dialog = new OpenSaveTasklistForm(conn, details, true, m_Trans);
+						dialog.HelpRequested += (s, e) => OnHelpRequested(s, e);
 
-						if (dialog.ShowDialog() != DialogResult.OK)
+						var res = dialog.ShowDialog();
+
+						dialog.HelpRequested -= (s, e) => OnHelpRequested(s, e);
+						
+						if (res != DialogResult.OK)
 							return null;
 
 						var tasklist = dialog.TasklistInfo;
@@ -100,8 +109,13 @@ namespace MySqlStorage
 					if (prompt || (details.Tasklist.Key == 0))
 					{
 						var dialog = new OpenSaveTasklistForm(conn, details, false, m_Trans);
+						dialog.HelpRequested += (s, e) => OnHelpRequested(s, e);
 
-						if (dialog.ShowDialog() != DialogResult.OK)
+						var res = dialog.ShowDialog();
+
+						dialog.HelpRequested -= (s, e) => OnHelpRequested(s, e);
+						
+						if (res != DialogResult.OK)
 							return null;
 
 						details.Tasklist = dialog.TasklistInfo;
@@ -164,11 +178,25 @@ namespace MySqlStorage
 
 		// ------------------------------------------------------------------
 
+		void OnHelpRequested(object sender, HelpEventArgs e)
+		{
+			var notify = new ParentNotify(m_HwndNotify);
+			notify.NotifyDoHelp(m_TypeId);
+
+			e.Handled = true; // always
+		}
+
 		bool OpenConnection(MySqlConnection conn, ConnectionInfo connInfo)
 		{
 			using (var dialog = new DatabaseConnectionForm(m_Trans))
 			{
-				return dialog.OpenConnection(conn, connInfo, false);
+				dialog.HelpRequested += (s, e) => OnHelpRequested(s, e);
+
+				bool res = dialog.OpenConnection(conn, connInfo, false);
+
+				dialog.HelpRequested -= (s, e) => OnHelpRequested(s, e);
+
+				return res;
 			}
 		}
 	}
