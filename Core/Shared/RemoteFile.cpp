@@ -16,8 +16,12 @@
 
 #include <Shlwapi.h>
 
+//////////////////////////////////////////////////////////////////////
+
 #pragma comment(lib, "wininet.lib")
 #pragma comment(lib, "shlwapi.lib")
+
+//////////////////////////////////////////////////////////////////////
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -26,29 +30,21 @@ static char THIS_FILE[] = __FILE__;
 #endif
 
 //////////////////////////////////////////////////////////////////////
-// Construction/Destruction
-//////////////////////////////////////////////////////////////////////
 
 const UINT BUFSIZE = 5 * 1024;
 LPCTSTR ALLFILES = _T("All Files (*.*)\0*.*\0");
 
-CRemoteFile::CRemoteFile(LPCTSTR szAgent, LPCTSTR szServer, LPCTSTR szUsername,
-						 LPCTSTR szPassword, LPCTSTR szProxy, CWnd* pParent)
+//////////////////////////////////////////////////////////////////////
+
+CRemoteFile::CRemoteFile(LPCTSTR szAgent, UINT nHelpID, CWnd* pParent)
 	:
-	m_sAgent(szAgent),
-	m_sProxyAndPort(szProxy),
-	m_sServer(szServer),
-	m_sUsername(szUsername),
-	m_sPassword(szPassword),
 	m_pSession(NULL),
 	m_pConnection(NULL),
 	m_pParent(pParent),
-	m_hIcon(NULL)
+	m_nHelpID(nHelpID),
+	m_sAgent(szAgent),
+	m_hDlgIcon(NULL)
 {
-	Misc::Trim(m_sServer);
-	Misc::Trim(m_sUsername);
-	Misc::Trim(m_sPassword);
-
 	if (m_pParent == NULL)
 		m_pParent = AfxGetMainWnd();
 }
@@ -412,7 +408,7 @@ RMERR CRemoteFile::GetRemoteUploadPaths(CFileResultArray& aRemoteFiles,
 		// if multiple files are being uploaded then display folder dialog
 		if (nNumLocal > 1)
 		{
-			CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, NULL, m_hIcon);
+			CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, NULL, m_hDlgIcon, m_nHelpID);
 
 			switch (dialog.DoModal(m_pPrefs, m_sPrefKey, RFD_UPLOAD | RFD_FOLDERSELECT, sRemoteDir, szDlgCaption))
 			{
@@ -448,7 +444,7 @@ RMERR CRemoteFile::GetRemoteUploadPaths(CFileResultArray& aRemoteFiles,
 		else // nNumLocal == 1
 		{
 			// show file dialog
-			CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, sRemoteDir, m_hIcon);
+			CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, sRemoteDir, m_hDlgIcon, m_nHelpID);
 
 			// base remote name on local name
 			CString sFilename, sExt;
@@ -652,7 +648,6 @@ RMERR CRemoteFile::GetRemoteDownloadPaths(CFileResultArray& aRemoteFiles,
 		}
 
 		// browse for file(s)
-		CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, sRemoteDir, m_hIcon);
 		DWORD dwRFDOptions = RFD_DOWNLOAD | RFD_FILEMUSTEXIST;
 
 		if (dwOptions & RMO_MULTISELECT)
@@ -660,6 +655,8 @@ RMERR CRemoteFile::GetRemoteDownloadPaths(CFileResultArray& aRemoteFiles,
 
 		if (dwOptions & RMO_NONAVIGATE)
 			dwRFDOptions &= RFD_NONAVIGATE;
+
+		CRemoteFileDialog dialog(m_pConnection, m_sServer, szFilter, sRemoteDir, m_hDlgIcon, m_nHelpID);
 
 		switch (dialog.DoModal(m_pPrefs, m_sPrefKey, dwRFDOptions, sRemoteFilename, szDlgCaption))
 		{
@@ -992,9 +989,9 @@ BOOL CRemoteFile::EstablishConnection(DWORD dwOptions, BOOL bPrompt, RMERR& nRes
 BOOL CRemoteFile::DoServerDlg(DWORD dwOptions, BOOL& bAnonLogin)
 {
 	AL_TYPE nAnonLogin = (dwOptions & RMO_NOANONYMOUSLOGIN) ? ANONLOGIN_HIDE :
-		(bAnonLogin ? ANONLOGIN_YES : ANONLOGIN_AUTO);
+						(bAnonLogin ? ANONLOGIN_YES : ANONLOGIN_AUTO);
 
-	CServerDlg dialog(m_sServer, m_sUsername, m_sPassword, nAnonLogin, m_hIcon);
+	CServerDlg dialog(m_sServer, m_sUsername, m_sPassword, nAnonLogin, m_hDlgIcon, m_nHelpID);
 
 	if (dialog.DoModal(m_pPrefs, m_sPrefKey) == IDOK)
 	{
@@ -1031,7 +1028,7 @@ BOOL CRemoteFile::SetProxy(const CString& sProxy, UINT nPort)
 	}
 
 	// else
-	return TRUE;;
+	return TRUE;
 }
 
 BOOL CRemoteFile::RestartSession()

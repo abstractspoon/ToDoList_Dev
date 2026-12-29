@@ -31,6 +31,7 @@
 			this.OK = new System.Windows.Forms.Button();
 			this.Cancel = new System.Windows.Forms.Button();
 			this.label1 = new System.Windows.Forms.Label();
+			this.Help = new Abstractspoon.Tdl.PluginHelpers.HelpButton();
 			this.m_ConnectionPage = new MySqlStorage.ConnectionDefinitionPage();
 			this.m_DatabasePage = new MySqlStorage.DatabaseDefinitionPage();
 			this.SuspendLayout();
@@ -39,7 +40,7 @@
 			// 
 			this.OK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
 			this.OK.DialogResult = System.Windows.Forms.DialogResult.OK;
-			this.OK.Location = new System.Drawing.Point(143, 162);
+			this.OK.Location = new System.Drawing.Point(143, 166);
 			this.OK.Name = "OK";
 			this.OK.Size = new System.Drawing.Size(75, 23);
 			this.OK.TabIndex = 3;
@@ -51,7 +52,7 @@
 			// 
 			this.Cancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
 			this.Cancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-			this.Cancel.Location = new System.Drawing.Point(224, 162);
+			this.Cancel.Location = new System.Drawing.Point(224, 166);
 			this.Cancel.Name = "Cancel";
 			this.Cancel.Size = new System.Drawing.Size(75, 23);
 			this.Cancel.TabIndex = 4;
@@ -64,10 +65,19 @@
 			this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
 			this.label1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-			this.label1.Location = new System.Drawing.Point(11, 150);
+			this.label1.Location = new System.Drawing.Point(11, 154);
 			this.label1.Name = "label1";
 			this.label1.Size = new System.Drawing.Size(288, 2);
 			this.label1.TabIndex = 5;
+			// 
+			// Help
+			// 
+			this.Help.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.Help.Location = new System.Drawing.Point(7, 166);
+			this.Help.Name = "Help";
+			this.Help.Size = new System.Drawing.Size(24, 23);
+			this.Help.TabIndex = 6;
+			this.Help.UseVisualStyleBackColor = true;
 			// 
 			// m_ConnectionPage
 			// 
@@ -90,6 +100,7 @@
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(310, 197);
+			this.Controls.Add(this.Help);
 			this.Controls.Add(this.label1);
 			this.Controls.Add(this.OK);
 			this.Controls.Add(this.Cancel);
@@ -115,5 +126,6 @@
 		private System.Windows.Forms.Button OK;
 		private System.Windows.Forms.Button Cancel;
 		private System.Windows.Forms.Label label1;
+		private Abstractspoon.Tdl.PluginHelpers.HelpButton Help;
 	}
 }

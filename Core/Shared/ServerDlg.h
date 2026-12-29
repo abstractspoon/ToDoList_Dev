@@ -7,13 +7,13 @@
 // ServerDlg.h : header file
 //
 
-#include "runtimedlg.h"
+#include "RuntimeDlg.h"
 #include "WndPrompt.h"
+#include "WinHelpButton.h"
 
 #include "..\Interfaces\Ipreferences.h"
 
 /////////////////////////////////////////////////////////////////////////////
-// CServerDlg dialog
 
 enum
 {
@@ -41,6 +41,9 @@ enum AL_TYPE
 	ANONLOGIN_YES	= 1,
 };
 
+/////////////////////////////////////////////////////////////////////////////
+// CServerDlg dialog
+
 class CServerDlg : public CRuntimeDlg
 {
 // Construction
@@ -49,7 +52,8 @@ public:
 			   LPCTSTR szUsername = NULL, 
 			   LPCTSTR szPassword = NULL, 
 			   AL_TYPE nAnonymousLogin = ANONLOGIN_AUTO,
-			   HICON hIcon = NULL);
+			   HICON hIcon = NULL, 
+			   UINT nHelpID = 0);
 
 	CString GetServer() const { return m_sServer; }
 	CString GetUsername() const { return m_sUsername; }
@@ -63,7 +67,6 @@ public:
 	static void SetItemText(UINT nIDItem, UINT nIDText);
 
 protected:
-// Dialog Data
 	CString	m_sServer;
 	CString	m_sUsername;
 	CString	m_sPassword;
@@ -75,15 +78,17 @@ protected:
 	CComboBox m_cbUsernames;
 	CWndPrompt m_wpProxy;
 	HICON m_hIcon;
+	CWinHelpButton m_btnHelp;
 	
 	IPreferences* m_pPrefs;
 	CString m_sPrefKey;
 
 	static CMap<UINT, UINT, CString, CString&> s_mapText;
 
-	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual void OnOK();
+	virtual void PostCreate();
 	virtual BOOL OnInitDialog();
 	virtual CString OverrideItemText(UINT nIDItem) { return GetItemText(nIDItem, NULL); }
 
@@ -91,6 +96,8 @@ protected:
 	afx_msg void OnChangeServer();
 	afx_msg void OnAnonLogin();
 	afx_msg void OnChangeProxy();
+	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
+
 	DECLARE_MESSAGE_MAP()
 
 protected:
@@ -100,8 +107,5 @@ protected:
 	
 	void PopulateComboHistory(CComboBox& combo, LPCTSTR szCountKey, LPCTSTR szItemTemplate, LPCTSTR szCurrentValue) const;
 };
-
-//{{AFX_INSERT_LOCATION}}
-// Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 
 #endif // !defined(AFX_SERVERDLG_H__104A903D_A221_47B3_B6CC_52755637D9B0__INCLUDED_)

@@ -36,7 +36,7 @@ CTDLTasklistStorageMgr::~CTDLTasklistStorageMgr()
 
 BOOL CTDLTasklistStorageMgr::RetrieveTasklist(TSM_TASKLISTINFO& storageInfo, CTaskFile& tasks, int nByStorage, IPreferences* pPrefs, BOOL bPrompt)
 {
-	if (CTasklistStorageMgr::RetrieveTasklist(&storageInfo, &tasks, nByStorage, pPrefs, bPrompt))
+	if (CTasklistStorageMgr::RetrieveTasklist(&storageInfo, &tasks, nByStorage, pPrefs, bPrompt, *AfxGetMainWnd()))
 	{
 		CString sTempPath = FileMisc::GetTempFilePath();
 
@@ -73,7 +73,7 @@ BOOL CTDLTasklistStorageMgr::StoreTasklist(TSM_TASKLISTINFO& storageInfo, const 
 		return FALSE;
 	}
 
-	BOOL bSuccess = CTasklistStorageMgr::StoreTasklist(&storageInfo, &tasks, nByStorage, pPrefs, bPrompt);
+	BOOL bSuccess = CTasklistStorageMgr::StoreTasklist(&storageInfo, &tasks, nByStorage, pPrefs, bPrompt, *AfxGetMainWnd());
 
 	// cleanup
 	FileMisc::DeleteFile(sLocalFile, TRUE);

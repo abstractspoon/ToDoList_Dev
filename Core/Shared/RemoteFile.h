@@ -79,8 +79,7 @@ struct FILERESULT;
 class CRemoteFile
 {
 public:
-	CRemoteFile(LPCTSTR szAgent = NULL, LPCTSTR szServer = NULL, LPCTSTR szUsername = NULL, 
-				LPCTSTR szPassword = NULL, LPCTSTR szProxy = NULL, CWnd* pParent = NULL);
+	CRemoteFile(LPCTSTR szAgent = NULL, UINT nHelpID = 0, CWnd* pParent = NULL);
 	virtual ~CRemoteFile();
 
 	// sRemoteFile is always sans server eg 'abstractspoon\test.htm' 
@@ -113,10 +112,11 @@ public:
 	CString GetLastError() const { return m_sLastError; }
 	CString FormatRemotePath(LPCTSTR szFile) const;
 
+	void SetAgent(LPCTSTR szAgent) { m_sAgent = szAgent; }
 	void SetServer(LPCTSTR szServer) { m_sServer = szServer; }
 	void SetUsername(LPCTSTR szUsername) { m_sUsername = szUsername; }
 	void SetPassword(LPCTSTR szPassword) { m_sPassword = szPassword; }
-	void SetIcon(HICON hIcon) { m_hIcon = hIcon; }
+	void SetDlgIcon(HICON hIcon) { m_hDlgIcon = hIcon; }
 
 	static void SplitPath(LPCTSTR szFullRemotePath, CString& sServer, CString& sFile);
 
@@ -128,7 +128,8 @@ protected:
 	DWORD m_dwInternetErr;
 	CWnd* m_pParent;
 	CEnString m_sLastError;
-	HICON m_hIcon;
+	HICON m_hDlgIcon;
+	UINT m_nHelpID;
 	
 	IPreferences* m_pPrefs;
 	CString m_sPrefKey;

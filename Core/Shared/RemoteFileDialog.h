@@ -5,16 +5,17 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-#include "fileedit.h"
-#include "runtimedlg.h"
-#include "sizegrip.h"
-#include "entoolbar.h"
+/////////////////////////////////////////////////////////////////////////////
+
+#include "FileEdit.h"
+#include "RuntimeDlg.h"
+#include "SizeGrip.h"
+#include "EnToolBar.h"
 
 #include <afxinet.h>
 #include <afxtempl.h>
 
 /////////////////////////////////////////////////////////////////////////////
-// CRemoteFileDialog dialog
 
 enum // flags
 {
@@ -48,6 +49,7 @@ typedef CArray<FILERESULT, FILERESULT&> CFileResultArray;
 class IPreferences;
 
 /////////////////////////////////////////////////////////////////////////////
+// CRemoteFileDialog dialog
 
 class CRemoteFileDialog : public CRuntimeDlg
 {
@@ -57,7 +59,9 @@ public:
 					  LPCTSTR szServer, 
 					  LPCTSTR szFilters = NULL, 
 					  LPCTSTR szInitialFolder = NULL, 
-					  HICON hIcon = NULL);
+					  HICON hIcon = NULL,
+					  UINT nHelpID = 0);
+
 	virtual ~CRemoteFileDialog();
 
 	int DoModal(IPreferences* pPrefs, 
@@ -90,7 +94,8 @@ protected:
 	BOOL m_bFilling;
 	CSizeGrip m_sbGrip;
 	HICON m_hIcon;
-	
+	UINT m_nHelpID;
+
 	IPreferences* m_pPrefs;
 	CString m_sPrefKey;
 
@@ -123,7 +128,7 @@ protected:
 	BOOL m_bInitReport;
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual void OnOK();
 	virtual void PostCreate();
 	virtual BOOL OnInitDialog();
@@ -141,6 +146,8 @@ protected:
 	afx_msg void OnChangeServer();
 	afx_msg void OnChangeView(UINT nCmdID);
 	afx_msg BOOL OnToolbarNeedText(UINT id, NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg BOOL OnHelpInfo(HELPINFO* lpHelpInfo);
+
 	DECLARE_MESSAGE_MAP()
 
 	void SetCurrentFolder(LPCTSTR szFolder);

@@ -22,14 +22,15 @@ CMap<UINT, UINT, CString, CString&> CServerDlg::s_mapText;
 /////////////////////////////////////////////////////////////////////////////
 // CServerDlg dialog
 
-CServerDlg::CServerDlg(LPCTSTR szServer, LPCTSTR szUsername, LPCTSTR szPassword, AL_TYPE nAnonymousLogin, HICON hIcon)
+CServerDlg::CServerDlg(LPCTSTR szServer, LPCTSTR szUsername, LPCTSTR szPassword, AL_TYPE nAnonymousLogin, HICON hIcon, UINT nHelpID)
 	:
 	m_sServer(szServer),
 	m_sUsername(szUsername),
 	m_sPassword(szPassword),
 	m_nAnonLogin(nAnonymousLogin),
 	m_pPrefs(NULL),
-	m_hIcon(hIcon)
+	m_hIcon(hIcon),
+	m_btnHelp(nHelpID)
 {
 	AddRCControl(_T("LTEXT"), _T(""), _T("Server"), 0, 0, 7, 9, 57, 8, IDC_SD_SERVERLABEL);
 	AddRCControl(_T("COMBOBOX"), _T(""), _T(""), CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP | CBS_AUTOHSCROLL, 0, 65, 7, 134, 100, IDC_SD_SERVER);
@@ -92,9 +93,8 @@ void CServerDlg::DoDataExchange(CDataExchange* pDX)
 }
 
 BEGIN_MESSAGE_MAP(CServerDlg, CRuntimeDlg)
-	//{{AFX_MSG_MAP(CServerDlg)
+	ON_WM_HELPINFO()
 	ON_CBN_EDITCHANGE(IDC_SD_SERVER, OnChangeServer)
-	//}}AFX_MSG_MAP
 	ON_BN_CLICKED(IDC_SD_ANONLOGIN, OnAnonLogin)
 	ON_EN_CHANGE(IDC_SD_PROXY, OnChangeProxy)
 END_MESSAGE_MAP()
@@ -118,6 +118,20 @@ void CServerDlg::EnableDisableProxy()
 {
 	GetDlgItem(IDC_SD_PROXYPORTLABEL)->EnableWindow(!m_sProxy.IsEmpty());
 	GetDlgItem(IDC_SD_PROXYPORT)->EnableWindow(!m_sProxy.IsEmpty());
+}
+
+void CServerDlg::PostCreate()
+{
+	if (m_btnHelp.GetHelpID())
+		m_btnHelp.Create(IDHELP, this);
+}
+
+BOOL CServerDlg::OnHelpInfo(HELPINFO* lpHelpInfo)
+{
+	if (m_btnHelp.GetHelpID())
+		AfxGetApp()->WinHelp(m_btnHelp.GetHelpID());
+
+	return TRUE; // always
 }
 
 BOOL CServerDlg::OnInitDialog() 
@@ -191,7 +205,7 @@ void CServerDlg::PopulateComboHistory(CComboBox& combo, LPCTSTR szCountKey, LPCT
 	SelectItemExact(combo, szCurrentValue);
 }
 
-int CServerDlg::DoModal(IPreferences* pPrefs, LPCTSTR szKey) 
+int CServerDlg::DoModal(IPreferences* pPrefs, LPCTSTR szKey)
 { 
 	m_pPrefs = pPrefs;
 	m_sPrefKey = szKey;
